@@ -859,7 +859,17 @@ int run(int argc, char** argv) {
   bool seenWant = false, seenBusy = false, seenMore = false; uint64_t seenSince = 0, seenReady = 0; unsigned seenEpoch = 0;
   auto requestFeed = [&](Shelf& shelf, int kind, bool fresh = false, int offset = 0, bool front = false) {
     if (!offset) { shelf.stamp = ++stamp; shelf.feed.loading = true; shelf.feed.loadingMore = false; shelf.feed.error = K::None; shelf.tryAt = SDL_GetTicks(); }
-    if (shelf.kind == "live" && !account.signedIn()) { shelf.stamp = ++stamp; shelf.feed = {}; shelf.feed.more = false; return; }  // F71: nada a pedir sem conta
+    if (shelf.kind.rfind("iptv_", 0) == 0) {
+      shelf.stamp = ++stamp; shelf.feed = {}; shelf.feed.direct = true; shelf.feed.more = false;
+      MainCategory cat = (shelf.kind == "iptv_live") ? MainCategory::LIVE_TV :
+                         (shelf.kind == "iptv_movies") ? MainCategory::MOVIES : MainCategory::SERIES;
+      auto items = iptvLib.getItemsByMainCategory(cat);
+      for (const auto& i : items) {
+        Video v; v.id = i.url; v.title = i.title; v.channel = i.groupTitle;
+        shelf.feed.items.push_back(v);
+      }
+      return;
+    }
     if(shelf.kind=="local_later" || shelf.kind=="local_history") {
       shelf.stamp=++stamp;shelf.feed={};shelf.feed.direct=true;shelf.feed.more=false;
       for(const auto& e:shelf.kind=="local_later"?localUI.library.later:localUI.library.history){Video v;v.id=e.id;v.title=e.title;v.channel=e.channel;v.dur=e.duration;v.pos=localUI.library.position(e.id);shelf.feed.items.push_back(v);}return;
