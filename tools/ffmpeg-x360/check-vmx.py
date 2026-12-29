@@ -7,7 +7,7 @@ import sys
 
 forbidden = set("vmladduhm vmhaddshs vmhraddshs vmulesb vmulesh vmuleub vmuleuh vmulosb vmulosh vmuloub vmulouh vmsummbm vmsumshm vmsumshs vmsumubm vmsumuhm vmsumuhs".split())
 objdump, build = sys.argv[1:3]
-names = sys.argv[3:] or ("h264qpel", "h264dsp", "idctdsp", "h264-tube360")
+names = sys.argv[3:] or ("h264qpel", "h264dsp", "idctdsp", "h264-lmiptv360")
 for name in names:
     path = Path(build) / f"libavcodec/ppc/{name}.o"
     text = subprocess.check_output([objdump, "-d", path], text=True)

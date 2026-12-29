@@ -9,7 +9,7 @@ if LANG not in ('pt-BR','en'):raise ValueError('NATIVE_LANG must be pt-BR or en'
 REPLAY=WORK/'replay';ACCOUNTS=WORK/'accounts';NATIVE=WORK/('native' if LANG=='pt-BR' else 'native-en')
 for p in (REPLAY,ACCOUNTS,NATIVE):p.mkdir(parents=True,exist_ok=True)
 source=Path(os.environ.get('NATIVE_REPLAY_DIR',ROOT/'site/.work/app/search-account'))
-if not (WORK/'tube360-replay').exists():shutil.copy2(source/'tube360-replay',WORK/'tube360-replay')
+if not (WORK/'lmiptv360-replay').exists():shutil.copy2(source/'lmiptv360-replay',WORK/'lmiptv360-replay')
 shutil.copytree(source/'replay',REPLAY,dirs_exist_ok=True)
 shutil.copytree(source/'accounts',ACCOUNTS,dirs_exist_ok=True)
 if (ROOT/'site/src/assets/demo/catalog-art.png').exists():shutil.copy2(ROOT/'site/src/assets/demo/catalog-art.png',REPLAY/'art.png')
@@ -143,7 +143,7 @@ for name,extra,keys in cases:
  (assets/'local-library.json').write_text(json.dumps(dict(version=1,later=[saved(0)],history=[saved(1)])))
  env={k:v for k,v in os.environ.items() if not k.startswith(('XT_','F47_'))}
  env.update(HOME=str(case/'home'),XDG_CONFIG_HOME=str(case/'config'),XDG_CACHE_HOME=str(case/'cache'),LP_NUM_THREADS='2',SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),F47_REPLAY=str(REPLAY),XT_ACCOUNT_FIXTURES=str(ACCOUNTS),XT_SHOT=str(case/'screen.ppm'),XT_SHOT_MS=str(max(2600,len(keys)*180+1000)),XT_SHOT_FRAME='2147483647',XT_KEYS=keys,XT_KEYS_MS='180',**extra)
- with (case/'app.log').open('w') as log:subprocess.run([str(WORK/'tube360-replay')],env=env,cwd=case,stdout=log,stderr=log,timeout=45,check=True)
+ with (case/'app.log').open('w') as log:subprocess.run([str(WORK/'lmiptv360-replay')],env=env,cwd=case,stdout=log,stderr=log,timeout=45,check=True)
  with Image.open(case/'screen.ppm') as im:im.save(case/'screen.png')
  assert 'captura:' in (case/'app.log').read_text(),name
  print(name,'captured',flush=True)

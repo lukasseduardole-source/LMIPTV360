@@ -66,6 +66,6 @@ for name,source in [('plain-replay',replay),('plain-accounts',accounts)]:
         def latin(obj):
             if isinstance(obj,dict): return {k:latin(v) for k,v in obj.items()}
             if isinstance(obj,list): return [latin(v) for v in obj]
-            if isinstance(obj,str) and any('\u0600'<=c<='\u06ff' for c in obj): return 'Tube360 Demo 2026'
+            if isinstance(obj,str) and any('\u0600'<=c<='\u06ff' for c in obj): return 'LMIPTV360 Demo 2026'
             return obj
         p.write_text(json.dumps(latin(value)))

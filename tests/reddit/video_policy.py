@@ -15,7 +15,7 @@ cases += [
     ('auto-corona','50000000',0,b'auto\n',0,1,'Corona'),('safe-corona','50000000',0,b'safe',0,0,'Corona'),
     ('empty','30000000',0,b'',0,0,'Jasper'),('garbage','30000000',0,b'native extra',0,0,'Jasper'),('case','30000000',0,b'NATIVE',0,0,'Jasper'),
     ('oversize','30000000',0,b'native'+b' '*70,0,0,'Jasper'),('nul','30000000',0,b'native\0',0,0,'Jasper'),('denied','60000000',0,b'native',1,0,'Winchester')]
-with tempfile.TemporaryDirectory(prefix='tube360-video-policy-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-video-policy-') as tmp:
     work=Path(tmp);exe=work/'test'
     subprocess.run(['cc','-std=c11','-D_POSIX_C_SOURCE=200809L','-D__XSDK__','-idirafter',str(a.sdk.resolve()/'include'),'-I'+str(ROOT/'client/src'),str(ROOT/'client/src/video_policy.c'),str(ROOT/'client/src/board_sim.c'),str(ROOT/'tests/reddit/video_policy.c'),str(a.sdk.resolve()/'src/log.c'),'-Wl,--wrap=fopen','-o',str(exe)],check=True)
     for name,flags,missing,data,denied,expected,board in cases:

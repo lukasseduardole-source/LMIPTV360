@@ -158,7 +158,7 @@ class Receiver:
         if kind == 'LOAD':
             resource = data['media']
             assert resource['contentType'] == 'audio/mp4' and resource['streamType'] == 'BUFFERED'
-            assert resource['customData']['tube360'] and isinstance(data['autoplay'], bool)
+            assert resource['customData']['lmiptv360'] and isinstance(data['autoplay'], bool)
             if self.consume:
                 self.consume(resource['contentId'])
             self.resource = resource
@@ -285,7 +285,7 @@ class Driver:
 class CastTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = tempfile.TemporaryDirectory(prefix='tube360-cast-')
+        cls.directory = tempfile.TemporaryDirectory(prefix='lmiptv360-cast-')
         cls.root = pathlib.Path(cls.directory.name)
         subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
                         '-subj', '/CN=cast-fixture', '-keyout', str(cls.root/'key.pem'),

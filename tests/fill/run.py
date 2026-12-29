@@ -6,8 +6,8 @@ Cada tela roda no app de PC de verdade (offscreen, rede fechada) em 720p, 1080p 
 (pixels escritos / pixels do framebuffer) para o fundo opaco não voltar a ser desenhado.
 Etapa 1 (sem app): fill-cull-test, e os mutantes de fill_cull.hpp, que precisam todos derrubar o teste.
 uso: run.py <raiz com client/build pronto> [pasta das PNG] [nomes dos casos...]
-env: BASE_REPLAY=<tube360-replay de antes da mudança> compara também com o executável antigo; FILL_TABLE=<arquivo> grava a tabela em Markdown;
-     FILL_QUICK=1 só 1080p em português; TUBE360_TEST_WORK=<pasta> reaproveita a bancada."""
+env: BASE_REPLAY=<lmiptv360-replay de antes da mudança> compara também com o executável antigo; FILL_TABLE=<arquivo> grava a tabela em Markdown;
+     FILL_QUICK=1 só 1080p em português; LMIPTV360_TEST_WORK=<pasta> reaproveita a bancada."""
 import json
 import os
 import re
@@ -24,10 +24,10 @@ sys.path.insert(0, str(ROOT / 'tests'))
 import offscreen
 from settings_nav import seq
 
-PNG = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(tempfile.mkdtemp(prefix='tube360-fill-png-'))
+PNG = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(tempfile.mkdtemp(prefix='lmiptv360-fill-png-'))
 WANTED = set(sys.argv[3:])
 BASE = Path(os.environ['BASE_REPLAY']).resolve() if os.environ.get('BASE_REPLAY') else None
-WORK = Path(os.environ.get('TUBE360_TEST_WORK') or tempfile.mkdtemp(prefix='tube360-fill-'))
+WORK = Path(os.environ.get('LMIPTV360_TEST_WORK') or tempfile.mkdtemp(prefix='lmiptv360-fill-'))
 QUICK = bool(os.environ.get('FILL_QUICK'))
 PNG.mkdir(parents=True, exist_ok=True)
 
@@ -227,5 +227,5 @@ if __name__ == '__main__':
         print('\nFALHAS:'); [print(' ', t, s) for t, s in failures]
         sys.exit(1)
     print(f'PASS fill {len(rows)} telas -> {PNG}')
-    if not os.environ.get('TUBE360_TEST_WORK'):
+    if not os.environ.get('LMIPTV360_TEST_WORK'):
         shutil.rmtree(WORK, ignore_errors=True)

@@ -4,7 +4,7 @@
     a fila do XAM simulada quadro a quadro e o recuo de flags. (2) mutantes: cada um quebra um comportamento e o teste TEM de falhar.
 (3) o app de PC de verdade (offscreen, rede fechada, sem conta): a opção desenha o layout, o árabe segue igual, o teclado do SDL digita (eventos
     reais na fila do SDL, XT_TYPE), Enter busca com o texto exato, tecla fora da busca não faz nada, a linha das Configurações grava a chave.
-uso: run.py [raiz da árvore com client/build pronto] [pasta das PNG ou -] [grupos do app de PC]   (sem client/build só roda (1) e (2): TUBE360_KEYBOARD_UNIT_ONLY=1)"""
+uso: run.py [raiz da árvore com client/build pronto] [pasta das PNG ou -] [grupos do app de PC]   (sem client/build só roda (1) e (2): LMIPTV360_KEYBOARD_UNIT_ONLY=1)"""
 import os
 import re
 import shutil
@@ -20,7 +20,7 @@ GROUPS = set(sys.argv[3:])   # vazio = tudo; senão só estes grupos do app de P
 
 def want(group): return not GROUPS or group in GROUPS
 SRC = ROOT / 'client/src'
-WORK = Path(os.environ.get('TUBE360_TEST_WORK') or tempfile.mkdtemp(prefix='tube360-keyboard-'))
+WORK = Path(os.environ.get('LMIPTV360_TEST_WORK') or tempfile.mkdtemp(prefix='lmiptv360-keyboard-'))
 WORK.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / 'tests'))
 HEADERS = ['text_input.hpp', 'input_xam.hpp', 'keyboard_layout.hpp', 'i18n.hpp', 'i18n_ar.hpp']
@@ -71,9 +71,9 @@ if not GROUPS:
         print('mutante morto:', name, '->', out.count('FALHOU'), 'verificação(ões) falharam')
     print(f'mutantes: {killed}/{len(MUTANTS)} mortos')
 
-if os.environ.get('TUBE360_KEYBOARD_UNIT_ONLY') or not (ROOT / 'client/build').exists():
+if os.environ.get('LMIPTV360_KEYBOARD_UNIT_ONLY') or not (ROOT / 'client/build').exists():
     print('PASS keyboard (unidade + mutantes)')
-    if not os.environ.get('TUBE360_TEST_WORK'):
+    if not os.environ.get('LMIPTV360_TEST_WORK'):
         shutil.rmtree(WORK, ignore_errors=True)
     sys.exit(0)
 
@@ -209,7 +209,7 @@ def live(name, seconds=10, **env_extra):
     env.update({k: str(v) for k, v in env_extra.items()})
     with (assets / 'log.txt').open('w') as log:
         try:
-            subprocess.run([str(B / 'tube360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=seconds)
+            subprocess.run([str(B / 'lmiptv360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=seconds)
         except subprocess.TimeoutExpired:
             pass   # o app não tem fim por conta própria
     return (assets / 'log.txt').read_text(), (assets / 'audit.txt').read_text()
@@ -321,5 +321,5 @@ if want('xam'):
     print('ok fila do XAM no app: na Início descartada; controle na fila não digita nem age; filtros por cima não deixam digitar; remote age uma vez, eco depois de quadro lento e KEYUP herdado não; marcador e variante pulada')
 
 print('PASS keyboard', n_shots, 'capturas')
-if not os.environ.get('TUBE360_TEST_WORK'):
+if not os.environ.get('LMIPTV360_TEST_WORK'):
     shutil.rmtree(WORK, ignore_errors=True)

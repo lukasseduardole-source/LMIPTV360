@@ -156,7 +156,7 @@ private:
         bool possible = false, pending = false, acknowledged = false, started = false;
         uint64_t generation = 0, command = 0, retryAt = 0, pollAt = 0, receiverAt = 0, pingAt = 0, heardAt = 0, actionAt = 0, stopAt = 0, began = 0;
         int requestId = 0, barrier = 0, stopBarrier = 0, lastMediaReply = 0, lastReceiverReply = 0;
-        const auto sender = "sender-tube360-" + std::to_string(SDL_GetPerformanceCounter());
+        const auto sender = "sender-lmiptv360-" + std::to_string(SDL_GetPerformanceCounter());
         auto journal = [&]() {
             Object record{{"token",J(token)},{"url",J(ownedUrl)},{"key",J(ownedKey)},
                           {"host",J(endpoint.host)},{"port",J(double(endpoint.port))}};
@@ -307,7 +307,7 @@ private:
                             publish(view); SDL_Delay(20); continue;
                         }
                         Object resource{{"contentId",J(goal.url)},{"contentType",J(std::string("audio/mp4"))},
-                                        {"streamType",J(std::string("BUFFERED"))},{"customData",J(Object{{"tube360",J(token)}})}};
+                                        {"streamType",J(std::string("BUFFERED"))},{"customData",J(Object{{"lmiptv360",J(token)}})}};
                         if (goal.duration > 0) resource["duration"] = J(goal.duration);
                         launched = true;
                         barrier = send(transport,cast::media,{{"type",J(std::string("LOAD"))},{"media",J(resource)},
@@ -402,7 +402,7 @@ private:
                     double sid = number(entry,"mediaSessionId");
                     if (sid <= 0 || std::floor(sid) != sid) continue;
                     const auto& resource = field(entry,"media");
-                    auto mark = text(field(resource,"customData"),"tube360");
+                    auto mark = text(field(resource,"customData"),"lmiptv360");
                     auto contentId = text(resource,"contentId");
                     bool cached = sid == mediaSession && (contentId.empty() || contentId == ownedUrl);
                     bool matches = !token.empty() && (mark == token || (mark.empty() && (contentId == ownedUrl || cached)));

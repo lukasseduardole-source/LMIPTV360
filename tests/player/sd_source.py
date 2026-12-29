@@ -1,10 +1,10 @@
 """#79: em framebuffer SD o Automático escolhe a fonte pelo tamanho da tela e a imagem não para para trocar de degrau.
 
-App e player reais (tube360-quality-fixture, FFmpeg, Vulkan); só o HTTPS, o atraso de decodificação e o limite de rede
+App e player reais (lmiptv360-quality-fixture, FFmpeg, Vulkan); só o HTTPS, o atraso de decodificação e o limite de rede
 vêm da fixture local. Nenhuma conta, nenhum pedido ao YouTube. A mídia sintética (bitrates parecidos com os do YouTube) é
 gerada com o ffmpeg do PATH na primeira execução.
 
-  cmake --build client/build -j2 --target tube360-quality-fixture
+  cmake --build client/build -j2 --target lmiptv360-quality-fixture
   python3 tests/player/sd_source.py <pasta de trabalho> <pasta da mídia> [--fixture BIN] [--cases select,small-missing,slow-xbox]
 """
 import argparse
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('work', type=Path)
 parser.add_argument('media', type=Path)
-parser.add_argument('--fixture', type=Path, default=ROOT / 'client/build/tube360-quality-fixture')
+parser.add_argument('--fixture', type=Path, default=ROOT / 'client/build/lmiptv360-quality-fixture')
 parser.add_argument('--cases', default='select,small-missing,vertical,slow-xbox')
 parser.add_argument('--seconds', type=int, default=40, help='duração do caso slow-xbox')
 args = parser.parse_args()

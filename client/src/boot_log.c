@@ -49,9 +49,9 @@ static uint64_t session_time_base(void) {
         __asm__ volatile("mftbu %0" : "=r"(check));
     } while(upper!=check);
     return (uint64_t)upper<<32 | lower;
-#elif defined(TUBE360_BOOT_TEST_TIME_BASE)
-    extern uint64_t tube360_boot_test_time_base(void);
-    return tube360_boot_test_time_base();
+#elif defined(LMIPTV360_BOOT_TEST_TIME_BASE)
+    extern uint64_t lmiptv360_boot_test_time_base(void);
+    return lmiptv360_boot_test_time_base();
 #else
     return 0;
 #endif
@@ -74,7 +74,7 @@ static void session_prepare_terminate(void) {
 }
 #endif
 static void session_touch(void) {
-#if defined(__XSDK__) && (defined(__PPC__) || defined(__powerpc__) || defined(TUBE360_BOOT_TEST_TIME_BASE))
+#if defined(__XSDK__) && (defined(__PPC__) || defined(__powerpc__) || defined(LMIPTV360_BOOT_TEST_TIME_BASE))
     // Em PPC32 o callback pode congelar o título entre as duas metades da gravação de 64 bits.
     __atomic_store_n(&session_heartbeat_ready,0,__ATOMIC_RELAXED);
     __atomic_thread_fence(__ATOMIC_SEQ_CST);
@@ -151,7 +151,7 @@ void boot_session_begin(const char* directory,const char* metadata) {
     int length=snprintf(session_path,sizeof(session_path),"%ssession.txt",directory?directory:"");
     if(length<0 || length>=(int)sizeof(session_path)){session_path[0]=0;return;}
     char detail[2048];int used=snprintf(detail,sizeof(detail),"%s\n",metadata?metadata:"");
-    const char* names[]={"boot-app.log","ba.log","boot-early.log","be.log","startup.log","tube360.log","default.log"};
+    const char* names[]={"boot-app.log","ba.log","boot-early.log","be.log","startup.log","lmiptv360.log","default.log"};
     for(unsigned i=0;i<sizeof(names)/sizeof(names[0]) && used>0 && used<(int)sizeof(detail);++i) {
         char log[1024];
         length=snprintf(log,sizeof(log),"%s%s",directory?directory:"",names[i]);
@@ -333,12 +333,12 @@ void boot_close(void) {
     errno=saved_errno;
 }
 const char* boot_log_path(void){return path;}
-void tube360_boot_early(void) {
+void lmiptv360_boot_early(void) {
     // Referência forte: hooks fracos do CRT não extraem boot_early.o do arquivo estático.
-    extern void tube360_boot_raw_close(void);
-    tube360_boot_raw_close();
+    extern void lmiptv360_boot_raw_close(void);
+    lmiptv360_boot_raw_close();
     boot_open("","early");
-    tube360_video_policy_init();
+    lmiptv360_video_policy_init();
 #ifdef __XSDK__
     boot_event("info","crt.image","image=%s",ExLoadedImageName?ExLoadedImageName:"unknown");
 #endif

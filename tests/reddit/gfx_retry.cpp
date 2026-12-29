@@ -17,7 +17,7 @@ void fixture_viewport(unsigned, unsigned);
 void fixture_expect(unsigned, unsigned);
 int fixture_installs(void);
 int fixture_removals(void);
-int tube360_set_output(int);
+int lmiptv360_set_output(int);
 VkResult __real_vkCreateSwapchainKHR(VkDevice, const VkSwapchainCreateInfoKHR*, const VkAllocationCallbacks*, VkSwapchainKHR*);
 }
 
@@ -60,7 +60,7 @@ int main(int argc, char** argv) {
   g.inst = reinterpret_cast<VkInstance>(std::calloc(1, 4096)); g.phys = reinterpret_cast<VkPhysicalDevice>(1); g.dev = reinterpret_cast<VkDevice>(1);
   // Trinity safe, painel SD wide: o app escolhe a saída com o viewport 640x480 e o abre quando o kernel já mostra 852x480.
   fixture_start(0, 720, 480, 1, 1, 640, 480, 864, 480);
-  assert(tube360_set_output(720) == 480);
+  assert(lmiptv360_set_output(720) == 480);
   g.surface = gfx::displaySurface(g);
   assert(surfaceLogs() == 1 && logLines.back().rfind("tela: 640x480", 0) == 0);
   if (scenario != "stable") fixture_viewport(852, 480);

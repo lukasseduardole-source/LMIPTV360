@@ -20,7 +20,7 @@ def launch(i):
                LP_NUM_THREADS='1', XT_CAST_DISABLE='1', XT_ASSETS=str(a), XT_SHOT=str(a / 'o.ppm'), XT_SHOT_MS=str(ms), XT_SHOT_FRAME='2147483647')
     if i % 2: env['XT_PLAY'] = VIDS[i % len(VIDS)]
     log = (a / 'app.log').open('w')
-    p = subprocess.Popen([os.environ.get('BIN') or str(W / 'client/build/tube360')], env=env, cwd=a, stdout=log, stderr=subprocess.STDOUT)
+    p = subprocess.Popen([os.environ.get('BIN') or str(W / 'client/build/lmiptv360')], env=env, cwd=a, stdout=log, stderr=subprocess.STDOUT)
     return (i, ms, p, time.time(), a)
 running = []; done = []; nxt = 0
 while nxt < N or running:

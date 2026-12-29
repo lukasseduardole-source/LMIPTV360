@@ -96,7 +96,7 @@ def run(name,lang='pt',large=False,height=720,keys='',seconds=3.5,saved=True,sig
     env={k:v for k,v in os.environ.items() if not k.startswith('XT_')}
     env.update(HOME=str(work/'home'),XDG_CONFIG_HOME=str(work/'config'),XDG_CACHE_HOME=str(work/'cache'),LP_NUM_THREADS='2',SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_CATALOG_REPLAY=str(replay),XT_ACCOUNT_FIXTURES=str(work/'accounts'),XT_ACCOUNT_AUDIT=str(assets/'account-audit.log'),XT_KEYS=keys,XT_KEYS_MS='250',XT_SHOT=str(assets/'screen.ppm'),XT_SHOT_MS=str(int(seconds*1000)))
     env.update(extra)
-    with (assets/'app.log').open('w') as log:subprocess.run([str(work/'tube360-replay')],env=env,stdout=log,stderr=log,timeout=70,check=True)
+    with (assets/'app.log').open('w') as log:subprocess.run([str(work/'lmiptv360-replay')],env=env,stdout=log,stderr=log,timeout=70,check=True)
     log=(assets/'app.log').read_text();assert 'captura:' in log,log[-4000:]
     cmd('magick',assets/'screen.ppm',assets/'screen.png')
     results.append({'name':name,'image':str(assets/'screen.png')});(work/'results.json').write_text(json.dumps(results,indent=2))

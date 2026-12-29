@@ -28,7 +28,7 @@ a reprodução F40 com UI/áudio/rede, a memória real e o ensaio Nest dependem 
    Send/receive quase gratuitos quando workers executam durante a espera por fila não
    apagam o piso medido. Históricos de falha, backoff, banda fresca e pressão sustentada
    continuam valendo. FULL usa a previsão conservadora anterior.
-4. **Sonda F40 APP:** opt-in `TUBE360_F40_BENCH`, arquivo `f40-playback.txt`,10 s+120 s;
+4. **Sonda F40 APP:** opt-in `LMIPTV360_F40_BENCH`, arquivo `f40-playback.txt`,10 s+120 s;
    exige137/1080p/~30, seis FRAME/spread/loop correto, ausência de adaptação, ≥29,5 fps,
    perdas 0, A/V p95≤50 ms, memória amostrada≥64 MiB e som/rota válidos. A/V é amostrado
    por imagem apresentada; log de1s contém fila, PCM, silêncio/espera do feeder e memória.
@@ -52,8 +52,8 @@ Xbox sob `flock` compartilhado e escopo MemoryMax6G/SwapMax1G, GCC52.
 
 | Prova | Resultado |
 |---|---|
-| Build PC final `cmake --build client/build -j2 --target tube360-quality-fixture` | exit0; [log](results/build-pc-final.txt) |
-| Build Xbox final `... TUBE360_F40_BENCH=ON JOBS=2 tools/build-xbox.sh` | exit0; [log](results/build-xbox.txt) |
+| Build PC final `cmake --build client/build -j2 --target lmiptv360-quality-fixture` | exit0; [log](results/build-pc-final.txt) |
+| Build Xbox final `... LMIPTV360_F40_BENCH=ON JOBS=2 tools/build-xbox.sh` | exit0; [log](results/build-xbox.txt) |
 | Decoder real `h264-policy-test <1080> <720> <settings isolados/>` |600 imagens ALL/6t,600 FULL/6t,180 FULL720/4t; filtro estável através dos GOPs; opção persistida e projeções verificadas |
 | Wrapper C do produto com kernel/pthread de teste | ordem dos seis HW exclusivos, legado, reset, thread fora do decoder e falha de criação |
 | Player-state, cadence, reddit-contract, manual-quality | passaram; último com 63 verificações e pasta isolada |
@@ -110,7 +110,7 @@ não instalar sobre o app existente, não rebootar nem usar magicboot automatica
 
 Pasta pronta:
 `<repo>/bench/1080p-app/.work/console/`.
-Transferir `tv137` para `HDD:\Apps\Tube360-F40-tv137`, executar e recuperar `tube360.log`;
+Transferir `tv137` para `HDD:\Apps\LMIPTV360-F40-tv137`, executar e recuperar `lmiptv360.log`;
 resumir por `summarize.py`. Repetir `tv137-1080`, `motion137`, controle `full137` e `nest137`.
 Exigir todos os critérios do item4, status de afinidade/prioridade válidos, som contínuo,
 comandos responsivos e inspeção visual do filtro. O teste de512 MiB e a comparação de

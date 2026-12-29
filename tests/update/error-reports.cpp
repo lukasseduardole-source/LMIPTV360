@@ -21,7 +21,7 @@ struct Host:LauncherHost {
     yt::Response postReport(const yt::Request& r) override {
         ++posts;body=r.body;
         J payload;check(parse(body,payload) && reports::installationValid(text(payload,"installation_id")) && !text(payload,"category").empty(),"wire report has persistent anonymous ID and category");
-        check(r.url=="https://tube360.hypermind.space/api/report" && r.agent=="Tube360/1.0","exact destination and user agent");
+        check(r.url=="https://lmiptv360.hypermind.space/api/report" && r.agent=="LMIPTV360/1.0","exact destination and user agent");
         check(r.timeoutMs<=1500 && r.connectTimeoutMs<=1000 && r.maxBytes==1024,"bounded single attempt and response");
         check(body.size()<=65536,"wire body respects cap");return response;
     }
@@ -32,7 +32,7 @@ int main(int argc,char** argv) {
     if(argc!=3)return 2;
     if(string(argv[1])=="--scrub"){std::cout<<reports::scrub(read(argv[2],4*1024*1024));return 0;}
     string base=string(argv[1])+"/";int n=0;
-    auto scenario=[&](){string d=base+std::to_string(n++)+"/";check(!mkdir(d.c_str(),0700),"isolated directory");write(d+"tube360.xex","XEX2fixture");return d;};
+    auto scenario=[&](){string d=base+std::to_string(n++)+"/";check(!mkdir(d.c_str(),0700),"isolated directory");write(d+"lmiptv360.xex","XEX2fixture");return d;};
     auto installDir=scenario();unsigned entropyCalls=0;
     auto entropy=[&](unsigned char* bytes,size_t size){++entropyCalls;for(size_t i=0;i<size;++i)bytes[i]=static_cast<unsigned char>(entropyCalls+i);return true;};
     auto installation=reports::installation(installDir,entropy);
@@ -75,8 +75,8 @@ int main(int argc,char** argv) {
         {"peer fe80::42%eth0","fe80::42"}, {"peer livingroom.local:8009","livingroom.local"},
         {"SSID=Casa Secreta","Casa Secreta"}, {"wifi connected Minha Rede","Minha Rede"},
         {"SAPISID=short.private.value","short.private.value"}, {"__Secure-1PSID=short.private.value","short.private.value"},
-        {"github_pat_short.private.value","short.private.value"}, {"path /home/Alice/.config/tube360","Alice"},
-        {"path /Users/Alice/tube360","Alice"}, {"path C:\\Users\\Alice\\tube360","Alice"},
+        {"github_pat_short.private.value","short.private.value"}, {"path /home/Alice/.config/lmiptv360","Alice"},
+        {"path /Users/Alice/lmiptv360","Alice"}, {"path C:\\Users\\Alice\\lmiptv360","Alice"},
         {"https://youtube.com/watch?v=dQw4w9WgXcQ","dQw4w9WgXcQ"}, {"https://youtu.be/dQw4w9WgXcQ","dQw4w9WgXcQ"},
         {"https://youtube.com/shorts/dQw4w9WgXcQ","dQw4w9WgXcQ"}, {"id=dQw4w9WgXcQ","dQw4w9WgXcQ"},
         {"{\"id\":\"dQw4w9WgXcQ\"}","dQw4w9WgXcQ"}}) {
@@ -98,22 +98,22 @@ int main(int argc,char** argv) {
     write(d+"session.txt","clean\nterminated by system\n"+string(200,'x')+"\napp_started=1\n");
     check(reports::make(d).empty(),"untruncated marker tail cannot change clean prefix policy");
     Host tail;launchApp(d,"",tail);check(tail.posts==0 && tail.launches==1,"clean prefix with old bytes does not post");
-    write(d+"session.txt",dirty);write(d+"tube360.log","navegacao: Home -> Player\n");
+    write(d+"session.txt",dirty);write(d+"lmiptv360.log","navegacao: Home -> Player\n");
     write(d+"boot-app.log","boot app begin app.loop running\n"+fenceInfo);
     J hang;check(parse(reports::make(d),hang) && text(hang,"category")=="crash" && text(hang,"error").find("last checkpoint: app.loop")!=string::npos,"hang report uses last useful checkpoint, not informational fence line");
-    write(d+"tube360.log","navegacao: Home -> Player\nguide: aberto (UI do sistema)\n");
+    write(d+"lmiptv360.log","navegacao: Home -> Player\nguide: aberto (UI do sistema)\n");
     check(parse(reports::make(d),hang) && text(hang,"category")=="crash" && text(hang,"error").find("unclean session; last checkpoint: app.loop; guide open at end")==0,"session that ends with the Guide open says so in the report");
-    write(d+"tube360.log","navegacao: Home -> Player\nguide: aberto (UI do sistema)\nguide: fechado\n");
+    write(d+"lmiptv360.log","navegacao: Home -> Player\nguide: aberto (UI do sistema)\nguide: fechado\n");
     check(parse(reports::make(d),hang) && text(hang,"error").find("unclean session; last checkpoint: app.loop")==0 && text(hang,"error").find("guide")==string::npos,"Guide closed again before the end is an ordinary unclean session");
-    write(d+"tube360.log","navegacao: Home -> Player\n");
+    write(d+"lmiptv360.log","navegacao: Home -> Player\n");
     check(parse(reports::make(d),hang) && text(hang,"error").find("guide")==string::npos,"no Guide line, no Guide hint");
-    write(d+"tube360.log","guide: desconhecido (display do kernel)\nnavegacao: Home -> Player\n");
+    write(d+"lmiptv360.log","guide: desconhecido (display do kernel)\nnavegacao: Home -> Player\n");
     check(parse(reports::make(d),hang) && text(hang,"error").find("; guide unknown (kernel display)")!=string::npos && text(hang,"error").find("open at end")==string::npos,"kernel display without a Guide line says the Guide state is unknown, not absent");
-    write(d+"tube360.log","guide: desconhecido (display do kernel)\nnavegacao: Home -> Player\nguide: aberto (UI do sistema)\n");
+    write(d+"lmiptv360.log","guide: desconhecido (display do kernel)\nnavegacao: Home -> Player\nguide: aberto (UI do sistema)\n");
     check(parse(reports::make(d),hang) && text(hang,"error").find("; guide open at end")!=string::npos && text(hang,"error").find("unknown")==string::npos,"a Guide line seen even in kernel display wins over unknown");
-    write(d+"tube360.log","Vulkan falhou (2): vkWaitForFences(...)\n");
+    write(d+"lmiptv360.log","Vulkan falhou (2): vkWaitForFences(...)\n");
     check(parse(reports::make(d),hang) && text(hang,"category")=="crash","runtime-only Vulkan failure survives report assembly");
-    write(d+"session.txt",dirty);write(d+"tube360.log",privateLog+"navegacao: Home -> Player\n"+string(10000,'x')+"\n");
+    write(d+"session.txt",dirty);write(d+"lmiptv360.log",privateLog+"navegacao: Home -> Player\n"+string(10000,'x')+"\n");
     write(d+"boot-app.log","boot app #0001 +1ms info main C runtime reached main; build=33 version=0.3.3\nboot app #0002 +2ms detect video.board model=Corona flags=50000000\nboot app #0003 +3ms error gpu.fence status=dead\n");
     J doc;auto bytes=reports::make(d);check(parse(bytes,doc),"dirty session creates JSON");
     check(text(doc,"version").find("0.3.3")==0 && text(doc,"build").find("33")==0,"previous running version/build from boot logs");
@@ -153,18 +153,18 @@ int main(int argc,char** argv) {
     check(reports::code({200,"{\"code\":\"T360-<script>\"}",{}}).empty() && reports::code({500,"{\"code\":\"T360-7K2Q\"}",{}}).empty(),"invalid/error response never displayed");
     dir=scenario();write(dir+"session.txt",dirty);
     Host bad;bad.response={200,"not json",{}};launchApp(dir,"",bad);check(exists(dir+"error-report.json") && bad.shown.empty(),"malformed receipt stays pending");
-    dir=scenario();write(dir+"tube360.log","old crash should not appear\n");boot_session_begin(dir.c_str(),"fixture");
-    FILE* f=fopen((dir+"tube360.log").c_str(),"a");fputs("new checkpoint\n",f);fclose(f);
+    dir=scenario();write(dir+"lmiptv360.log","old crash should not appear\n");boot_session_begin(dir.c_str(),"fixture");
+    FILE* f=fopen((dir+"lmiptv360.log").c_str(),"a");fputs("new checkpoint\n",f);fclose(f);
     bytes=reports::make(dir);check(bytes.find("old crash")==string::npos && bytes.find("new checkpoint")!=string::npos,"session offsets exclude earlier sessions");
-    write(dir+"tube360.log",string(70*1024,'x')+"Bearer tail-secret\nlast checkpoint\n");
+    write(dir+"lmiptv360.log",string(70*1024,'x')+"Bearer tail-secret\nlast checkpoint\n");
     bytes=reports::make(dir);check(bytes.size()<=65536 && bytes.find("tail-secret")==string::npos && bytes.find("last checkpoint")!=string::npos,"bounded tail drops partial secret lines");
-    dir=scenario();write(dir+"tube360.log","old player data\n");
+    dir=scenario();write(dir+"lmiptv360.log","old player data\n");
     boot_session_begin(dir.c_str(),"launcher=1\nversion=0.3.2 build=32");
     check(reports::make(dir).find("old player data")==string::npos,"handoff failure excludes previous app log");
     boot_session_version(33,"0.3.3");
-    write(dir+"tube360.log","navegacao: Home -> Player\nnew log longer than the previous session\n");
+    write(dir+"lmiptv360.log","navegacao: Home -> Player\nnew log longer than the previous session\n");
     check(parse(reports::make(dir),doc) && text(doc,"screen").find("Player")!=string::npos && text(doc,"version").find("0.3.3")==0,"SDK overwrite resets log offset and running app replaces launcher version");
-    dir=scenario();write(dir+"session.txt",dirty);write(dir+"startup.log","startup: Tube360 could not start\nMissing fonts\ninter-400.ttf\nCopy the folder\n");
+    dir=scenario();write(dir+"session.txt",dirty);write(dir+"startup.log","startup: LMIPTV360 could not start\nMissing fonts\ninter-400.ttf\nCopy the folder\n");
     check(parse(reports::make(dir),doc) && text(doc,"error").find("Missing fonts")!=string::npos,"launcher startup failure supplies a useful error signature");
     dir=scenario();write(dir+"session.txt","");check(!reports::make(dir).empty(),"torn empty marker is dirty");
     dir=scenario();write(dir+"session.txt",dirty);

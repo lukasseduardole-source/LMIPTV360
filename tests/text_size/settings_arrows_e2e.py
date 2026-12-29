@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tests'))
 from settings_nav import seq
-work = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='tube360-arrows-')).resolve()
+work = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='lmiptv360-arrows-')).resolve()
 fails = []
 
 
@@ -50,7 +50,7 @@ for row, lang, height, size in [(11, *c) for c in (('ar', 480, 2), ('ar', 480, 1
                XT_ASSETS=str(assets), XT_YT_REPLAY=str(case), XT_SCREEN='settings', XT_KEYS=seq(row), XT_KEYS_MS='130',
                XT_SHOT=str(case / 'screen.ppm'), XT_SHOT_MS='5500')
     (case / 'error.txt').write_text('network')
-    run = subprocess.run([str(ROOT / 'client/build/tube360')], cwd=case, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=40)
+    run = subprocess.run([str(ROOT / 'client/build/lmiptv360')], cwd=case, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=40)
     assert run.returncode == 0 and (case / 'screen.ppm').exists(), (name, run.stdout[-1500:])
     Image.open(case / 'screen.ppm').save(case / 'screen.png')
     d = gap(case / 'screen.png')

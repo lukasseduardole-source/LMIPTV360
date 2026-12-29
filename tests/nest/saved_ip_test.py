@@ -15,7 +15,7 @@ from cast_test import Driver, Receiver
 
 class SavedIPTest(unittest.TestCase):
     def test_playback_failure_recovers_legacy_changed_ip(self):
-        with tempfile.TemporaryDirectory(prefix='tube360-saved-ip-') as temp:
+        with tempfile.TemporaryDirectory(prefix='lmiptv360-saved-ip-') as temp:
             folder = Path(temp)
             subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
                             '-subj', '/CN=Cast fixture', '-keyout', str(folder/'key.pem'),

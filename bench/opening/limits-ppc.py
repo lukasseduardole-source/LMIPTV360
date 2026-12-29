@@ -102,7 +102,7 @@ def main():
         folder = args.work/('product-'+level)
         folder.mkdir(exist_ok=True)
         log = folder/'build.log'
-        f = args.build_dir/'CMakeFiles/tube360.dir/flags.make'
+        f = args.build_dir/'CMakeFiles/lmiptv360.dir/flags.make'
         includes = flags(f, 'CXX_INCLUDES')+['-I'+str(args.prefix/'include')]
         definitions = flags(f, 'CXX_DEFINES')
         release_flags = flags(f, 'CXX_FLAGS')

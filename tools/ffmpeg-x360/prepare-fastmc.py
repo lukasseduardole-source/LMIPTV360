@@ -8,7 +8,7 @@ import sys
 root = Path(sys.argv[1]) / "libavcodec"
 # A árvore chega aqui recém-extraída da tarball (arquivos originais sobrescritos); h264-fastmc.c, que a tarball não tem, pode
 # sobrar de uma preparação anterior e é simplesmente sobrescrito. Recusa só se os arquivos PATCHADOS já tiverem o patch.
-if "ff_tube360_fastmc_bind" in (root / "h264chroma.c").read_text():
+if "ff_lmiptv360_fastmc_bind" in (root / "h264chroma.c").read_text():
     raise RuntimeError("h264chroma.c já tem o patch fastmc: extraia a tarball de novo antes de preparar")
 shutil.copyfile(Path(__file__).with_name("h264-fastmc.c"), root / "h264-fastmc.c")
 
@@ -24,11 +24,11 @@ text = path.read_text()
 at = text.rfind("\n}")
 if at < 0 or text[at+2:].strip():
     raise RuntimeError("ff_h264chroma_init incompatível")
-decl = "\nvoid ff_tube360_fastmc_bind(const H264ChromaContext *c, int bit_depth);\n"
+decl = "\nvoid ff_lmiptv360_fastmc_bind(const H264ChromaContext *c, int bit_depth);\n"
 anchor = '#include "h264chroma.h"'
 if text.count(anchor) != 1:
     raise RuntimeError("header de h264chroma.c incompatível")
-text = text[:at] + "\n    ff_tube360_fastmc_bind(c, bit_depth);" + text[at:]
+text = text[:at] + "\n    ff_lmiptv360_fastmc_bind(c, bit_depth);" + text[at:]
 path.write_text(text.replace(anchor, anchor + decl, 1))
 
 path = root / "h264qpel.c"
@@ -39,8 +39,8 @@ if at < 0 or text[at+2:].strip() or "ff_h264qpel_init(" not in text:
 anchor = '#include "h264qpel.h"'
 if text.count(anchor) != 1:
     raise RuntimeError("header de h264qpel.c incompatível")
-text = text[:at] + "\n    ff_tube360_fastmc_bind_qpel(c, bit_depth);" + text[at:]
-path.write_text(text.replace(anchor, anchor + "\nvoid ff_tube360_fastmc_bind_qpel(const H264QpelContext *q, int bit_depth);\n", 1))
+text = text[:at] + "\n    ff_lmiptv360_fastmc_bind_qpel(c, bit_depth);" + text[at:]
+path.write_text(text.replace(anchor, anchor + "\nvoid ff_lmiptv360_fastmc_bind_qpel(const H264QpelContext *q, int bit_depth);\n", 1))
 
 path = root / "h264_mb_template.c"
 text = path.read_text()
@@ -50,11 +50,11 @@ if text.count(old_put) != 2:
 # Só a variante 4:2:0 (a segunda ocorrência); 4:2:2 fica exata.
 first = text.index(old_put)
 second = text.index(old_put, first + 1)
-new_put = ("(PIXEL_SHIFT == 0 && ff_tube360_fast_nonref && h->droppable) ? ff_tube360_fast_put : h->h264qpel.put_h264_qpel_pixels_tab,\n"
+new_put = ("(PIXEL_SHIFT == 0 && ff_lmiptv360_fast_nonref && h->droppable) ? ff_lmiptv360_fast_put : h->h264qpel.put_h264_qpel_pixels_tab,\n"
            "                              h->h264chroma.put_h264_chroma_pixels_tab,\n"
-           "                              (PIXEL_SHIFT == 0 && ff_tube360_fast_nonref && h->droppable) ? ff_tube360_fast_avg : h->h264qpel.avg_h264_qpel_pixels_tab,")
+           "                              (PIXEL_SHIFT == 0 && ff_lmiptv360_fast_nonref && h->droppable) ? ff_lmiptv360_fast_avg : h->h264qpel.avg_h264_qpel_pixels_tab,")
 text = text[:second] + new_put + text[second + len(old_put):]
-head = "extern volatile int ff_tube360_fast_nonref;\nextern qpel_mc_func ff_tube360_fast_put[4][16], ff_tube360_fast_avg[4][16];\n"
+head = "extern volatile int ff_lmiptv360_fast_nonref;\nextern qpel_mc_func ff_lmiptv360_fast_put[4][16], ff_lmiptv360_fast_avg[4][16];\n"
 anchor = "#include \"mpegutils.h\""
 if text.count(anchor) != 1:
     # o template é incluído várias vezes: o cabeçalho vai uma vez em h264_mb.c

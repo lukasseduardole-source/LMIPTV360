@@ -74,7 +74,7 @@ Não houve cópia/tradução de HG-ERIK/TubeBox360, readback ou alteração de s
 - `f33-cpu.xex`: régua FULL F30, máscaras 1/3/7, workers 4/5/6, FULL/NONREF explícitos;
   três repetições pareadas, quatro auditorias e 24 resultados quando o 137 está presente.
 - `cpu-floor.xex`: régua F30 original recompilada, mesmos cinco sintéticos/três modos.
-- `tube360.xex`: build opcional `TUBE360_F33_BENCH=ON`; `f33-playback.txt` ativa 10 s de
+- `lmiptv360.xex`: build opcional `LMIPTV360_F33_BENCH=ON`; `f33-playback.txt` ativa 10 s de
   aquecimento + 120 s de medição e encerramento automático. Mede perdas, fonte, PCM,
   diferença PTS/relógio de áudio, fila e páginas livres, sem modificar a escada de qualidade.
 - Autoplay: **`4p_9OPKgcDE 31`**, perfil 1080p30, som TV, sem servidor/conta/Nest.
@@ -147,7 +147,7 @@ python3 bench/cpu-floor/check.py --log bench/cpu-floor/results/f33-pc-run.txt \
 
 ### App, memória e clocks no PC
 
-Build com `cmake --build client/build -j2 --target tube360-quality-fixture player-state-test
+Build com `cmake --build client/build -j2 --target lmiptv360-quality-fixture player-state-test
 h264-cadence-test video-memory-test`, FFmpeg 7.1.5 limpo da F5 para o app, biblioteca F30
 instrumentada somente nas bancadas. HOME/cache/assets isolados e transporte gravado.
 
@@ -176,7 +176,7 @@ O CMake de app/F33/F30 aponta efetivamente ao GCC52, conferido nos arquivos de c
 
 | Artefato | SHA-256 |
 |---|---|
-| `client/build-x360/tube360.xex` | `d949be6e243ee1d4a8d2781796a7450d8e744d1c9820b88162fed75e2223c544` |
+| `client/build-x360/lmiptv360.xex` | `d949be6e243ee1d4a8d2781796a7450d8e744d1c9820b88162fed75e2223c544` |
 | `bench/1080p/build-xbox/f33-cpu.xex` | `9e1c442ff9a236df56c083959088205d907669606f9203a8cf5767c372515c38` |
 | `bench/1080p/build-xbox/f33-kernels.xex` | `59e26089d068e004ef5c5867f63b55db7f9c5c6c3a335f51eb89d3f083365bd3` |
 | `bench/cpu-floor/build-xbox/cpu-floor.xex` | `3ae42dbc9bc30f68f6071b4639c4f7b9e73913775ac339c8894c1654cbb7e53f` |
@@ -185,7 +185,7 @@ O CMake de app/F33/F30 aponta efetivamente ao GCC52, conferido nos arquivos de c
 que o Xenia ignora em bibliotecas; o build não é prova de reprodução no emulador ou console.
 As primeiras tentativas que falharam estão identificadas nos logs, separadas da prova final:
 protótipos ausentes (corrigidos), compilador antigo recusado pelo SDK e target de teste sem link
-com `tube360-cast` (corrigido). Não se suprimiu o guard para conseguir o XEX.
+com `lmiptv360-cast` (corrigido). Não se suprimiu o guard para conseguir o XEX.
 
 ## 3. O que falta verificar
 
@@ -213,7 +213,7 @@ Este relatório/evidência de compilador entra em commit posterior. Histórico s
 
 Pontos de colisão possíveis:
 
-- `main.cpp`: apenas include/instância/tick da sonda sob `TUBE360_F33_BENCH`, nove linhas;
+- `main.cpp`: apenas include/instância/tick da sonda sob `LMIPTV360_F33_BENCH`, nove linhas;
   `i18n.hpp` não foi alterado. Não há alteração de UI/strings de produto.
 - `player_h264.hpp`: criação do orçamento na primeira imagem/mudança de altura e telemetria;
   nenhuma linha da adaptação `lowerVideo`/subir/descer perfil foi alterada. Coordenar a região

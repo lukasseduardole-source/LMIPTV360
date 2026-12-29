@@ -30,7 +30,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def clean_xex(build, converter, app_name, stem="tube360"):
+def clean_xex(build, converter, app_name, stem="lmiptv360"):
     original = read_file(build / (stem + ".xex"))
     if not original.startswith(b"XEX2"):
         raise ValueError("Build output is not an XEX2 executable")
@@ -54,16 +54,16 @@ def clean_xex(build, converter, app_name, stem="tube360"):
         if section[2] & 4 and elf[offset:offset + size] != sanitized[offset:offset + size]:
             raise ValueError("Path replacement would alter an executable section")
     read_file(converter)
-    with tempfile.TemporaryDirectory(prefix="tube360-package-") as directory:
+    with tempfile.TemporaryDirectory(prefix="lmiptv360-package-") as directory:
         stage = Path(directory)
         command = [sys.executable, str(converter), "--title-id", "0x58545542",
                    "--title-name", app_name, "--version", "1.0.0.0",
-                   str(stage / "tube360.elf"), str(stage / "default.xex")]
-        (stage / "tube360.elf").write_bytes(elf)
+                   str(stage / "lmiptv360.elf"), str(stage / "default.xex")]
+        (stage / "lmiptv360.elf").write_bytes(elf)
         subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if read_file(stage / "default.xex") != original:
             raise ValueError("ELF/converter/title does not reproduce the current build XEX exactly")
-        (stage / "tube360.elf").write_bytes(sanitized)
+        (stage / "lmiptv360.elf").write_bytes(sanitized)
         subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         result = read_file(stage / "default.xex")
     if not result.startswith(b"XEX2"):
@@ -85,7 +85,7 @@ def main():
         parser.error("Use a version such as 0.3.0 or 0.3.0-rc.1")
 
     cache = read_file(args.build_dir / "CMakeCache.txt").decode()
-    for option in ("TUBE360_F33_BENCH", "TUBE360_F40_BENCH"):
+    for option in ("LMIPTV360_F33_BENCH", "LMIPTV360_F40_BENCH"):
         match = re.search(rf"^{option}:[^=\n]+=(.*)$", cache, re.M)
         if match:
             value = match[1].strip().upper()
@@ -103,7 +103,7 @@ def main():
         files[filename] = read_file(ROOT / "deploy/xbox" / filename)
     for name in ("LICENSE", "THIRD_PARTY.md", "docs/PRIVACY.md"):
         files[name] = read_file(ROOT / name)
-    # A arte do Aurora também vai embutida no tube360.xex (src/aurora_art.hpp); esta cópia serve para colocar à mão.
+    # A arte do Aurora também vai embutida no lmiptv360.xex (src/aurora_art.hpp); esta cópia serve para colocar à mão.
     for name in ("GC58545542.asset", "BK58545542.asset", "GL58545542.asset", "README.txt"):
         files["aurora-art/" + name] = read_file(ROOT / "art/aurora" / name)
     notices = {
@@ -124,7 +124,7 @@ def main():
         files["licenses/" + name] = read_file(ROOT / source)
     # SDL's notice is in its matching source checkout, located via its build cache.
     title = re.search(r"^APP_NAME:[^=]+=(.+)$", cache, re.M)
-    app_name = args.app_name or (title[1] if title else "Tube360")
+    app_name = args.app_name or (title[1] if title else "LMIPTV360")
     match = re.search(r"^SDL3_DIR:[^=]+=(.+)$", cache, re.M)
     if not match:
         raise ValueError("SDL3_DIR is missing from the Xbox CMake cache")
@@ -139,13 +139,13 @@ def main():
         files["licenses/" + name + ".txt"] = read_file(ROOT / "client/third_party" / name)
 
     executable, original, replacements = clean_xex(args.build_dir, args.xex_converter, app_name)
-    is_test = b"TUBE360-DISPOSABLE-UPDATE-TEST" in executable
+    is_test = b"LMIPTV360-DISPOSABLE-UPDATE-TEST" in executable
     if is_test != args.test_package:
         raise ValueError("Test trust configuration requires --test-package; production packages refuse test binaries")
     launcher, launcher_original, launcher_replacements = clean_xex(
-        args.build_dir, args.xex_converter, app_name, "tube360-launcher")
+        args.build_dir, args.xex_converter, app_name, "lmiptv360-launcher")
     # O cache pode estar OFF com um XEX antigo: conferir também os bytes que sairão no pacote.
-    for name, data in (("tube360.xex", executable), ("default.xex", launcher)):
+    for name, data in (("lmiptv360.xex", executable), ("default.xex", launcher)):
         for marker in BENCHMARK_MARKERS:
             if marker in data:
                 raise ValueError(f"{name}: benchmark/mute marker {marker.decode()!r}")
@@ -154,11 +154,11 @@ def main():
     if not args.test_package and (production_key not in executable or production_key not in launcher):
         raise ValueError("Public app and launcher must both embed the production public key")
     files["default.xex"] = launcher
-    files["tube360.xex"] = executable
+    files["lmiptv360.xex"] = executable
     files["START-HERE.txt"] = (
-        f"Tube360 {args.version} - Xbox 360\n\n"
+        f"LMIPTV360 {args.version} - Xbox 360\n\n"
         "EN: Copy this entire folder to writable Xbox storage. Open default.xex with Aurora, FSD or XeXMenu.\n"
-        "Keep default.xex (launcher), tube360.xex (app) and the four noto-sans-arabic-*.ttf fonts together. The inter-*.ttf fonts are optional: the app carries a copy and uses the ones beside it first.\n"
+        "Keep default.xex (launcher), lmiptv360.xex (app) and the four noto-sans-arabic-*.ttf fonts together. The inter-*.ttf fonts are optional: the app carries a copy and uses the ones beside it first.\n"
         "Arabic: Settings > Language; connected letters and RTL text, controller navigation stays the same.\n"
         "App updates: Settings > App updates, A to download, B to cancel. Reopen default.xex to install.\n"
         "If the new app cannot confirm startup, the next launch restores the previous app.\n"
@@ -167,7 +167,7 @@ def main():
         "Allow three app copies of free space. YouTube rule fixes also arrive signed automatically.\n"
         "v0.3.2 is the last version with a companion server. Example files are inactive until renamed.\n"
         "PRIVACY: Automatic error reports are ON. After a crash/hang, the next launch sends sanitized diagnostics\n"
-        "to https://tube360.hypermind.space/api/report (30 days; private triage items can remain longer).\n"
+        "to https://lmiptv360.hypermind.space/api/report (30 days; private triage items can remain longer).\n"
         "No IPs, video IDs, Cast names or tokens. Disable in Settings > Error reports or create\n"
         "no-error-reports.txt beside default.xex BEFORE launching. Details and scrubber: docs/PRIVACY.md.\n"
         "Nest: host + port on line 1, display name on line 2. Use your speaker's real LAN IP.\n"
@@ -176,16 +176,16 @@ def main():
         "Sleep timer: 15 min to 2 h or end of video; the console powers itself off, without a PC.\n"
         "Aurora art: a few seconds after opening, the app puts its cover, background and icon into Aurora's Data\\GameData\\58545542_* folders, replacing only Aurora's 2048-byte placeholders, once. By hand: aurora-art/README.txt. Off: create no-aurora-art.txt beside default.xex.\n\n"
         "PT: Copie esta pasta inteira para armazenamento gravavel do Xbox. Abra default.xex no Aurora/FSD/XeXMenu.\n"
-        "Mantenha default.xex (lancador), tube360.xex (app) e as quatro fontes noto-sans-arabic-*.ttf juntos. As fontes inter-*.ttf sao opcionais: o app leva uma copia e usa primeiro as que estiverem ao lado.\n"
+        "Mantenha default.xex (lancador), lmiptv360.xex (app) e as quatro fontes noto-sans-arabic-*.ttf juntos. As fontes inter-*.ttf sao opcionais: o app leva uma copia e usa primeiro as que estiverem ao lado.\n"
         "Arabe: Configuracoes > Idioma; letras conectadas e texto RTL, mesmos controles.\n"
         "Atualize em Configuracoes > Atualizacoes do app: A baixa, B cancela. Reabra default.xex para instalar.\n"
         "Sem confirmacao de inicio do novo app, a proxima abertura restaura o anterior.\n"
         "Vindo da v0.3.0/v0.3.1: feche o app e copie esta pasta inteira uma ultima vez.\n"
-        "Preserve configuracoes/conta; substitua OS DOIS XEX juntos. Nao renomeie tube360.xex para default.xex.\n"
+        "Preserve configuracoes/conta; substitua OS DOIS XEX juntos. Nao renomeie lmiptv360.xex para default.xex.\n"
         "Reserve espaco para tres copias do app. As regras do YouTube tambem chegam assinadas sozinhas.\n"
         "A v0.3.2 e a ultima com servidor auxiliar. Exemplos sao inativos ate renomear.\n"
         "PRIVACIDADE: Relatorios de erro LIGADOS. Apos falha/travamento, o launcher envia diagnosticos limpos\n"
-        "a https://tube360.hypermind.space/api/report (30 dias; itens privados podem durar mais).\n"
+        "a https://lmiptv360.hypermind.space/api/report (30 dias; itens privados podem durar mais).\n"
         "Sem IPs, IDs de video, nomes Cast ou tokens. Desligue em Configuracoes > Relatorios de erro ou crie\n"
         "no-error-reports.txt junto do default.xex ANTES de abrir. Detalhes e limpeza: docs/PRIVACY.md.\n"
         "Nest: host + porta na linha 1, nome na linha 2. Use o IP local real da caixa.\n"
@@ -193,11 +193,11 @@ def main():
         "Saia com B ate a navegacao antes de fechar o app para o STOP chegar a caixa.\n\n"
         "Timer: 15 min a 2 h ou fim do video; o proprio console desliga, sem PC.\n"
         "Arte no Aurora: alguns segundos depois de abrir, o app coloca capa, fundo e icone nas pastas Data\\GameData\\58545542_* do Aurora, trocando so os placeholders de 2048 bytes, uma vez. A mao: aurora-art/README.txt. Desligar: crie no-aurora-art.txt ao lado do default.xex.\n\n"
-        "Setup / instalacao: https://github.com/revive360/tube360\n"
+        "Setup / instalacao: https://github.com/revive360/lmiptv360\n"
         "Keep the license notices. Matching source/relink materials accompany the public release.\n"
     ).encode()
     if args.test_package:
-        files["TEST-ONLY.txt"] = b"Disposable signing key and LAN HTTP. Never publish or copy over your normal Tube360 folder.\n"
+        files["TEST-ONLY.txt"] = b"Disposable signing key and LAN HTTP. Never publish or copy over your normal LMIPTV360 folder.\n"
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     manifest = {
         "version": args.version, "source_commit": revision,
@@ -216,11 +216,11 @@ def main():
             raise ValueError(f"Private home path or 192.168 address found in package member: {name}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in (("tube360.xex", executable),):
+    for name, data in (("lmiptv360.xex", executable),):
         (args.output_dir / name).write_bytes(data)
         (args.output_dir / (name + ".sha256")).write_text(f"{digest(data)}  {name}\n")
-    folder_name = "Tube360 Teste" if args.test_package else "Tube360"
-    output = args.output_dir / f"tube360-v{args.version}-xbox360.zip"
+    folder_name = "LMIPTV360 Teste" if args.test_package else "LMIPTV360"
+    output = args.output_dir / f"lmiptv360-v{args.version}-xbox360.zip"
     fd, temporary = tempfile.mkstemp(prefix=output.name + ".", dir=args.output_dir)
     try:
         with os.fdopen(fd, "wb") as stream:
@@ -239,7 +239,7 @@ def main():
     if not sevenzip:
         raise ValueError("7z or 7zz is required to create the matching .7z archive")
     seven = output.with_suffix(".7z")
-    with tempfile.TemporaryDirectory(prefix="tube360-archive-", dir=args.output_dir.resolve()) as directory:
+    with tempfile.TemporaryDirectory(prefix="lmiptv360-archive-", dir=args.output_dir.resolve()) as directory:
         stage = Path(directory)
         for name, data in sorted(files.items()):
             target = stage / folder_name / name

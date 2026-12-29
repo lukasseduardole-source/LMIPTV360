@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def run(*args):
     return subprocess.run([str(x) for x in args], check=True, stdout=subprocess.PIPE).stdout
 
-with tempfile.TemporaryDirectory(prefix='tube360-update-') as temp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-update-') as temp:
     base = Path(temp)
     key = base/'key.pem'
     run(sys.executable, ROOT/'tools/sign-updates.py', '--key', key, 'keygen')
@@ -59,8 +59,8 @@ with tempfile.TemporaryDirectory(prefix='tube360-update-') as temp:
     (v2dir/'default.sealed').write_bytes(sign_updates.seal_bytes(defaults_text,rules_key))
     # O passo do CMake do núcleo (regras embutidas cifradas) usa o mesmo selador e o mesmo envelope.
     header=base/'rules-default.hpp'
-    subprocess.run([sys.executable,str(ROOT/'tools/seal-default-rules.py'),str(ROOT/'client/src/yt/rules-default.json'),str(header)],check=True,env={**os.environ,'TUBE360_RULES_KEY_HEX':rules_key.hex()})
-    assert '#define TUBE360_DEFAULT_RULES_SEALED 1' in header.read_text() and 'tube360-rules' not in header.read_text()
+    subprocess.run([sys.executable,str(ROOT/'tools/seal-default-rules.py'),str(ROOT/'client/src/yt/rules-default.json'),str(header)],check=True,env={**os.environ,'LMIPTV360_RULES_KEY_HEX':rules_key.hex()})
+    assert '#define LMIPTV360_DEFAULT_RULES_SEALED 1' in header.read_text() and 'lmiptv360-rules' not in header.read_text()
     # Pure-Python XChaCha20-Poly1305 confere com a biblioteca de referência (e com o monocypher, no teste em C++).
     # A imagem do CI não traz o pacote `cryptography`; aí a referência é só o monocypher do teste em C++.
     try:
@@ -94,10 +94,10 @@ with tempfile.TemporaryDirectory(prefix='tube360-update-') as temp:
     sign('script.json',invalid)
     payload=base/'download.xex';payload.write_bytes(b'XEX2'+b'A'*(10*1024*1024-4))
     run(sys.executable,ROOT/'tools/sign-updates.py','--key',key,'manifest',payload,
-        '--build','2','--version','0.3.1','--url','https://github.com/PedroHenrique0713/tube360/releases/download/v0.3.1/tube360.xex',
+        '--build','2','--version','0.3.1','--url','https://github.com/PedroHenrique0713/lmiptv360/releases/download/v0.3.1/lmiptv360.xex',
         '--notes-en','Fixture update.','--notes-pt','Atualização de teste.','--output',base/'app.json')
     run(sys.executable,ROOT/'tools/sign-updates.py','--key',key,'manifest',payload,
-        '--build','3','--version','0.3.2','--url','https://github.com/revive360/tube360/releases/download/v0.3.2/tube360.xex',
+        '--build','3','--version','0.3.2','--url','https://github.com/revive360/lmiptv360/releases/download/v0.3.2/lmiptv360.xex',
         '--notes-en','Organization fixture.','--notes-pt','Teste da organização.','--output',base/'org.json')
     print(run(sys.argv[1],base,ROOT/'client/src/yt/rules-default.json').decode(),end='')
     if len(sys.argv)>2:

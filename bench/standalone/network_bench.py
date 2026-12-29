@@ -25,7 +25,7 @@ def command(*args):
 command("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=localhost",
         "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", str(work / "key.pem"), "-out", str(work / "cert.pem"))
 (work / "roots.hpp").write_text('static const char ytRoots[]=R"CA(' + (work / "cert.pem").read_text() + ')CA";\n')
-# A CA só entra nesta cópia do objeto https, nunca em tube360 ou no .xex.
+# A CA só entra nesta cópia do objeto https, nunca em lmiptv360 ou no .xex.
 command("c++", "-std=c++20", "-O2", "-I" + str(work), "-I" + str(root / "client/src/yt"),
         "-I" + str(root / ".work/src/curl-xenon-a6b70bd06820e1c625f47fe0e592e08c5daaa6b4/include"),
         "-c", str(root / "client/src/yt/https.cpp"), "-o", str(work / "https.o"))

@@ -1,4 +1,4 @@
-// Renderizador 2D do Tube360 em Vulkan 1.0: retângulos arredondados, imagens, texto e o quadro do vídeo (YUV).
+// Renderizador 2D do LMIPTV360 em Vulkan 1.0: retângulos arredondados, imagens, texto e o quadro do vídeo (YUV).
 // O mesmo código no Fedora (Mesa + janela do SDL) e no 360 (vulkan4xenon, VK_KHR_display). Só 2D: sem profundidade
 // e sem pós-processamento.
 #pragma once
@@ -26,9 +26,9 @@
 #ifdef __XSDK__
 #include "xsdk/log.h"
 #include "shaders_bundle.h"
-extern "C" int tube360_set_output(int height);
-extern "C" int tube360_output_fixed(void);
-extern "C" float tube360_output_aspect(void);
+extern "C" int lmiptv360_set_output(int height);
+extern "C" int lmiptv360_output_fixed(void);
+extern "C" float lmiptv360_output_aspect(void);
 #define LOG(...) xsdk_log_write(__VA_ARGS__)
 #else
 #include <SDL3/SDL_vulkan.h>
@@ -354,7 +354,7 @@ inline bool packFonts(const std::string& dir, const std::vector<FontSpec>& specs
   return true;
 }
 inline bool loadFonts(Gfx& g, const std::string& dir, const std::vector<FontSpec>& specs, FontAtlas* prepared = nullptr) {
-  if(tube360_board_sim_step(TUBE360_SIM_FONTS))return false;
+  if(lmiptv360_board_sim_step(LMIPTV360_SIM_FONTS))return false;
   FontAtlas built;
   if (!prepared && !packFonts(dir,specs,g.scale,built))return false;
   auto& atlas = prepared ? *prepared : built;
@@ -396,7 +396,7 @@ inline bool loadArabic(Gfx& g) {
     auto& data=files[file];
     if (data.empty()) {
       bool embedded=false;
-      if (!fontsrc::load(g.fontDir,file.c_str(),data,&embedded)) { stbtt_PackEnd(&pc); LOG("Arabic font missing: %s. Copy all inter-*.ttf and noto-sans-arabic-*.ttf beside default.xex and tube360.xex.",file.c_str()); return false; }
+      if (!fontsrc::load(g.fontDir,file.c_str(),data,&embedded)) { stbtt_PackEnd(&pc); LOG("Arabic font missing: %s. Copy all inter-*.ttf and noto-sans-arabic-*.ttf beside default.xex and lmiptv360.xex.",file.c_str()); return false; }
       if (embedded) LOG("fonte embutida: %s (ausente ou inválida em %s)", file.c_str(), g.fontDir.c_str());
       fileBytes+=data.size();
     }
@@ -800,19 +800,19 @@ inline void updatePixelAspect(Gfx& g) {
   if (std::fabs(g.pixelAspect - 1.f) > .01f) LOG("saida: pixel %.3f:1 (aspecto fisico %.3f, framebuffer %ux%u)",g.pixelAspect,aspect,g.extent.width,g.extent.height);
 }
 inline bool init(Gfx& g, int W, int H, const char* title, const std::function<void(int)>& prepareFonts = {}) { // O-boot
-  tube360_video_policy_init();
-  g.simFrameDelay=tube360_board_sim_frame_delay();
+  lmiptv360_video_policy_init();
+  g.simFrameDelay=lmiptv360_board_sim_frame_delay();
 #ifndef __XSDK__
   if(const char* o=std::getenv("XT_FILL_OPT"))g.fillOpt=std::strcmp(o,"0")!=0;
   g.fillStats=std::getenv("XT_FILL_STATS")!=nullptr;
   g.fillStatsTop=std::getenv("XT_FILL_STATS")&&std::atoi(std::getenv("XT_FILL_STATS"))>=2;
-  if(tube360_board_sim_step(TUBE360_SIM_DISPLAY) || tube360_board_sim_extent(H,tube360_native_video(),&W,&H)<0) {
+  if(lmiptv360_board_sim_step(LMIPTV360_SIM_DISPLAY) || lmiptv360_board_sim_extent(H,lmiptv360_native_video(),&W,&H)<0) {
     SDL_SetError("board-sim: display-open rejected (injected failure or safe interlaced viewport)");
     return false;
   }
 #endif
 #ifdef __XSDK__
-  int requested=H; H=tube360_set_output(H); W=H*16/9;
+  int requested=H; H=lmiptv360_set_output(H); W=H*16/9;
   LOG("saida: solicitada %dp, altura selecionada %d; framebuffer real na extensao display",requested,H);
 #endif
   if (prepareFonts) prepareFonts(H); // O-boot: a política de saída já escolheu a altura.
@@ -898,31 +898,31 @@ inline bool init(Gfx& g, int W, int H, const char* title, const std::function<vo
 
 inline float outputAspect() {
 #ifdef __XSDK__
-  return tube360_output_aspect();
+  return lmiptv360_output_aspect();
 #else
-  return tube360_board_sim_aspect();
+  return lmiptv360_board_sim_aspect();
 #endif
 }
 inline bool fixedOutput() {
 #ifdef __XSDK__
-  return tube360_output_fixed();
+  return lmiptv360_output_fixed();
 #else
   // Só na bancada desktop: exercita o mesmo veto de saída sem simular uma placa real.
   static bool fixed=std::getenv("XT_TEST_FIXED_OUTPUT") && !std::strcmp(std::getenv("XT_TEST_FIXED_OUTPUT"),"1");
-  return fixed || (tube360_board_sim_active() && (!tube360_native_video() || tube360_board_sim_sd()));
+  return fixed || (lmiptv360_board_sim_active() && (!lmiptv360_native_video() || lmiptv360_board_sim_sd()));
 #endif
 }
 inline bool output(Gfx& g, int height) {
   g.outputRejected=false;
   boot_event("begin","settings.output","requested=%d current=%ux%u fixed=%d",height,g.extent.width,g.extent.height,fixedOutput());
-  if(tube360_board_sim_step(TUBE360_SIM_OUTPUT)){g.outputRejected=true;boot_event("error","settings.output","injected failure before GPU teardown");return false;}
+  if(lmiptv360_board_sim_step(LMIPTV360_SIM_OUTPUT)){g.outputRejected=true;boot_event("error","settings.output","injected failure before GPU teardown");return false;}
   if(fixedOutput()) {
     LOG("saida: modo fixo mantém %ux%u; pedido %dp salvo",g.extent.width,g.extent.height,height);
     boot_event("end","settings.output","requested=%d actual=%ux%u fixed: display, framebuffer, pipelines and atlas unchanged",height,g.extent.width,g.extent.height);return false;
   }
 #ifndef __XSDK__
   int width=height==480?640:height*16/9;
-  if(tube360_board_sim_extent(height,tube360_native_video(),&width,&height)<0)return false;
+  if(lmiptv360_board_sim_extent(height,lmiptv360_native_video(),&width,&height)<0)return false;
 #endif
   quiesce(g,"output change");
   boot_event("begin","settings.output-retire","pipelines, framebuffers and swapchain; GPU stopped");
@@ -932,7 +932,7 @@ inline bool output(Gfx& g, int height) {
   vkDestroyRenderPass(g.dev,g.pass,nullptr); vkDestroySwapchainKHR(g.dev,g.swap,nullptr);
   boot_event("end","settings.output-retire","retired");
 #ifdef __XSDK__
-  height=tube360_set_output(height);
+  height=lmiptv360_set_output(height);
   vkDestroySurfaceKHR(g.inst,g.surface,nullptr); g.surface=displaySurface(g);
 #else
   SDL_SetWindowSize(g.win,width,height);

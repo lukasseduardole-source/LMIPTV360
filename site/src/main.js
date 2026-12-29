@@ -739,13 +739,13 @@
     });
   });
 
-  const sessionKey = 'tube360.github.v2';
+  const sessionKey = 'lmiptv360.github.v2';
   const statsTTL = 5 * 60 * 1000;
   let statsPending = false;
   let memorySession = null;
-  let githubRepo = 'revive360/tube360';
+  let githubRepo = 'revive360/lmiptv360';
   const safeReleaseURL = value => {
-    try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'github.com' && ['/revive360/tube360/releases/download/', '/PedroHenrique0713/tube360/releases/download/'].some(prefix => url.pathname.startsWith(prefix)) ? url.href : null; } catch { return null; }
+    try { const url = new URL(value); return url.protocol === 'https:' && url.hostname === 'github.com' && ['/revive360/lmiptv360/releases/download/', '/PedroHenrique0713/lmiptv360/releases/download/'].some(prefix => url.pathname.startsWith(prefix)) ? url.href : null; } catch { return null; }
   };
   function readSession() {
     try { return JSON.parse(sessionStorage.getItem(sessionKey)); } catch { return memorySession; }
@@ -820,15 +820,15 @@
     }
     if (data?.latestRelease || release) communityData.latestRelease = data.latestRelease || release;
     communitySnapshot.textContent = JSON.stringify(communityData);
-    document.dispatchEvent(new CustomEvent('tube360:stats', { detail: communityData }));
+    document.dispatchEvent(new CustomEvent('lmiptv360:stats', { detail: communityData }));
   }
   async function githubData(path, repository = githubRepo) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4500);
     try {
       const response = await fetch(`https://api.github.com/repos/${repository}${path}`, { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } });
-      if (response.status === 404 && repository === 'revive360/tube360') {
-        githubRepo = 'PedroHenrique0713/tube360';
+      if (response.status === 404 && repository === 'revive360/lmiptv360') {
+        githubRepo = 'PedroHenrique0713/lmiptv360';
         return await githubData(path, githubRepo);
       }
       return response.ok ? await response.json() : null;
@@ -901,11 +901,11 @@
   $$('section[id], footer[id]').forEach(section => sectionObserver.observe(section));
   const notice = $('#language-notice');
   let dismissed = false;
-  try { dismissed = localStorage.getItem('tube360.language-dismissed') === '1'; } catch {}
+  try { dismissed = localStorage.getItem('lmiptv360.language-dismissed') === '1'; } catch {}
   if (locale === 'en' && navigator.language.toLowerCase().startsWith('pt') && !dismissed) notice.hidden = false;
   $('#dismiss-language').addEventListener('click', () => {
     notice.hidden = true;
-    try { localStorage.setItem('tube360.language-dismissed', '1'); } catch {}
+    try { localStorage.setItem('lmiptv360.language-dismissed', '1'); } catch {}
   });
   $$('[data-copy]').forEach(button => button.addEventListener('click', async () => {
     const code = document.getElementById(button.dataset.copy);
@@ -963,5 +963,5 @@
       gsap.set(motionTargets, { autoAlpha: 1, y: 0, scale: 1 });
     });
   }
-  document.documentElement.dataset.tube360Ready = 'true';
+  document.documentElement.dataset.lmiptv360Ready = 'true';
 })();

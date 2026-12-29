@@ -23,7 +23,7 @@ público não informa duração: nesse caso, usamos a duração registrada duran
 
 ## Arquivo e limites
 
-`local-library.json`, ao lado de `tube360.xex`, contém IDs, títulos, canais, durações e posições.
+`local-library.json`, ao lado de `lmiptv360.xex`, contém IDs, títulos, canais, durações e posições.
 Não contém tokens, cookies nem links de mídia. É uma lista de referências; os vídeos não ficam offline.
 Não inclua esse arquivo nem `local-library.json.tmp` em Git, releases ou pacotes compartilhados.
 O empacotador existente usa uma lista explícita de arquivos e não inclui esses dados.

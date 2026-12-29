@@ -24,9 +24,9 @@ int main(int argc,char** argv){
     assert(!powerDownXbox());assert(state()=="open");return 0;
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-timer-session-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-timer-session-') as temporary:
     base=Path(temporary);cpp=base/'timer.cpp';cpp.write_text(source)
-    boot=list(build.rglob('libtube360-boot.a'));assert len(boot)==1
+    boot=list(build.rglob('liblmiptv360-boot.a'));assert len(boot)==1
     binary=base/'timer'
     subprocess.run(['c++','-std=c++20','-D__XSDK__','-I'+str(ROOT/'client/src'),
                     '-I'+str(ROOT/'.work/native-display/xsdk/include'),str(cpp),str(boot[0]),'-pthread','-o',str(binary)],check=True)

@@ -5,12 +5,12 @@
 extern "C" {
 #include <libavutil/cpu.h>
 #ifdef __XSDK__
-void ff_tube360_set_vmx(unsigned mask);
+void ff_lmiptv360_set_vmx(unsigned mask);
 #endif
 }
 static void setMask(unsigned mask) {
 #ifdef __XSDK__
-    ff_tube360_set_vmx(mask);
+    ff_lmiptv360_set_vmx(mask);
 #else
     (void)mask;
 #endif

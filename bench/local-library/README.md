@@ -6,7 +6,7 @@ Da raiz do worktree:
 
 ```sh
 JOBS=2 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j2 --target tube360 arabic-text-test
+cmake --build client/build -j2 --target lmiptv360 arabic-text-test
 cmake -S bench/local-library -B .work/local-build
 cmake --build .work/local-build -j2
 ctest --test-dir .work/local-build --output-on-failure

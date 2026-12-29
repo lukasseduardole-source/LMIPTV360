@@ -31,8 +31,8 @@ for name in ('normal','missing-fonts','embedded-fonts','video-fail','sdl-fail','
     env.update(HOME=str(folder),XDG_CACHE_HOME=str(folder/'cache'),SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_YT_REPLAY=str(folder),XT_SHOT=str(shot),XT_SHOT_MS='1000',XT_KEYS='B' if name.endswith('fail') or name=='missing-fonts' else '')
     if name=='video-fail':env['XT_STARTUP_ERROR']='video'
     if name=='missing-fonts':env['XT_NO_EMBEDDED_FONTS']='1'  # sem a reserva embutida, o preflight de fontes ainda reprova
-    if name=='sdl-fail':env['SDL_AUDIO_DRIVER']='tube360-missing'
-    run=subprocess.run([str(BUILD/'tube360')],cwd=folder,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=15)
+    if name=='sdl-fail':env['SDL_AUDIO_DRIVER']='lmiptv360-missing'
+    run=subprocess.run([str(BUILD/'lmiptv360')],cwd=folder,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=15)
     (folder/'stdout.log').write_bytes(run.stdout)
     expected=0 if name in ('normal','long-path','embedded-fonts','stale-probe') else 1
     assert run.returncode==expected,(name,run.returncode,run.stdout[-1500:])
@@ -69,7 +69,7 @@ for name in ('normal','missing-fonts','embedded-fonts','video-fail','sdl-fail','
 
 report=base/'report'
 libraries=[]
-for name in ('libtube360-update-core.a','libmbedcrypto.a'):
+for name in ('liblmiptv360-update-core.a','libmbedcrypto.a'):
     matches=list(BUILD.rglob(name))
     assert len(matches)==1,(name,matches)
     libraries.append(str(matches[0]))
@@ -133,7 +133,7 @@ env.update(HOME=str(folder),XDG_CACHE_HOME=str(folder/'cache'),SDL_VIDEO_DRIVER=
 ready,notify=os.pipe()
 try:
     env['BOOT_TEST_READY_FD']=str(notify)
-    with (folder/'stdout.log').open('wb') as out, subprocess.Popen([str(BUILD/'tube360')],cwd=folder,env=env,
+    with (folder/'stdout.log').open('wb') as out, subprocess.Popen([str(BUILD/'lmiptv360')],cwd=folder,env=env,
              stdout=out,stderr=subprocess.STDOUT,pass_fds=(notify,)) as proc:
         try:
             expect_byte(ready,b'R')
@@ -163,7 +163,7 @@ for mode,last in (('late','state=end ok=1 errno=0'),('enospc','state=failed ok=0
     ready,notify=os.pipe()
     try:
         env['BOOT_TEST_READY_FD']=str(notify)
-        with (folder/'stdout.log').open('wb') as out, subprocess.Popen([str(BUILD/'tube360')],cwd=folder,env=env,
+        with (folder/'stdout.log').open('wb') as out, subprocess.Popen([str(BUILD/'lmiptv360')],cwd=folder,env=env,
                  stdout=out,stderr=subprocess.STDOUT,pass_fds=(notify,)) as proc:
             try:
                 expect_byte(ready,b'R')

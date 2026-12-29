@@ -125,7 +125,7 @@ def run(name, silence=False, permanent=False, missing_time=False, handshake_dela
     process = None
     try:
         with (WORK/(name+'.log')).open('w') as log:
-            process = subprocess.Popen([str(ROOT/'client/build/tube360')], env=env, stdout=log, stderr=log)
+            process = subprocess.Popen([str(ROOT/'client/build/lmiptv360')], env=env, stdout=log, stderr=log)
             if worker:
                 worker.start()
             assert process.wait(seconds+15) == 0

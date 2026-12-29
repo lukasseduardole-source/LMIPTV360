@@ -8,7 +8,7 @@ int main(int argc,char** argv) {
     if(!SDL_Init(SDL_INIT_EVENTS))return 3;
     if(mode=="transport") {
         auto net=yt::https();yt::Request r;
-        r.url="https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/rules.json";
+        r.url="https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/rules.json";
         r.update=true;r.maxBytes=maxDocument;
         auto res=net->send(r);
         std::cout<<J(O{{"status",J(double(res.status))},{"error",J(res.error)}}).serialize()<<'\n';
@@ -30,7 +30,7 @@ int main(int argc,char** argv) {
     }
     std::cout<<J(O{{"rules",J(double(rules()->version))},
         {"available",J(status.state==State::AVAILABLE)},{"ready",J(status.state==State::READY)},
-        {"error",J(status.error)},{"partial",J(exists(dir+"tube360.next.xex.part"))},
-        {"installed",J(read(dir+"tube360.xex"))}}).serialize()<<'\n';
+        {"error",J(status.error)},{"partial",J(exists(dir+"lmiptv360.next.xex.part"))},
+        {"installed",J(read(dir+"lmiptv360.xex"))}}).serialize()<<'\n';
     SDL_Quit();
 }

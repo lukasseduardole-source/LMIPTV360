@@ -79,8 +79,8 @@ continua +3 e restaura a prioridade anterior. Conferir os testes F34 de restaura
 
 ```bash
 PATH=<repo>/.work/src/usr/bin:$PATH \
-  JOBS=2 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release -DTUBE360_F40_BENCH=ON
-cmake --build client/build -j2 --target tube360-quality-fixture h264-policy-test player-state-test h264-cadence-test manual-quality-test reddit-contract-test
+  JOBS=2 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release -DLMIPTV360_F40_BENCH=ON
+cmake --build client/build -j2 --target lmiptv360-quality-fixture h264-policy-test player-state-test h264-cadence-test manual-quality-test reddit-contract-test
 python3 bench/1080p-app/check-summary.py
 cc -std=c11 -Wall -Wextra -Werror -Ibench/1080p-app/stub \
   bench/1080p-app/thread_test.c client/x360/ffmpeg-libc.c -pthread -o .work/thread-policy-test
@@ -99,14 +99,14 @@ rotulados; rejeita evidência truncada, falsa plataforma/afinidade/áudio/contad
 Build Xbox (configuração local `.work/build.env`, apenas caminhos públicos de toolchain):
 
 ```bash
-flock ~/.cache/tube360-frota-xbox.lock \
+flock ~/.cache/lmiptv360-frota-xbox.lock \
   systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G \
-  env TUBE360_BUILD_ENV="$PWD/.work/build.env" JOBS=2 TUBE360_F40_BENCH=ON \
-      TUBE360_F33_BENCH=OFF tools/build-xbox.sh
+  env LMIPTV360_BUILD_ENV="$PWD/.work/build.env" JOBS=2 LMIPTV360_F40_BENCH=ON \
+      LMIPTV360_F33_BENCH=OFF tools/build-xbox.sh
 python3 bench/1080p-app/stage-console.py
 ```
 
-O build normal usa `TUBE360_F40_BENCH=OFF`. O ON não faz nada sem `f40-playback.txt`:
+O build normal usa `LMIPTV360_F40_BENCH=OFF`. O ON não faz nada sem `f40-playback.txt`:
 `<medição-s> <aquecimento-s> <itag> <nest-0-ou-1> <loop-0-ou-48> <id>`.
 Não se usa `XT_H264_THREADS`, fonte falsa ou filtro forçado para obter o aceite.
 
@@ -121,15 +121,15 @@ ficam apenas na pasta temporária. Conferir no painel saída HDMI antes dos test
 F40_XBDM=<forcepush-360>/tools/xbdm.py
 F40_IP=192.168.1.50
 F40_CASE=tv137
-F40_REMOTE="HDD:\\Apps\\Tube360-F40-$F40_CASE"
+F40_REMOTE="HDD:\\Apps\\LMIPTV360-F40-$F40_CASE"
 python3 "$F40_XBDM" "$F40_IP" mkdir "$F40_REMOTE"
 for file in bench/1080p-app/.work/console/"$F40_CASE"/*; do
   python3 "$F40_XBDM" "$F40_IP" put "$file" "$F40_REMOTE\\${file##*/}"
 done
-python3 "$F40_XBDM" "$F40_IP" run "$F40_REMOTE\\tube360.xex"
+python3 "$F40_XBDM" "$F40_IP" run "$F40_REMOTE\\lmiptv360.xex"
 # Aguardar saída normal: 10 s aquecimento + 120 s medidos + abertura.
 # Timeout total da sonda: 220 s após lançamento. Sem reboot/magicboot automático.
-python3 "$F40_XBDM" "$F40_IP" get "$F40_REMOTE\\tube360.log" "bench/1080p-app/results/xbox-$F40_CASE.txt"
+python3 "$F40_XBDM" "$F40_IP" get "$F40_REMOTE\\lmiptv360.log" "bench/1080p-app/results/xbox-$F40_CASE.txt"
 python3 bench/1080p-app/summarize.py "bench/1080p-app/results/xbox-$F40_CASE.txt" "bench/1080p-app/results/xbox-$F40_CASE.json"
 ```
 

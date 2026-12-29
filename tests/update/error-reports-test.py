@@ -11,10 +11,10 @@ parser.add_argument('build',nargs='?',type=Path,default=ROOT/'client/build')
 parser.add_argument('--real-log',type=Path)
 parser.add_argument('--write-fixture',action='store_true')
 a=parser.parse_args();build=a.build.resolve()
-with tempfile.TemporaryDirectory(prefix='tube360-f54-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-f54-') as temporary:
     base = Path(temporary)
     libraries = []
-    for name in ('libtube360-update-core.a', 'libtube360-boot.a', 'libmbedcrypto.a'):
+    for name in ('liblmiptv360-update-core.a', 'liblmiptv360-boot.a', 'libmbedcrypto.a'):
         matches = list(build.rglob(name))
         assert len(matches)==1, (name,matches)
         libraries.append(str(matches[0]))

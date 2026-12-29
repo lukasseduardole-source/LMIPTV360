@@ -29,8 +29,8 @@ private_path = kit / 'private/disposable-ed25519.pem'
 private_pem = private_path.read_bytes()
 private_seed = subprocess.check_output(['openssl', 'pkey', '-in', str(private_path), '-outform', 'DER'])[-32:]
 with zipfile.ZipFile(archive) as zipped:
-    installed = zipped.read('Tube360 Teste/tube360.xex')
-    launcher = zipped.read('Tube360 Teste/default.xex')
+    installed = zipped.read('LMIPTV360 Teste/lmiptv360.xex')
+    launcher = zipped.read('LMIPTV360 Teste/default.xex')
 for binary in (installed, launcher, *(f.read_bytes() for f in (kit / 'public').glob('*.xex'))):
     # O parser PEM do mbedTLS contém o rótulo genérico; a prova procura a chave real da bancada.
     assert public_key in binary and private_pem not in binary and private_seed not in binary
@@ -44,20 +44,20 @@ assert b'TEST boot confirmation intentionally withheld' not in (kit / 'public/go
 production_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', (ROOT / 'client/src/update/public_key.hpp').read_bytes())[1]
 assert public_key != production_key
 build = ROOT / 'client/build'
-link = shlex.split((build / 'CMakeFiles/tube360.dir/link.txt').read_text())
+link = shlex.split((build / 'CMakeFiles/lmiptv360.dir/link.txt').read_text())
 libs = [x if x.startswith(('/', '-')) else str(build / x)
         for x in link if x.endswith('.a') or '.so' in x or x.startswith('-l')]
-flags = (build / 'CMakeFiles/tube360-update.dir/flags.make').read_text()
+flags = (build / 'CMakeFiles/lmiptv360-update.dir/flags.make').read_text()
 includes = shlex.split(flags.split('CXX_INCLUDES = ', 1)[1].splitlines()[0])
 includes += ['-I' + str(ROOT / 'client/third_party/monocypher')]
-with tempfile.TemporaryDirectory(prefix='tube360-real-kit-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-real-kit-') as temporary:
     folder = Path(temporary)
     executable = folder / 'kit-proof'
     subprocess.run([link[0], '-std=c++20', '-O2', *includes,
-                    '-DTUBE360_UPDATE_TEST_CONFIG="' + str(kit / 'private/test-config.hpp') + '"',
+                    '-DLMIPTV360_UPDATE_TEST_CONFIG="' + str(kit / 'private/test-config.hpp') + '"',
                     str(ROOT / 'tests/update/kit.cpp'), str(ROOT / 'client/src/update/common.cpp'),
                     str(ROOT / 'client/src/update/app.cpp'), *libs, '-o', str(executable)], check=True)
-    (folder / 'tube360.xex').write_bytes(installed)
+    (folder / 'lmiptv360.xex').write_bytes(installed)
     subprocess.run([str(executable), str(kit / 'public'), str(folder)], check=True)
 print('PASS test trust/version/failure isolation: production key unchanged, test key in all four XEX, failure hook only in failure candidate')
 spec = importlib.util.spec_from_file_location('console_kit', ROOT / 'tests/update/console-kit.py')

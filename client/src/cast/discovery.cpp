@@ -189,7 +189,7 @@ bool identify(Config& device,const std::atomic_bool& cancel,uint64_t deadline) {
     cast::Connection channel;
     // TLS no Xenon disputa CPU com o vídeo; os 600/450 ms antigos só bastavam no PC.
     if (!channel.open(device.host,device.port,budget,&cancel)) return false;
-    const std::string sender="sender-tube360-discovery";
+    const std::string sender="sender-lmiptv360-discovery";
     if (!channel.send(sender,"receiver-0",cast::connection,R"({"type":"CONNECT","origin":{}})") ||
         !channel.send(sender,"receiver-0",cast::receiver,R"({"type":"GET_STATUS","requestId":1})")) return false;
     uint64_t until=SDL_GetTicks()+remaining(deadline,2000);

@@ -2,7 +2,7 @@
 
 ```bash
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j3 --target tube360 tube360-quality-fixture yt-network-probe yt-media-test yt-contract-test player-state-test
+cmake --build client/build -j3 --target lmiptv360 lmiptv360-quality-fixture yt-network-probe yt-media-test yt-contract-test player-state-test
 client/build/yt-media-test
 client/build/yt-contract-test client/src/yt/fixtures/bench-standalone
 client/build/player-state-test
@@ -12,7 +12,7 @@ python3 bench/quality/network_e2e.py .work/quality-network
 
 A bancada HTTPS usa o curl/mbedTLS do produto contra um servidor TLS em **127.0.0.1**, com 120 ms por pedido e
 2,5 Mbit/s por conexão ou compartilhados. Não usa `tc`, cookies, YouTube ou o servidor da casa. Compila outro
-objeto `https.cpp` com uma CA descartável, exclusiva do executável de teste; as raízes de `tube360` e do `.xex`
+objeto `https.cpp` com uma CA descartável, exclusiva do executável de teste; as raízes de `lmiptv360` e do `.xex`
 continuam as de produção. Compara Range 128/512/1024 KiB, leitura 16/64 KiB, uma/duas conexões e reuso/conexão
 nova. `--faults-only` repete apenas conexão interrompida e parada de 14 s: o RangeFile precisa retomar pelo
 primeiro byte ausente e entregar os 2 MiB em ordem. Os resultados ficam em `results.json` e stdout.

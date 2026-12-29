@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gera um .c com os .asset do Aurora comprimidos (zlib) e tube360_aurora_art(nome, &comprimido, &tamanho, &fnv1a): a arte que o app grava no Aurora.
+"""Gera um .c com os .asset do Aurora comprimidos (zlib) e lmiptv360_aurora_art(nome, &comprimido, &tamanho, &fnv1a): a arte que o app grava no Aurora.
 
-A atualização automática só troca o tube360.xex, então a arte viaja dentro dele (src/aurora_art.hpp, docs/AURORA-ART.md).
+A atualização automática só troca o lmiptv360.xex, então a arte viaja dentro dele (src/aurora_art.hpp, docs/AURORA-ART.md).
 O DXT5 de uma arte chapada comprime ~14x: 1,7 MB de .asset viram ~120 KB no xex.
 
 Uso: embed-aurora-art.py saida.c arquivo.asset [arquivo.asset ...]"""
@@ -12,7 +12,7 @@ import zlib
 out, assets = Path(sys.argv[1]), [Path(p) for p in sys.argv[2:]]
 if not assets:
     raise SystemExit('no assets given')
-lines = ['// Gerado por tools/embed-aurora-art.py a partir de art/aurora/*.asset (arte do Tube360, MIT).',
+lines = ['// Gerado por tools/embed-aurora-art.py a partir de art/aurora/*.asset (arte do LMIPTV360, MIT).',
          '#include <stddef.h>', '#include <string.h>', '']
 table = []
 for index, path in enumerate(sorted(assets, key=lambda p: p.name)):
@@ -34,7 +34,7 @@ lines += ['', 'typedef struct { const char* name; const unsigned char* packed; s
           'static const AuroraArt art[] = {']
 lines += [f'    {{"{name}", art_{index}, sizeof art_{index}, {size}, {fnv}u}},' for name, index, size, fnv in table]
 lines += ['};', '',
-          'const unsigned char* tube360_aurora_art(const char* name, size_t* packed_size, size_t* size, unsigned* hash) {',
+          'const unsigned char* lmiptv360_aurora_art(const char* name, size_t* packed_size, size_t* size, unsigned* hash) {',
           '    for (size_t i = 0; i < sizeof art / sizeof art[0]; ++i)',
           '        if (!strcmp(art[i].name, name)) { *packed_size = art[i].packed_size; *size = art[i].size; *hash = art[i].hash; return art[i].packed; }',
           '    return NULL;', '}', '']

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Previa animada do cartao no app real (offscreen, rede fechada, sem som). uso: preview_app.py <raiz> <pasta B (offscreen.prepare)> <saida> [--binary <tube360-replay>]
+"""Previa animada do cartao no app real (offscreen, rede fechada, sem som). uso: preview_app.py <raiz> <pasta B (offscreen.prepare)> <saida> [--binary <lmiptv360-replay>]
 O transporte grava um pedido por linha em F47_REQUEST_LOG: o teste conta o que a previa pede numa navegacao tipica (e prova que nao baixa o base.js
 quando o player ja deixou o cache em disco). Sem rede alem do transporte gravado, sem som."""
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 ROOT, B, OUT = (Path(a).resolve() for a in sys.argv[1:4])
-BINARY = Path(sys.argv[sys.argv.index('--binary') + 1]).resolve() if '--binary' in sys.argv else B / 'tube360-replay'
+BINARY = Path(sys.argv[sys.argv.index('--binary') + 1]).resolve() if '--binary' in sys.argv else B / 'lmiptv360-replay'
 OUT.mkdir(parents=True, exist_ok=True)
 def run(name, keys, ms, extra=None, settings='lang=pt\ncols=4\nsound=tv\nvideo_mode=auto\n', assets_dir=None):
     assets = OUT / '_work' / (assets_dir or name); assets.mkdir(parents=True, exist_ok=True)

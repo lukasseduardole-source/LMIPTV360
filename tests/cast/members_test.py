@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix='tube360-f53-members-') as directory:
+    with tempfile.TemporaryDirectory(prefix='lmiptv360-f53-members-') as directory:
         folder = Path(directory)
         (folder/'account.json').write_text(json.dumps({
             'access_token': 'fake-a', 'refresh_token': 'fake-r',

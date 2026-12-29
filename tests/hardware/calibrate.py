@@ -14,7 +14,7 @@ mutants = [
     ('lost-safe-veto', policy, 'if(override>=0){native=override;', 'if(override>=0){native=1;',
      'policy.py', '--policy-source', 'sim-veto-native'),
     ('bypassed-kernel-limit', display,
-     '&& sim_height<=(int)tube360_display_height && sim_width<=(int)tube360_display_width',
+     '&& sim_height<=(int)lmiptv360_display_height && sim_width<=(int)lmiptv360_display_width',
      '&& 1', 'driver.py', '--source', 'real-kernel-limit'),
 ]
 for name, source, before, after, script, option, expected in mutants:

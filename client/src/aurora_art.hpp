@@ -1,4 +1,4 @@
-// Capa, fundo e ícone do Tube360 no Aurora (docs/AURORA-ART.md). O XboxUnity não aceita capa de homebrew, então o Aurora deixa
+// Capa, fundo e ícone do LMIPTV360 no Aurora (docs/AURORA-ART.md). O XboxUnity não aceita capa de homebrew, então o Aurora deixa
 // arquivos-placeholder de 2048 bytes em <raiz>\Data\GameData\58545542_<id>\ e o app troca SÓ o placeholder (ou o arquivo ausente)
 // pela arte embutida. Arte de verdade, outro título, outro tamanho ou pasta que não existe: nada é tocado. Nunca derruba nem atrasa o app.
 #pragma once
@@ -24,7 +24,7 @@
 // Do stb_image.h, que o main.cpp já compila (incluir o cabeçalho de novo repetiria a implementação).
 extern int stbi_zlib_decode_buffer(char* obuffer, int olen, const char* ibuffer, int ilen);
 // Gerada por tools/embed-aurora-art.py (client/aurora.cmake). Fraca: bancadas que linkam o main.cpp sem o arquivo gerado seguem sem arte.
-extern "C" const unsigned char* tube360_aurora_art(const char* name, size_t* packedSize, size_t* size, uint32_t* hash) __attribute__((weak));
+extern "C" const unsigned char* lmiptv360_aurora_art(const char* name, size_t* packedSize, size_t* size, uint32_t* hash) __attribute__((weak));
 
 namespace aurora {
 inline constexpr const char* kinds[] = {"GC58545542.asset", "BK58545542.asset", "GL58545542.asset"};  // capa, fundo, ícone + faixa
@@ -114,7 +114,7 @@ struct PosixFiles : Files {
   int remove(const std::string& path) override { return ::unlink(path.c_str()) && errno != ENOENT ? (errno ? errno : EIO) : 0; }
 };
 
-// Só pasta de verdade do Tube360: "58545542_" e oito dígitos hexadecimais.
+// Só pasta de verdade do LMIPTV360: "58545542_" e oito dígitos hexadecimais.
 inline bool folderName(const std::string& name) {
   if (name.size() != 17 || name.compare(0, 9, "58545542_")) return false;
   return std::all_of(name.begin() + 9, name.end(), [](unsigned char c) { return std::isxdigit(c) != 0; });
@@ -285,7 +285,7 @@ inline uint32_t fnv1a(const unsigned char* data, size_t size) {
 }
 using Lookup = const unsigned char* (*)(const char* name, size_t* packedSize, size_t* size, uint32_t* hash);
 struct Embedded {
-  Lookup lookup = tube360_aurora_art;
+  Lookup lookup = lmiptv360_aurora_art;
   std::vector<unsigned char> cache[kindCount];
   bool tried[kindCount] = {};
   const std::vector<unsigned char>* operator()(int kind) {

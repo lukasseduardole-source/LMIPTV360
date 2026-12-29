@@ -3,8 +3,8 @@
 # Uso: compare.sh <pasta com yt/ da base> <pasta de trabalho> ; lista as diferenças por arquivo (esperadas: só página de canal e Shorts do canal).
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; BASE="$1"; W="$2"; mkdir -p "$W"
-LIB="$ROOT/.work/channel-meta-build/yt/libtube360-yt.a"
-LINK=$(grep -h "tube360-yt\|\.a" "$ROOT/.work/channel-meta-build/CMakeFiles/channel-meta-test.dir/link.txt" | sed 's/.*-o channel-meta-test//')
+LIB="$ROOT/.work/channel-meta-build/yt/liblmiptv360-yt.a"
+LINK=$(grep -h "lmiptv360-yt\|\.a" "$ROOT/.work/channel-meta-build/CMakeFiles/channel-meta-test.dir/link.txt" | sed 's/.*-o channel-meta-test//')
 INC="-std=c++20 -O1 -DPICOJSON_USE_LOCALE=0 -I$ROOT/client/third_party"
 (cd "$ROOT/.work/channel-meta-build" && c++ $INC -I"$BASE" -I"$ROOT/client/src" -c "$ROOT/tests/channel-meta/dump.cpp" -o "$W/dump-base.o" && c++ "$W/dump-base.o" -o "$W/dump-base" $LINK)
 (cd "$ROOT/.work/channel-meta-build" && c++ $INC -I"$ROOT/client/src" -c "$ROOT/tests/channel-meta/dump.cpp" -o "$W/dump-new.o" && c++ "$W/dump-new.o" -o "$W/dump-new" $LINK)

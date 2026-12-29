@@ -52,8 +52,8 @@ bool youtubeUrl(const string& u) {
     return false;
 }
 bool updateUrl(const string& u) {
-#ifdef TUBE360_UPDATE_TEST_CONFIG
-    const string local=TUBE360_UPDATE_TEST_BASE;
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
+    const string local=LMIPTV360_UPDATE_TEST_BASE;
     if(u.compare(0,local.size(),local)==0 && ascii(u,2048) &&
         u.find_first_of("@\\#%?")==string::npos && u.find("..") == string::npos)return true;
 #endif
@@ -62,13 +62,13 @@ bool updateUrl(const string& u) {
     if(path.find("/../")!=string::npos || path.find("/./")!=string::npos || path.find('%')!=string::npos)return false;
     if (h=="raw.githubusercontent.com" || h=="github.com") {
         for(const auto* owner:{"revive360","PedroHenrique0713"}) {
-            auto prefix="https://"+h+"/"+owner+"/tube360/"+(h=="github.com"?"releases/":"");
+            auto prefix="https://"+h+"/"+owner+"/lmiptv360/"+(h=="github.com"?"releases/":"");
             if(u.compare(0,prefix.size(),prefix)==0)return true;
         }
         return false;
     }
     // Regras v2 (cifradas): só este prefixo no host do projeto; app.json e o executável seguem no GitHub.
-    if (h=="tube360.hypermind.space") return u.compare(0,41,"https://tube360.hypermind.space/rules/v2/")==0;
+    if (h=="lmiptv360.hypermind.space") return u.compare(0,41,"https://lmiptv360.hypermind.space/rules/v2/")==0;
     return h=="release-assets.githubusercontent.com" || h=="objects.githubusercontent.com";
 }
 string read(const string& path,size_t max) {

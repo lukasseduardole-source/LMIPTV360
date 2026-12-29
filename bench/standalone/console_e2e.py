@@ -13,7 +13,7 @@ from cast_test import Receiver
 root = pathlib.Path(__file__).resolve().parents[2]
 proof = pathlib.Path(sys.argv[1]).resolve()
 replay = proof / 'replay'
-binary = proof / 'tube360-replay'
+binary = proof / 'lmiptv360-replay'
 baseline = json.loads((replay / 'responses.json').read_text())
 accounts = proof / 'account-fixtures'
 accounts.mkdir(exist_ok=True)

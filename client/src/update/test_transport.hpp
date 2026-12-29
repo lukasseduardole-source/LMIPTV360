@@ -1,5 +1,5 @@
 #pragma once
-#ifdef TUBE360_UPDATE_TEST_CONFIG
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
 #include "service.hpp"
 #include <curl/curl.h>
 #include <cstring>
@@ -38,7 +38,7 @@ public:
         yt::Request r;r.url=url;r.body=bytes;r.form=form;return send(r);
     }
     yt::Response send(const yt::Request& r) override {
-        const string base=TUBE360_UPDATE_TEST_BASE;
+        const string base=LMIPTV360_UPDATE_TEST_BASE;
         if(!handle || !r.update || r.url.compare(0,base.size(),base)!=0 || !updateUrl(r.url))return {0,{},"test_origin"};
         yt::Response response;Body out{{},r.maxBytes};curl_slist* headers=nullptr;
         for(const auto& h:r.headers) {

@@ -3,10 +3,10 @@
 Somente as mudanças desde a rc3 aceita pelo dono. Preparado localmente, sem acessar
 o console, a conta ou o Nest. O resultado físico informado pelo dono em 25/11/2026 está em [CONSOLE-032-FINAL.md](CONSOLE-032-FINAL.md); este arquivo preserva o roteiro da candidata.
 
-Público, bancadas OFF: `.work/f48/package/tube360-v0.3.2-rc4-xbox360.zip`
-e `.7z`; pasta extraída `.work/f48/console/Tube360/`. Fechar o app e copiar a pasta
-completa para **`HDD:\Apps\Tube360-F48-rc4`**, temporária e nova. Abrir `default.xex`
-(lançador); manter `tube360.xex`, oito fontes e licenças. Usar `server=off` e
+Público, bancadas OFF: `.work/f48/package/lmiptv360-v0.3.2-rc4-xbox360.zip`
+e `.7z`; pasta extraída `.work/f48/console/LMIPTV360/`. Fechar o app e copiar a pasta
+completa para **`HDD:\Apps\LMIPTV360-F48-rc4`**, temporária e nova. Abrir `default.xex`
+(lançador); manter `lmiptv360.xex`, oito fontes e licenças. Usar `server=off` e
 `sound=tv` inicialmente. O dono mantém/opera a conta apenas no console; nenhum
 token ou cookie sai para o PC. Não substituir a instalação habitual nesta rodada.
 
@@ -48,7 +48,7 @@ token ou cookie sai para o PC. Não substituir a instalação habitual nesta rod
 Bancada 1080p F40 separada do público: `.work/f48/bench-console/`, casos
 `tv137`, `tv137-1080`, `motion137`, `full137` e `nest137`. Seguir os critérios
 e comandos da [rc3](CONSOLE-032-RC3.md), trocando somente worktree/prefixo F45 por
-F48 e a pasta para `HDD:\Apps\Tube360-F48-<caso>`. Rodar o XEX de bancada
+F48 e a pasta para `HDD:\Apps\LMIPTV360-F48-<caso>`. Rodar o XEX de bancada
 diretamente. Remover `mudo.txt` da cópia local **e** remota para aceite audível;
 1080p exige HDMI progressivo selecionado no painel. Nenhum dado de PC aprova FPS,
 memória, som ou sincronismo no Xenon. O kit não pode substituir o pacote público.

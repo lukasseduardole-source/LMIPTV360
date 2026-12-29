@@ -62,7 +62,7 @@ def capture(base, lang, reason, *, mode='default', sd=False):
                SDL_VIDEO_DRIVER='offscreen', SDL_AUDIO_DRIVER='dummy', XT_CAST_DISABLE='1',
                XT_ASSETS=str(assets), XT_YT_REPLAY=str(folder), XT_SHOT=str(image), XT_SHOT_MS='1000')
     before = len(Reserve.paths)
-    result = subprocess.run([str(ROOT / 'client/build/tube360')], env=env,
+    result = subprocess.run([str(ROOT / 'client/build/lmiptv360')], env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=15)
     log = result.stdout.decode(errors='replace')
     (image.with_suffix('.log')).write_text(log)

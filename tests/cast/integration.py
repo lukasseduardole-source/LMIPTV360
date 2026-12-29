@@ -109,7 +109,7 @@ class Combined(Handler):
             self.response(lounge.sleep_wire)
         elif path == '/api/nest/owner':
             assert parse_qs(urlsplit(self.path).query) == {'owner': ['console']}
-            assert self.headers['User-Agent'] == 'Tube360/1.0'
+            assert self.headers['User-Agent'] == 'LMIPTV360/1.0'
             # Este servidor falso não abre Cast: o único remetente está no app.
             lounge.owner_claims += 1
             self.response('QUIET\t1\n')

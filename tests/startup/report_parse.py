@@ -10,7 +10,7 @@ ROOT=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else Path(__file__).resolve(
 SRC=Path(__file__).resolve().parents[2]
 work=Path(sys.argv[1]).resolve();work.mkdir(parents=True,exist_ok=True)
 report=work/'report'
-subprocess.run(['c++','-std=c++20','-I'+str(ROOT/'client/src'),'-I'+str(SRC/'client/third_party'),str(SRC/'tests/reddit/boot_report.cpp'),str(SRC/'client/build/yt/libtube360-update-core.a'),
+subprocess.run(['c++','-std=c++20','-I'+str(ROOT/'client/src'),'-I'+str(SRC/'client/third_party'),str(SRC/'tests/reddit/boot_report.cpp'),str(SRC/'client/build/yt/liblmiptv360-update-core.a'),
                 str(SRC/'client/build/yt/tls/library/libmbedcrypto.a'),'-o',str(report)],check=True)
 def run(name,log):
     folder=work/name;folder.mkdir(exist_ok=True)

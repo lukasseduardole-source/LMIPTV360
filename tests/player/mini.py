@@ -18,7 +18,7 @@ def run(name, keys, ms, extra=None, settings='lang=pt\ncols=4\nsound=tv\nvideo_m
                F47_REPLAY=str(B / 'replay'), XT_ACCOUNT_FIXTURES=str(B / 'accounts'), XT_PLAY='R6MlUcmOul8')
     env.update(extra or {})
     with (OUT / (name + '.log')).open('w') as log:
-        subprocess.run([str(B / 'tube360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=90, check=True)
+        subprocess.run([str(B / 'lmiptv360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=90, check=True)
     return (OUT / (name + '.log')).read_text(errors='replace')
 def has(log, s): return s in log
 fails = []

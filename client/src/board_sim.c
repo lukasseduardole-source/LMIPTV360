@@ -46,7 +46,7 @@ static char* trim(char* s) {
     char* end=s+strlen(s);while(end>s && isspace((unsigned char)end[-1]))--end;
     *end=0;return s;
 }
-void tube360_board_sim_init(void) {
+void lmiptv360_board_sim_init(void) {
     if(initialized)return;
     initialized=1;
     const char* env=NULL;
@@ -116,27 +116,27 @@ void tube360_board_sim_init(void) {
         }
     }
 }
-int tube360_board_sim_active(void){return active;}
-int tube360_board_sim_family(void){return profile?profile->family:-1;}
-int tube360_board_sim_driver(void){return driver;}
-int tube360_board_sim_display_ok(int native){(void)native;return 1;}
-int tube360_board_sim_sd(void){return active && !invalid && mode>=3;}
-float tube360_board_sim_aspect(void){return tube360_board_sim_sd()?(mode==4?16.f/9:4.f/3):0;}
-const char* tube360_board_sim_name(void){return profile?profile->name:"none";}
-int tube360_board_sim_extent(int requested,int native,int* width,int* height) {
+int lmiptv360_board_sim_active(void){return active;}
+int lmiptv360_board_sim_family(void){return profile?profile->family:-1;}
+int lmiptv360_board_sim_driver(void){return driver;}
+int lmiptv360_board_sim_display_ok(int native){(void)native;return 1;}
+int lmiptv360_board_sim_sd(void){return active && !invalid && mode>=3;}
+float lmiptv360_board_sim_aspect(void){return lmiptv360_board_sim_sd()?(mode==4?16.f/9:4.f/3):0;}
+const char* lmiptv360_board_sim_name(void){return profile?profile->name:"none";}
+int lmiptv360_board_sim_extent(int requested,int native,int* width,int* height) {
     if(!active)return 0;
-    if(tube360_board_sim_sd()) {
+    if(lmiptv360_board_sim_sd()) {
         *width=mode==4?864:640;*height=mode==6?576:480;
     } else if(!native) { *width=1280;*height=720; }
     else if(requested==480) { *width=640;*height=480; }
     else { *height=requested==1080 && mode==1?1080:720;*width=*height*16/9; }
-    boot_event("detect","board.sim.extent","profile=%s requested=%d native=%d contract=%dx%d; real signal/clocks/MMIO not emulated, kernel limits still apply",tube360_board_sim_name(),requested,native,*width,*height);
+    boot_event("detect","board.sim.extent","profile=%s requested=%d native=%d contract=%dx%d; real signal/clocks/MMIO not emulated, kernel limits still apply",lmiptv360_board_sim_name(),requested,native,*width,*height);
     return 1;
 }
-int tube360_board_sim_mapped(int native){return !active || (native && !mapped_off);}
-uint32_t tube360_board_sim_budget(void){return budget_mib<<20;}
-unsigned tube360_board_sim_frame_delay(void){return frame_delay_ms;}
-int tube360_board_sim_step(unsigned stage) {
+int lmiptv360_board_sim_mapped(int native){return !active || (native && !mapped_off);}
+uint32_t lmiptv360_board_sim_budget(void){return budget_mib<<20;}
+unsigned lmiptv360_board_sim_frame_delay(void){return frame_delay_ms;}
+int lmiptv360_board_sim_step(unsigned stage) {
     if(!active || stage>=4)return 0;
     if(delay_ms) {
         boot_event("begin","board.sim.delay","stage=%s delay_ms=%u synthetic=1",stages[stage],delay_ms);
@@ -151,9 +151,9 @@ int tube360_board_sim_step(unsigned stage) {
     }
     return 0;
 }
-void tube360_board_sim_log(void) {
+void lmiptv360_board_sim_log(void) {
     if(!active)return;
-    boot_event("detect","board.sim","active=1 source=%s valid=%d profile=%s family=%d driver=%s; real detection retained separately",origin,!invalid,tube360_board_sim_name(),tube360_board_sim_family(),driver<0?"policy":driver?"native":"safe");
+    boot_event("detect","board.sim","active=1 source=%s valid=%d profile=%s family=%d driver=%s; real detection retained separately",origin,!invalid,lmiptv360_board_sim_name(),lmiptv360_board_sim_family(),driver<0?"policy":driver?"native":"safe");
     boot_event("detect","board.sim.hardware","synthetic=1 encoder=%s mode=%s cable=%s mapped=%s mapped_limit_mib=%u delay_ms=%u fault=%s after=%u; retail=512MiB CPU=3200MHz GPU=500MHz eDRAM=10MiB; no kernel patches, thermal or speed emulation",profile->chip,modes[mode-1],cables[cable-1],mapped_off?"off":"policy",budget_mib,delay_ms,fault<0?"none":stages[fault],after);
     boot_event("detect","board.sim.latency","frame_delay_ms=%u synthetic=1; injected pacing, not a board clock measurement",frame_delay_ms);
 }

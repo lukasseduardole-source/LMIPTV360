@@ -662,8 +662,8 @@ CC	libavcodec/packet.o
 CC	libavcodec/parser.o
 CC	libavcodec/parsers.o
 CC	libavcodec/ppc/fdctdsp.o
-CC	libavcodec/ppc/h264-tube360.o
-In file included from src/libavcodec/ppc/h264-tube360.c:9:
+CC	libavcodec/ppc/h264-lmiptv360.o
+In file included from src/libavcodec/ppc/h264-lmiptv360.c:9:
 src/libavcodec/ppc/h264-vmx128.h: In function 'tube_diagonal':
 src/libavcodec/ppc/h264-vmx128.h:78:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    78 |     tube_s16 v = vec_packs(hi, lo);
@@ -679,31 +679,31 @@ src/libavcodec/ppc/h264-vmx128.h: In function 'tube_weight_result':
 src/libavcodec/ppc/h264-vmx128.h:182:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
   182 |     tube_s16 v = vec_packs(hi,lo);
       |     ^~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: At top level:
-src/libavcodec/ppc/h264-tube360.c:13:6: error: no previous prototype for 'ff_tube360_set_vmx' [-Werror=missing-prototypes]
-   13 | void ff_tube360_set_vmx(unsigned mask) { tube_vmx_mask = mask & 7; }
+src/libavcodec/ppc/h264-lmiptv360.c: At top level:
+src/libavcodec/ppc/h264-lmiptv360.c:13:6: error: no previous prototype for 'ff_lmiptv360_set_vmx' [-Werror=missing-prototypes]
+   13 | void ff_lmiptv360_set_vmx(unsigned mask) { tube_vmx_mask = mask & 7; }
       |      ^~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c:15:6: error: no previous prototype for 'ff_tube360_chroma_init' [-Werror=missing-prototypes]
-   15 | void ff_tube360_chroma_init(H264ChromaContext *c, int depth)
+src/libavcodec/ppc/h264-lmiptv360.c:15:6: error: no previous prototype for 'ff_lmiptv360_chroma_init' [-Werror=missing-prototypes]
+   15 | void ff_lmiptv360_chroma_init(H264ChromaContext *c, int depth)
       |      ^~~~~~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_chroma_init':
-src/libavcodec/ppc/h264-tube360.c:18:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_chroma_init':
+src/libavcodec/ppc/h264-lmiptv360.c:18:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    18 |     h264_chroma_mc_func put[] = {tube_put_c8,tube_put_c4,tube_put_c2};
       |     ^~~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: At top level:
-src/libavcodec/ppc/h264-tube360.c:25:6: error: no previous prototype for 'ff_tube360_qpel_init' [-Werror=missing-prototypes]
-   25 | void ff_tube360_qpel_init(H264QpelContext *c, int depth)
+src/libavcodec/ppc/h264-lmiptv360.c: At top level:
+src/libavcodec/ppc/h264-lmiptv360.c:25:6: error: no previous prototype for 'ff_lmiptv360_qpel_init' [-Werror=missing-prototypes]
+   25 | void ff_lmiptv360_qpel_init(H264QpelContext *c, int depth)
       |      ^~~~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_qpel_init':
-src/libavcodec/ppc/h264-tube360.c:28:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_qpel_init':
+src/libavcodec/ppc/h264-lmiptv360.c:28:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    28 |     const qpel_mc_func put[3][16] = {TUBE_QTABLE(put,8),TUBE_QTABLE(put,4),TUBE_QTABLE(put,2)};
       |     ^~~~~
-src/libavcodec/ppc/h264-tube360.c: At top level:
-src/libavcodec/ppc/h264-tube360.c:36:6: error: no previous prototype for 'ff_tube360_weight_init' [-Werror=missing-prototypes]
-   36 | void ff_tube360_weight_init(H264DSPContext *c, int depth)
+src/libavcodec/ppc/h264-lmiptv360.c: At top level:
+src/libavcodec/ppc/h264-lmiptv360.c:36:6: error: no previous prototype for 'ff_lmiptv360_weight_init' [-Werror=missing-prototypes]
+   36 | void ff_lmiptv360_weight_init(H264DSPContext *c, int depth)
       |      ^~~~~~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_weight_init':
-src/libavcodec/ppc/h264-tube360.c:39:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_weight_init':
+src/libavcodec/ppc/h264-lmiptv360.c:39:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    39 |     h264_weight_func w[] = {tube_w16,tube_w8,tube_w4,tube_w2};
       |     ^~~~~~~~~~~~~~~~
 CC	libavcodec/ppc/h264chroma_init.o
@@ -762,11 +762,11 @@ src/libavcodec/ppc/h264dsp.c:786:1: note: in expansion of macro 'H264_WEIGHT'
   786 | H264_WEIGHT(16)
       | ^~~~~~~~~~~
 CC	libavcodec/ppc/h264qpel.o
-src/libavcodec/ppc/h264qpel.c: In function 'tube360_mul_e':
+src/libavcodec/ppc/h264qpel.c: In function 'lmiptv360_mul_e':
 src/libavcodec/ppc/h264qpel.c:43:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    43 |     vec_s32 five = vec_add(vec_sl(words, vec_splat_u32(2)), words);
       |     ^~~~~~~
-src/libavcodec/ppc/h264qpel.c: In function 'tube360_mul_o':
+src/libavcodec/ppc/h264qpel.c: In function 'lmiptv360_mul_o':
 src/libavcodec/ppc/h264qpel.c:51:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    51 |     vec_s32 five = vec_add(vec_sl(words, vec_splat_u32(2)), words);
       |     ^~~~~~~
@@ -865,7 +865,7 @@ CC	libavcodec/pthread.o
 CC	libavcodec/pthread_frame.o
 src/libavcodec/pthread_frame.c: In function 'frame_worker_thread':
 src/libavcodec/pthread_frame.c:293:13: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
-  293 |             int64_t tube360_begin = av_gettime_relative();
+  293 |             int64_t lmiptv360_begin = av_gettime_relative();
       |             ^~~~~~~
 src/libavcodec/pthread_frame.c:188:45: warning: '%d' directive output may be truncated writing between 1 and 9 bytes into a region of size between 3 and 10 [-Wformat-truncation=]
   188 |     snprintf(name, sizeof(name), "av:%.7s:df%d", avctx->codec->name, idx);
@@ -884,5 +884,5 @@ CC	libavcodec/raw.o
 CC	libavcodec/refstruct.o
 CC	libavcodec/sbrdsp.o
 cc1: some warnings being treated as errors
-make: *** [src/ffbuild/common.mak:81: libavcodec/ppc/h264-tube360.o] Error 1
+make: *** [src/ffbuild/common.mak:81: libavcodec/ppc/h264-lmiptv360.o] Error 1
 make: *** Waiting for unfinished jobs....

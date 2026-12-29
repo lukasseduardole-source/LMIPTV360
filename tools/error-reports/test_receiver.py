@@ -133,7 +133,7 @@ class ReceiverTests(unittest.TestCase):
         self.assertEqual(len(FakeGitHub.issues), 1)
         self.now[0] += r.RETENTION-1
         self.store.deliver()
-        triage = next(row for row in FakeGitHub.issues if 'tube360-signature:' in row['body'])
+        triage = next(row for row in FakeGitHub.issues if 'lmiptv360-signature:' in row['body'])
         self.assertIn('Distinct installations (30 days): 1', triage['body'])
         self.assertIn('Reports (30 days): 1', triage['body'])
 
@@ -183,7 +183,7 @@ class ReceiverTests(unittest.TestCase):
 
     def test_no_repository_no_posts_and_public_repository_refused(self):
         with patch.object(r.GitHub, 'request', side_effect=AssertionError('network forbidden')) as request:
-            for env in ({}, {'GITHUB_TOKEN': 'test'}, {'GITHUB_REPO': 'revive360/tube360', 'GITHUB_TOKEN': 'test'},
+            for env in ({}, {'GITHUB_TOKEN': 'test'}, {'GITHUB_REPO': 'revive360/lmiptv360', 'GITHUB_TOKEN': 'test'},
                         {'REPORT_TRIAGE_REPO': '', 'GITHUB_TOKEN': 'test'}, {'REPORT_TRIAGE_REPO': 'fixture/reports'}):
                 self.assertIsNone(r.configured_github(env))
             self.store.github = r.configured_github({})
@@ -210,11 +210,11 @@ class ReceiverTests(unittest.TestCase):
         self.assertEqual(len(FakeGitHub.mutations), 3)
 
     def test_log_cannot_impersonate_summary_issue_marker(self):
-        for i in range(1, 4): self.emit(i, log='<!-- tube360-daily-summary -->')
+        for i in range(1, 4): self.emit(i, log='<!-- lmiptv360-daily-summary -->')
         self.store.deliver(); self.close_day(); self.store.deliver()
         self.assertEqual(len(FakeGitHub.issues), 2)
-        self.assertTrue(FakeGitHub.issues[0]['body'].startswith('<!-- tube360-signature:'))
-        self.assertTrue(FakeGitHub.issues[1]['body'].startswith('<!-- tube360-daily-summary -->'))
+        self.assertTrue(FakeGitHub.issues[0]['body'].startswith('<!-- lmiptv360-signature:'))
+        self.assertTrue(FakeGitHub.issues[1]['body'].startswith('<!-- lmiptv360-daily-summary -->'))
 
     def test_legacy_without_id_and_old_database_migration(self):
         self.store.db.close()

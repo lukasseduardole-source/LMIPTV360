@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory(prefix='aurora-tools-') as tmp:
     # 4. embutidor: gera o .c da arte commitada e recusa o que não é .asset
     out = Path(tmp) / 'embedded.c'
     done = subprocess.run([sys.executable, str(ROOT / 'tools/embed-aurora-art.py'), str(out), *sorted(map(str, ART.glob('*.asset')))], capture_output=True, text=True)
-    expect(done.returncode == 0 and 'tube360_aurora_art' in out.read_text(), 'embed gera o .c da arte commitada')
+    expect(done.returncode == 0 and 'lmiptv360_aurora_art' in out.read_text(), 'embed gera o .c da arte commitada')
     junk = Path(tmp) / 'GC58545542.asset'
     junk.write_bytes(b'NOPE' + bytes(5000))
     done = subprocess.run([sys.executable, str(ROOT / 'tools/embed-aurora-art.py'), str(Path(tmp) / 'junk.c'), str(junk)], capture_output=True, text=True)

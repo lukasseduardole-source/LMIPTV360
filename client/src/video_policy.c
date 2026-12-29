@@ -17,25 +17,25 @@ static const char* board="unknown";
 static const char* request="auto";
 static const char* reason="family not validated for native path";
 static const char* names[]={"Xenon","Zephyr","Falcon","Jasper","Trinity","Corona","Winchester"};
-#ifndef TUBE360_NATIVE_BOARD_ID
-#define TUBE360_NATIVE_BOARD_ID (-1)
+#ifndef LMIPTV360_NATIVE_BOARD_ID
+#define LMIPTV360_NATIVE_BOARD_ID (-1)
 #endif
 static int policy_family=-1,native_default;
 
-int tube360_native_video(void){return native;}
-void tube360_video_policy_log(void) {
+int lmiptv360_native_video(void){return native;}
+void lmiptv360_video_policy_log(void) {
     boot_event("detect","video.board","source=kernel.XboxHardwareInfo ordinal=156 available=%d flags=%08x model=%s; no SMC/MMIO probe",flags_known,flags,board);
-    boot_event("detect","video.policy","requested=%s selected=%s tested_board=%d reason=%s; policy_family=%d policy_model=%s validated_family=%d simulated=%d safe=upstream720+staging native=SD/1080+mapped-R8",request,native?"native":"safe",policy_family>=0 && policy_family==TUBE360_NATIVE_BOARD_ID,reason,policy_family,policy_family<0?"unknown":names[policy_family],TUBE360_NATIVE_BOARD_ID,tube360_board_sim_active());
-    tube360_board_sim_log();
+    boot_event("detect","video.policy","requested=%s selected=%s tested_board=%d reason=%s; policy_family=%d policy_model=%s validated_family=%d simulated=%d safe=upstream720+staging native=SD/1080+mapped-R8",request,native?"native":"safe",policy_family>=0 && policy_family==LMIPTV360_NATIVE_BOARD_ID,reason,policy_family,policy_family<0?"unknown":names[policy_family],LMIPTV360_NATIVE_BOARD_ID,lmiptv360_board_sim_active());
+    lmiptv360_board_sim_log();
 }
-void tube360_video_policy_normal_log(void) {
+void lmiptv360_video_policy_normal_log(void) {
 #ifdef __XSDK__
     xsdk_log_write("video: model=%s flags=%08x path=%s requested=%s native_default=%d reason=%s",board,flags,native?"native":"safe",request,native_default,reason);
 #else
     printf("video: model=desktop path=desktop; console policy does not change desktop Vulkan\n");
 #endif
 }
-void tube360_video_policy_init(void) {
+void lmiptv360_video_policy_init(void) {
     if(initialized)return;
     initialized=1;
 #ifdef __XSDK__
@@ -49,14 +49,14 @@ void tube360_video_policy_init(void) {
     }
     boot_event("end","video.board","module_status=%08x procedure_status=%08x available=%d",module_status,(unsigned)status,flags_known);
 #endif
-    tube360_board_sim_init();
-    policy_family=tube360_board_sim_active()?tube360_board_sim_family():flags_known && (flags>>28)<7?(int)(flags>>28):-1;
-    native_default=TUBE360_NATIVE_BOARD_ID>=0 ? policy_family==TUBE360_NATIVE_BOARD_ID : policy_family==5 || policy_family==6;
+    lmiptv360_board_sim_init();
+    policy_family=lmiptv360_board_sim_active()?lmiptv360_board_sim_family():flags_known && (flags>>28)<7?(int)(flags>>28):-1;
+    native_default=LMIPTV360_NATIVE_BOARD_ID>=0 ? policy_family==LMIPTV360_NATIVE_BOARD_ID : policy_family==5 || policy_family==6;
     if(native_default){native=1;reason="coordinator native baseline retained";}
 #ifndef __XSDK__
-    if(!tube360_board_sim_active()) {
+    if(!lmiptv360_board_sim_active()) {
         reason="desktop Vulkan unaffected; console policy defaults safe";
-        tube360_video_policy_log();return;
+        lmiptv360_video_policy_log();return;
     }
 #endif
     char path[1024];const char* current=boot_log_path();
@@ -81,7 +81,7 @@ void tube360_video_policy_init(void) {
         } else if(error!=ENOENT){request="unreadable";native=0;reason="driver file unreadable; fail safe";}
         boot_event("end","video.policy-file","present=%d errno=%d parsed=%s",file!=NULL,error,request);
     } else {request="unreadable";native=0;reason="driver file path too long; fail safe";}
-    int override=tube360_board_sim_driver();
+    int override=lmiptv360_board_sim_driver();
     if(override>=0){native=override;reason="explicit board simulation driver; no hardware compatibility claim";}
-    tube360_video_policy_log();
+    lmiptv360_video_policy_log();
 }

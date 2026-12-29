@@ -10,7 +10,7 @@ p=argparse.ArgumentParser();p.add_argument('evidence',type=Path);p.add_argument(
 # Aplica do zero sobre as três fontes originais em um diretório descartável e exige idempotência.
 spec=importlib.util.spec_from_file_location('prepare',ROOT/'tools/prepare-boot-diagnostics.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 original=a.source_sdk.resolve()
-with tempfile.TemporaryDirectory(prefix='tube360-socket-policy-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-socket-policy-') as tmp:
     work=Path(tmp);sdk=work/'sdk';(sdk/'src').mkdir(parents=True)
     for name in ('socket.c','start.c','log.c'):shutil.copy(original/'src'/name,sdk/'src'/name)
     module.prepare(sdk);first={f.name:f.read_bytes() for f in (sdk/'src').glob('*.c')};module.prepare(sdk)
@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-socket-policy-') as tmp:
     include=['-I'+str(a.sdk.resolve()/'include'),'-I'+str(a.sdk.resolve()/'src')]
     obj=work/'socket.o';exe=work/'test'
     names='socket bind connect listen accept send recv sendto recvfrom shutdown setsockopt getsockopt getsockname getpeername fcntl poll select'.split()
-    renamed=['-D'+name+'=tube360_test_'+name for name in names]
+    renamed=['-D'+name+'=lmiptv360_test_'+name for name in names]
     subprocess.run(['cc','-std=c11','-D_GNU_SOURCE',*renamed,'-ffunction-sections','-fdata-sections',*include,'-c',str(sdk/'src/socket.c'),'-o',str(obj)],check=True)
     subprocess.run(['c++','-std=c++17','-ffunction-sections',*include,str(ROOT/'tests/reddit/socket_policy.cpp'),str(obj),'-pthread','-Wl,--gc-sections','-o',str(exe)],check=True)
     for mode in ('normal','limits','unsupported','not-supported','denied','startup-denied','wsa-failed'):

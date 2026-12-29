@@ -1,5 +1,5 @@
 """Home pronta no PC: roda o executável de replay (rede fechada, feed e miniaturas de fixture) N vezes e lê os carimbos do boot-app.log.
-Uso: home_ready.py <pasta de trabalho> <tube360-replay> [--runs 3] [--sync-ms 22] [--label nome]
+Uso: home_ready.py <pasta de trabalho> <lmiptv360-replay> [--runs 3] [--sync-ms 22] [--label nome]
 Sem rede: o que se mede é o caminho local (log, GPU, fontes, feed, miniaturas), não a latência do YouTube. --sync-ms modela o fsync do disco do console."""
 import argparse
 import json

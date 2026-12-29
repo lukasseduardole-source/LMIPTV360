@@ -42,10 +42,10 @@ export XSDK_DIR=<forcepush-360>/vendor/xsdk
 export XSDK_TOOLCHAIN=~/xsdk-gcc-52
 export V4X_DIR=<forcepush-360>/vendor/vulkan4xenon
 export SDL3_XENON_DIR=<forcepush-360>/vendor/SDL-xenon/build-xsdk
-export TUBE360_BUILD_ENV=/dev/null
-JOBS=3 flock ~/.cache/tube360-frota-xbox.lock \
+export LMIPTV360_BUILD_ENV=/dev/null
+JOBS=3 flock ~/.cache/lmiptv360-frota-xbox.lock \
   systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G bash bench/1080p/build.sh xbox
-TUBE360_F33_BENCH=ON flock ~/.cache/tube360-frota-xbox.lock \
+LMIPTV360_F33_BENCH=ON flock ~/.cache/lmiptv360-frota-xbox.lock \
   systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G tools/build-xbox.sh
 python3 bench/1080p/stage-console.py
 ```
@@ -86,13 +86,13 @@ Os XEX abaixo exercitam a ABI e o compilador reais do Xbox. Emulação não mede
 ## Coordenador: execução no console
 
 **Estes comandos não foram executados pelo F33.** Feche o app e use pastas temporárias;
-não substitua o Tube360 instalado. Os XEX encerram sozinhos; log junto ao nome do XEX.
+não substitua o LMIPTV360 instalado. Os XEX encerram sozinhos; log junto ao nome do XEX.
 Sem `dbgprint.txt` ou `net_log.txt`: logging síncrono/UDP não participa do tempo.
 
 ```bash
 F33_XBDM=<forcepush-360>/tools/xbdm.py
 F33_IP=192.168.1.50
-F33_REMOTE='HDD:\Apps\Tube360-F33-CPU'
+F33_REMOTE='HDD:\Apps\LMIPTV360-F33-CPU'
 python3 "$F33_XBDM" "$F33_IP" mkdir "$F33_REMOTE"
 python3 "$F33_XBDM" "$F33_IP" put bench/1080p/build-xbox/f33-cpu.xex "$F33_REMOTE\f33-cpu.xex"
 for clip in 720p30-4000 1080p30-2500 1080p30-5500 youtube137; do
@@ -141,14 +141,14 @@ O stage gera `.work/console/app`, com as quatro fontes, XEX, `autoplay.txt` cont
 Use uma terceira pasta nova. Exemplo de transferência:
 
 ```bash
-F33_APP='HDD:\Apps\Tube360-F33-App'
+F33_APP='HDD:\Apps\LMIPTV360-F33-App'
 python3 "$F33_XBDM" "$F33_IP" mkdir "$F33_APP"
 for file in bench/1080p/.work/console/app/*; do
   python3 "$F33_XBDM" "$F33_IP" put "$file" "$F33_APP\${file##*/}"
 done
-python3 "$F33_XBDM" "$F33_IP" run "$F33_APP\tube360.xex"
+python3 "$F33_XBDM" "$F33_IP" run "$F33_APP\lmiptv360.xex"
 # 10 s de aquecimento + 120 s medidos, depois sai sozinho; timeout total inclui abertura.
-python3 "$F33_XBDM" "$F33_IP" get "$F33_APP\tube360.log" bench/1080p/results/xbox-app-full.txt
+python3 "$F33_XBDM" "$F33_IP" get "$F33_APP\lmiptv360.log" bench/1080p/results/xbox-app-full.txt
 ```
 
 `decode-config.txt` inicia em `1 6 1 0` (mapeado, seis FRAME, FULL). Ajuste workers conforme a
@@ -163,7 +163,7 @@ e relógio PCM (p95 ≤50 ms, máximo ≤100 ms); isso não substitui ouvir/ver 
 na TV, nem mede a latência externa da TV. Memória precisa manter ≥64 MiB livres amostrados.
 Para saída 1080 nativa: HDMI/dashboard em 1080p progressivo e log `display` correspondente.
 
-O build normal mantém `TUBE360_F33_BENCH=OFF`. A sonda só atua num build ON com
+O build normal mantém `LMIPTV360_F33_BENCH=OFF`. A sonda só atua num build ON com
 `f33-playback.txt` presente (`120 10` = medição/aquecimento). Não altera a escada de qualidade.
 A escada pode baixar por pressão: se baixar, o ensaio **falha** e o log é devolvido para otimizar.
 Não desabilite a escada para fazer a prova passar.

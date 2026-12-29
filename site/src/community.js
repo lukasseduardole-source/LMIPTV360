@@ -134,7 +134,7 @@
     if (visible) render(); else finish();
   }).observe(section);
   new ResizeObserver(() => paintSky()).observe(canvas);
-  document.addEventListener('tube360:stats', event => { data = event.detail; render(); });
+  document.addEventListener('lmiptv360:stats', event => { data = event.detail; render(); });
   motion.addEventListener('change', () => { if (motion.matches) finish(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
   window.addEventListener('beforeprint', () => { visible = true; render(false); finish(); });

@@ -90,7 +90,7 @@ def run(name, seconds, scenario=None, keys=''):
                        'XT_ASSETS': str(assets), 'XT_YT_REPLAY': str(proof/'replay'), 'XT_SHOT': str(proof/(name+'.ppm')),
                        'XT_SHOT_MS': str(seconds*1000), 'XT_KEYS_MS': '1000', 'XT_KEYS': keys}
     with (proof/(name+'.log')).open('w') as log:
-        app = subprocess.Popen([str(root/'client/build/tube360')], env=env, stdout=log, stderr=log)
+        app = subprocess.Popen([str(root/'client/build/lmiptv360')], env=env, stdout=log, stderr=log)
         worker = None
         if scenario:
             worker = threading.Thread(target=scenario, args=(receiver,), daemon=True)

@@ -193,7 +193,7 @@ struct Receiver::Impl {
     explicit Impl(string assets, string screenName) : directory(std::move(assets)), name(std::move(screenName)) {
         identity = load(directory + "cast-device.txt");
         if (!identifier(identity)) { identity = uuid(); save(directory + "cast-device.txt",identity); }
-#ifdef TUBE360_CAST_TEST
+#ifdef LMIPTV360_CAST_TEST
         ssdpPort = 1934; loopback = true;
         testMulticast = std::getenv("XT_CAST_TEST_MULTICAST") != nullptr;
         testNoMembership = std::getenv("XT_CAST_TEST_NO_MEMBERSHIP") != nullptr;
@@ -391,8 +391,8 @@ struct Receiver::Impl {
     string ssdp(const string& ip, const string& type, bool notify, bool alive = true) const {
         string common = "USN: uuid:" + identity + (type == "uuid:" + identity ? "" : "::" + type) + "\r\n";
         if (notify) return "NOTIFY * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nNT: " + type + "\r\nNTS: ssdp:" + (alive ? "alive" : "byebye") + "\r\n" + common +
-            (alive ? "CACHE-CONTROL: max-age=300\r\nLOCATION: " + endpoint(ip) + "/ssdp/device-desc.xml\r\nSERVER: Xbox/360 UPnP/1.0 Tube360/1.0\r\n" : "") + "\r\n";
-        return "HTTP/1.1 200 OK\r\nCACHE-CONTROL: max-age=300\r\nEXT:\r\nLOCATION: " + endpoint(ip) + "/ssdp/device-desc.xml\r\nSERVER: Xbox/360 UPnP/1.0 Tube360/1.0\r\nST: " + type + "\r\n" + common + "\r\n";
+            (alive ? "CACHE-CONTROL: max-age=300\r\nLOCATION: " + endpoint(ip) + "/ssdp/device-desc.xml\r\nSERVER: Xbox/360 UPnP/1.0 LMIPTV360/1.0\r\n" : "") + "\r\n";
+        return "HTTP/1.1 200 OK\r\nCACHE-CONTROL: max-age=300\r\nEXT:\r\nLOCATION: " + endpoint(ip) + "/ssdp/device-desc.xml\r\nSERVER: Xbox/360 UPnP/1.0 LMIPTV360/1.0\r\nST: " + type + "\r\n" + common + "\r\n";
     }
     void lan() {
         affinity();

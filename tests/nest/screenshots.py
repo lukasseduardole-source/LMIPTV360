@@ -14,7 +14,7 @@ work = root / '.work/f24/screenshots'
 work.mkdir(parents=True, exist_ok=True)
 # LEFT abre a barra lateral, seis DOWN chegam às configurações.
 open_picker = 'L' + 'D' * 6 + 'A' + 'D' * 13 + 'A'
-with tempfile.TemporaryDirectory(prefix='tube360-screen-') as temp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-screen-') as temp:
     cert = Path(temp)
     subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=Cast fixture', '-keyout', str(cert / 'key.pem'), '-out', str(cert / 'cert.pem')], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-screen-') as temp:
         (assets / 'nest.txt').unlink(missing_ok=True)
         env = {**os.environ, 'SDL_VIDEO_DRIVER': 'offscreen', 'SDL_AUDIO_DRIVER': 'dummy', 'XT_ASSETS': str(assets) + '/', 'XT_NEST_NETWORK': network, 'XT_YT_REPLAY': str(root / 'client/src/yt/fixtures/bench-standalone'), 'XT_CAST_DISABLE': '1', 'XT_SHOT': str(work / (name + '.ppm')), 'XT_SHOT_MS': str(ms), 'XT_KEYS_MS': '110', 'XT_KEYS': keys}
         with (work / (name + '.log')).open('w') as log:
-            subprocess.run([str(root / 'client/build/tube360')], env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=25)
+            subprocess.run([str(root / 'client/build/lmiptv360')], env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=25)
         subprocess.run(['magick', str(work / (name + '.ppm')), str(work / (name + '.png'))], check=True)
         if expect is not None:
             assert (assets / 'nest.txt').read_text().splitlines()[0] == expect

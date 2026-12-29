@@ -1,10 +1,10 @@
 /*
- * Tube360 H.264 8-bit DSP additions, 2026-11-24.
+ * LMIPTV360 H.264 8-bit DSP additions, 2026-11-24.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  * This file is compiled into FFmpeg, not into the MIT application.
  */
-#ifndef TUBE360_H264_VMX128_H
-#define TUBE360_H264_VMX128_H
+#ifndef LMIPTV360_H264_VMX128_H
+#define LMIPTV360_H264_VMX128_H
 #include <altivec.h>
 #include <stdint.h>
 #include <stddef.h>

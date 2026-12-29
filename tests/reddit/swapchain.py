@@ -61,7 +61,7 @@ int main(void){
     puts("PASS real acquire: timeout saturation, success, already acquired, native failure, unknown address, finite timeout, retry");
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-swapchain-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-swapchain-') as tmp:
     path=Path(tmp);(path/'test.c').write_text(prefix+function('static uint32_t timeout_ms(')+'\n'+function('VKAPI_ATTR VkResult VKAPI_CALL vkAcquireNextImageKHR(')+suffix)
     subprocess.run(['cc','-std=c11',str(path/'test.c'),'-o',str(path/'test')],check=True)
     subprocess.run([str(path/'test')],check=True)

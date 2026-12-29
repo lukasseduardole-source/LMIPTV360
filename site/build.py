@@ -16,10 +16,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-REPO = "revive360/tube360"
-LEGACY_REPO = "PedroHenrique0713/tube360"
+REPO = "revive360/lmiptv360"
+LEGACY_REPO = "PedroHenrique0713/lmiptv360"
 API_REPO = REPO
-ORIGIN = "https://tube360.hypermind.space"
+ORIGIN = "https://lmiptv360.hypermind.space"
 CACHE = SRC / "github.json"
 
 
@@ -78,7 +78,7 @@ def download_count():
 def github(path):
     global API_REPO
     req = Request(f"https://api.github.com/repos/{API_REPO}{path}", headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "Tube360-site-build"})
+        "Accept": "application/vnd.github+json", "User-Agent": "LMIPTV360-site-build"})
     try:
         with urlopen(req, timeout=8) as response:
             return json.load(response)

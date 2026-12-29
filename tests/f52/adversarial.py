@@ -110,7 +110,7 @@ def run(name, payload, keys='', selected=None, screen='search', lang='en', cols=
     log_file = assets/('restart.log' if restart else 'app.log')
     try:
         with log_file.open('w') as log:
-            subprocess.run([str(work/'tube360-search-replay')], env=env, stdout=log,
+            subprocess.run([str(work/'lmiptv360-search-replay')], env=env, stdout=log,
                            stderr=subprocess.STDOUT, timeout=50, check=True)
         text = log_file.read_text()
         assert 'captura:' in text, text[-2200:]

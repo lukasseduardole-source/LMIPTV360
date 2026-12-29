@@ -1,12 +1,12 @@
 # Player extras: bancada isolada
 
-O executável de prova reutiliza `tube360-main` (o main, o player e os shaders do produto).
+O executável de prova reutiliza `lmiptv360-main` (o main, o player e os shaders do produto).
 Só o transporte HTTPS é substituído. Nenhum pedido chega ao YouTube, à conta do dono,
 ou a um Nest real. Os receptores Cast são TLS em loopback.
 
 ```sh
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j4 --target tube360 player-extras-test player-extras-worker-test player-extras-bench tube360-extras-fixture h264-cadence-test player-state-test
+cmake --build client/build -j4 --target lmiptv360 player-extras-test player-extras-worker-test player-extras-bench lmiptv360-extras-fixture h264-cadence-test player-state-test
 client/build/player-extras-test
 client/build/player-extras-test --shape client/src/yt/fixtures/bench-player-extras/public-shape-sanitized.json
 client/build/player-extras-worker-test

@@ -4,9 +4,9 @@
 
 A fix release for 0.4.5.
 
-- Videos that stopped around the first minute, or right away in 720p, until the app was reopened ([#94](https://github.com/revive360/tube360/issues/94)): YouTube cuts some sessions after the first megabyte of every stream, and the app kept renewing the link on that same session. When the stream is refused now, the player opens a new session (up to twice per video) and goes on from where it stopped.
-- Xbox 360 Media Remote ([#13](https://github.com/revive360/tube360/issues/13)): OK selects (it reached the app as Start and opened the menu), Back and Title go back, Info opens the options. Play and Pause toggle pause, Stop leaves the video or closes the panel on top of it, fast-forward and rewind seek like the triggers (a tap jumps 10 s, holding speeds up), next and previous act like the bumpers, and Vol+ and Vol- change the app volume. Display, Mute and the digits do nothing yet. The Back key's code is inferred, since it never showed up in a log: if Back does nothing on your remote, attach `tube360.log` to #13. Thanks to arek0041-debug (Nextell_2077) for the log with every key and to theholyjosh1 for testing.
-- YouTube Music in the European Union ([#90](https://github.com/revive360/tube360/issues/90)): Music answered "No response from YouTube" because YouTube sent the app to its cookie consent page first. The app now sends the same consent answer that yt-dlp and ytmusicapi send without an account, so Music opens again. If it still fails, the log line says `codigo=consent_required`.
+- Videos that stopped around the first minute, or right away in 720p, until the app was reopened ([#94](https://github.com/revive360/lmiptv360/issues/94)): YouTube cuts some sessions after the first megabyte of every stream, and the app kept renewing the link on that same session. When the stream is refused now, the player opens a new session (up to twice per video) and goes on from where it stopped.
+- Xbox 360 Media Remote ([#13](https://github.com/revive360/lmiptv360/issues/13)): OK selects (it reached the app as Start and opened the menu), Back and Title go back, Info opens the options. Play and Pause toggle pause, Stop leaves the video or closes the panel on top of it, fast-forward and rewind seek like the triggers (a tap jumps 10 s, holding speeds up), next and previous act like the bumpers, and Vol+ and Vol- change the app volume. Display, Mute and the digits do nothing yet. The Back key's code is inferred, since it never showed up in a log: if Back does nothing on your remote, attach `lmiptv360.log` to #13. Thanks to arek0041-debug (Nextell_2077) for the log with every key and to theholyjosh1 for testing.
+- YouTube Music in the European Union ([#90](https://github.com/revive360/lmiptv360/issues/90)): Music answered "No response from YouTube" because YouTube sent the app to its cookie consent page first. The app now sends the same consent answer that yt-dlp and ytmusicapi send without an account, so Music opens again. If it still fails, the log line says `codigo=consent_required`.
 - Player and Shorts: when the network drops, the notice now says there is no connection and offers to try again, instead of saying the chosen quality is not available. A Short that does not have the quality you picked plays in the nearest one, with no notice.
 - "Saved on this console" no longer pops up at the top while you watch without an account. It shows only when you save something yourself (Watch later, clearing the history or the list); a save that fails still warns you.
 
@@ -40,15 +40,15 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 
 ### Guide button and stable volume
 
-- The Xbox Guide button now opens over the app on a 480i or 480p output too (CRT TVs, or the dashboard set to 640x480), where it used to do nothing. On HD it already worked and still works the same way. Not yet confirmed on every setup: 576 and 1080i outputs use the same path but have not been tried. If the Guide doesn't open on yours, the lines starting with `present:` and `guide:` in `tube360.log` show what happened.
+- The Xbox Guide button now opens over the app on a 480i or 480p output too (CRT TVs, or the dashboard set to 640x480), where it used to do nothing. On HD it already worked and still works the same way. Not yet confirmed on every setup: 576 and 1080i outputs use the same path but have not been tried. If the Guide doesn't open on yours, the lines starting with `present:` and `guide:` in `lmiptv360.log` show what happened.
 - The sleep timer, **Quit** and closing the app wait for the Guide to close instead of leaving while it is open (leaving with the Guide open can freeze the console), for at most 5 minutes; after that they proceed anyway and the log says so.
 - Stable volume (Settings → Sound, **on by default**, in videos and in Music): when the video has YouTube's own stable-volume audio track, that track plays; otherwise loud videos and songs are turned down to a common level using the level YouTube reports for the audio that is playing (the dubbed track you picked included). It only turns down what is louder than usual and never turns quiet ones up. Off never plays the stable-volume track and does not turn anything down. The level does not change when the picture quality steps; switching the setting while a video plays changes the level in small steps, and the track choice takes effect from the next video. Live streams that report no level, and the Nest speaker (which keeps its own volume, though it gets the same track), are not affected. The setting is saved as `stable_volume=on|off` and a missing or invalid value means on.
 
 ### Chatpad, USB keyboard and Media Remote (new, please report)
 
-- Type on the search box with the Xbox 360 chatpad or a USB keyboard ([#85](https://github.com/revive360/tube360/issues/85)): letters, numbers, symbols and accents come from the key's own character, Backspace deletes, Enter searches (or opens the highlighted suggestion) and Esc goes back. Keys pressed outside the search are ignored, so a chatpad key never triggers anything else. The console has more than one way to read keys; the app tries them one at a time and keeps the first one that works. If the console ever freezes inside one, the next launch skips it (`input-skip.txt` lists what was skipped; delete it to try again).
-- Xbox 360 Media Remote ([#13](https://github.com/revive360/tube360/issues/13)): the arrows, OK, Back, Start and the A/B/X/Y colour buttons drive the app. Play, Pause, Stop, Info, Display and the digits are not mapped yet; the log records what they send so they can be mapped next.
-- Tested with the controller on the author's console. The chatpad, a USB keyboard and the Media Remote have not been tried on a real console yet. If one of them does nothing, attach `tube360.log` (the lines starting with `input:`) to #85 or #13.
+- Type on the search box with the Xbox 360 chatpad or a USB keyboard ([#85](https://github.com/revive360/lmiptv360/issues/85)): letters, numbers, symbols and accents come from the key's own character, Backspace deletes, Enter searches (or opens the highlighted suggestion) and Esc goes back. Keys pressed outside the search are ignored, so a chatpad key never triggers anything else. The console has more than one way to read keys; the app tries them one at a time and keeps the first one that works. If the console ever freezes inside one, the next launch skips it (`input-skip.txt` lists what was skipped; delete it to try again).
+- Xbox 360 Media Remote ([#13](https://github.com/revive360/lmiptv360/issues/13)): the arrows, OK, Back, Start and the A/B/X/Y colour buttons drive the app. Play, Pause, Stop, Info, Display and the digits are not mapped yet; the log records what they send so they can be mapped next.
+- Tested with the controller on the author's console. The chatpad, a USB keyboard and the Media Remote have not been tried on a real console yet. If one of them does nothing, attach `lmiptv360.log` (the lines starting with `input:`) to #85 or #13.
 
 ### Channel pages and avatars
 
@@ -73,7 +73,7 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 ### Queue, your private videos and smaller fixes
 
 - Menu (View) on a video, in Home, search, channel and every list: **Add to queue**. Queued videos play right after the one you are watching, before what YouTube suggests, and show up first in the watch screen's "Up next" tab; a queued video that can't play is skipped (only one that came from the queue). Pick it again to take the video out. The queue holds 50 and lives until you close the app.
-- Your videos: private videos from your own channel now play: when the public player says a video is private or age-restricted and you are signed in, Tube360 asks again through your account (never without an account, and never after a "confirm you're not a bot" check). The cards show a **Private** or **Unlisted** badge on the thumbnail when YouTube says so.
+- Your videos: private videos from your own channel now play: when the public player says a video is private or age-restricted and you are signed in, LMIPTV360 asks again through your account (never without an account, and never after a "confirm you're not a bot" check). The cards show a **Private** or **Unlisted** badge on the thumbnail when YouTube says so.
 - Videos that can't be played now say why: "This video is private" and "YouTube asks to confirm your age" are two different messages, instead of the same generic error, whatever the interface language.
 - Quality change while watching: when the picture has to stop to switch to a lower quality, the sound now pauses with it and comes back with the first new frame, instead of playing on over a frozen image.
 - Settings → Video → Quality: on a 480 screen the choices stay (720p · 60 fps, 1080p · 30 fps), and picking one now tells you "Your TV shows up to 480. This quality is scaled down on screen."
@@ -88,30 +88,30 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 ### Known issues, fixed in the next update
 
 - A network failure while watching Shorts shows a warning about video quality instead of saying the connection failed.
-- In some European countries Music can stop at "No response from YouTube" on its first request ([#90](https://github.com/revive360/tube360/issues/90)).
+- In some European countries Music can stop at "No response from YouTube" on its first request ([#90](https://github.com/revive360/lmiptv360/issues/90)).
 
 ### From 0.4.3: added
 
 - Chapters: press ↑ on the progress bar to see the video's chapters and jump to one. Chapter marks show on the bar.
 - Seek preview: while you skip with LT/RT, a thumbnail shows where you'll land.
-- If the connection drops in the middle of a video, Tube360 reconnects and picks up where it left off (up to 3 tries) before showing an error. Sign-in, robot-check and age errors go straight to the error card.
+- If the connection drops in the middle of a video, LMIPTV360 reconnects and picks up where it left off (up to 3 tries) before showing an error. Sign-in, robot-check and age errors go straight to the error card.
 - A clear warning when the drive the app runs from is full or can't save, instead of failing silently. It only warns: settings, sign-in and the logs keep working as before.
-- Comments, rebuilt ([#87](https://github.com/revive360/tube360/issues/87)): the panel opens beside the video, which keeps playing (a Short stays on the left, a normal video shrinks to 600×338). The list shows avatar, author, time, two lines of text, likes and replies; the focused comment grows. LB/RB switch between Top and Newest, A on the replies pill opens the replies in the same panel with the original on top, and B goes back to the same place. Signed in, the list, its replies and your votes come through the TV account, and you can like or dislike a comment (a refused vote goes back to what the account confirmed). Signed out, comments are read-only.
+- Comments, rebuilt ([#87](https://github.com/revive360/lmiptv360/issues/87)): the panel opens beside the video, which keeps playing (a Short stays on the left, a normal video shrinks to 600×338). The list shows avatar, author, time, two lines of text, likes and replies; the focused comment grows. LB/RB switch between Top and Newest, A on the replies pill opens the replies in the same panel with the original on top, and B goes back to the same place. Signed in, the list, its replies and your votes come through the TV account, and you can like or dislike a comment (a refused vote goes back to what the account confirmed). Signed out, comments are read-only.
 - Settings → Screen and language → Button icons: Xbox One / Series (default, drawn exactly as before) or Xbox 360 (A/B/X/Y in the controller colors, Back and Start, LB/RB bumpers, LT/RT triggers and a D-pad cross), on every hint row. Saved as `button_icons=series|360`.
 - Search: RB swaps the on-screen keyboard to Arabic in any interface language (and back), not only with the app in Arabic. The hint names the keyboard it switches to.
 - Home, signed in: "For you" opens on your own shelf first and pages through that shelf's own continuation (+10 per page, like the PC); the theme shelves come after it ends instead of being mixed into the middle.
 - Watched-progress bar (4 px, full at 100%) on every video card: Home, Subscriptions, channel, search and the watch screen's shelf. It comes from this console's history, with or without an account, and, signed in, from the first pages of your account history, read in the background after the Home is up (at most 6 pages, 160 videos kept). The last 64 videos this console watched to the end (or past 95%, or stopped on YouTube's end screen, the last 20 seconds of a video of 20 seconds or more) are remembered in `local-library.json` (a new optional `finished` key; older builds ignore it), so their full bar survives a restart, signed in or not. Watched videos are marked, never hidden. A video you stopped on the end screen no longer shows under Continue watching. Shorts never get a bar (YouTube does not show one) and never take one of the 64 places. A damaged `finished` key is ignored on its own: Watch later and the history in the same file are kept.
-- Aurora art: a few seconds after opening, the app puts its own cover, background and icon into Aurora's `Data\GameData\58545542_*` folders, replacing only a missing file or Aurora's 2048-byte placeholder, once. The art ships inside `tube360.xex`, so automatic updates carry it; `no-aurora-art.txt` beside `default.xex` turns it off. See `docs/AURORA-ART.md`.
+- Aurora art: a few seconds after opening, the app puts its own cover, background and icon into Aurora's `Data\GameData\58545542_*` folders, replacing only a missing file or Aurora's 2048-byte placeholder, once. The art ships inside `lmiptv360.xex`, so automatic updates carry it; `no-aurora-art.txt` beside `default.xex` turns it off. See `docs/AURORA-ART.md`.
 - Quality menu: 720p · 30 fps. Videos at 30 fps only offered 1080p · 30 fps or 480p and below, because the only 720p choice was 720p · 60 fps.
-- Search keyboard: **Settings → Screen and language → Search keyboard** switches the on-screen keys between ABC (default) and QWERTY, with the digits on the first row ([#85](https://github.com/revive360/tube360/issues/85)). Arabic keeps its own layout, and in Arabic the Latin keyboard that RB opens follows the option.
-- Screen shape (Settings, Video: Auto, 16:9 or 4:3) for 480 outputs ([#43](https://github.com/revive360/tube360/issues/43)): on a 4:3 CRT whose picture came out stretched sideways (a 16:9 video looking 21:9) you can now tell the app how the screen really is; Auto keeps following the console. The Shorts player's button hints no longer run off the right edge of a 4:3 screen.
-- Synced lyrics in Music ([#80](https://github.com/revive360/tube360/issues/80)): the Lyrics tab highlights the line being sung in a larger, brighter font and scrolls with the song; seeking and skipping move the highlight at once. Songs without a timed version keep plain text (now line by line, stanzas kept). The timed text comes from YouTube Music itself with no sign-in and no third party; **Settings → Sound → Synced lyrics** turns it off. Signed rules gain optional `lyrics*` keys (the client that asks for the timed text and a field mask that cuts each answer from ~630 KB to ~10–30 KB); rules signed for older apps stay valid.
+- Search keyboard: **Settings → Screen and language → Search keyboard** switches the on-screen keys between ABC (default) and QWERTY, with the digits on the first row ([#85](https://github.com/revive360/lmiptv360/issues/85)). Arabic keeps its own layout, and in Arabic the Latin keyboard that RB opens follows the option.
+- Screen shape (Settings, Video: Auto, 16:9 or 4:3) for 480 outputs ([#43](https://github.com/revive360/lmiptv360/issues/43)): on a 4:3 CRT whose picture came out stretched sideways (a 16:9 video looking 21:9) you can now tell the app how the screen really is; Auto keeps following the console. The Shorts player's button hints no longer run off the right edge of a 4:3 screen.
+- Synced lyrics in Music ([#80](https://github.com/revive360/lmiptv360/issues/80)): the Lyrics tab highlights the line being sung in a larger, brighter font and scrolls with the song; seeking and skipping move the highlight at once. Songs without a timed version keep plain text (now line by line, stanzas kept). The timed text comes from YouTube Music itself with no sign-in and no third party; **Settings → Sound → Synced lyrics** turns it off. Signed rules gain optional `lyrics*` keys (the client that asks for the timed text and a field mask that cuts each answer from ~630 KB to ~10–30 KB); rules signed for older apps stay valid.
 - Settings → DeArrow titles (off by default): clickbait video titles are replaced by the ones the DeArrow community wrote, on cards, search, the watch screen, comments and Shorts; read-only, the original stays where the community has nothing. One request per prefix (`GET sponsor.ajay.app/api/branding/<4 hex of the video ID's SHA-256>`), never the full ID; covers are not replaced.
 
 ### From 0.4.3: changed
 
-- License: Tube360 is now source-available under the PolyForm Strict License 1.0.0. The app stays free; copies of versions up to 0.4.1 keep their MIT license. The part that talks to YouTube is a private core; official builds come only from this repository's releases and tube360.hypermind.space.
-- YouTube rules (the settings that keep playback working when YouTube changes something) now come sealed from tube360.hypermind.space, and only official builds can read them. The app manifest that announces new versions stays on the `rules` branch.
+- License: LMIPTV360 is now source-available under the PolyForm Strict License 1.0.0. The app stays free; copies of versions up to 0.4.1 keep their MIT license. The part that talks to YouTube is a private core; official builds come only from this repository's releases and lmiptv360.hypermind.space.
+- YouTube rules (the settings that keep playback working when YouTube changes something) now come sealed from lmiptv360.hypermind.space, and only official builds can read them. The app manifest that announces new versions stays on the `rules` branch.
 - Error reports are now accepted only from official builds.
 - Less CPU per video frame at 480p and below on older consoles (Fat, Jasper, Falcon, Trinity): frames are no longer copied byte by byte.
 - Videos start sooner: audio and video now load at the same time, and 1080p starts playing with a shorter buffer.
@@ -121,7 +121,7 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 
 - Shorts no longer stop after 10 to 15: the app asks YouTube for its own Shorts sequence in the background. If you press down before the next batch arrives, it waits with the spinner, and says so if the connection fails.
 - Shorts on SD screens (4:3, and 480 widescreen or anamorphic): the Like, Dislike, Comments and Channel column no longer covers the side of the Short, and the button hints never cover it or run past the TV safe area, even with Larger text. On 4:3 the hints are smaller and white.
-- Settings → Video → Screen shape is greyed out on HD outputs (it only acts at 480), and its help now says to turn off the TV's own 16:9 Enhanced, Wide or Zoom mode first ([#43](https://github.com/revive360/tube360/issues/43)).
+- Settings → Video → Screen shape is greyed out on HD outputs (it only acts at 480), and its help now says to turn off the TV's own 16:9 Enhanced, Wide or Zoom mode first ([#43](https://github.com/revive360/lmiptv360/issues/43)).
 - Synced lyrics give up after 10 s instead of 30 s and fall back to plain lyrics, so Music's Related and next track respond sooner on a slow connection.
 - Home cards YouTube already sends part-watched resume at the real position and show their bar: the position was always read as 0 because the watched-progress overlay comes before the duration overlay.
 
@@ -145,8 +145,8 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 - History grouped by day (#29).
 - Your videos (#6): a fourth Library shortcut opens the uploads of the signed-in account. Signed rules gain an optional `myVideosId`; rules signed for older apps stay valid.
 - Text size in Settings: Normal, Large and Larger (`text_size=0|1|2`), with a 19 px floor for text on the 720 canvas; the player's resolution badge (15 px) is the only exception. An old `large_text=on` loads as Large, and SD (480) output starts at Large.
-- The power icon asks "Exit Tube360?" (A yes, B no) in English, Portuguese, Spanish and Arabic instead of closing on the first A.
-- The four Inter fonts are carried inside `tube360.xex` as a fallback when the files beside it are missing. The Noto Sans Arabic files are still required beside the app for Arabic.
+- The power icon asks "Exit LMIPTV360?" (A yes, B no) in English, Portuguese, Spanish and Arabic instead of closing on the first A.
+- The four Inter fonts are carried inside `lmiptv360.xex` as a fallback when the files beside it are missing. The Noto Sans Arabic files are still required beside the app for Arabic.
 - Error reports say when the Xbox Guide was open; a session that ends with the Guide open is still sent, marked as such.
 
 ### Changed
@@ -248,7 +248,7 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 
 ### Changed
 
-- Update rules and signed app candidates try `revive360/tube360` first and `PedroHenrique0713/tube360` as a reserve. Both exact repository paths remain allowed through HTTPS redirects, with Ed25519 verification and SHA-256 unchanged. Older public apps need a complete manual package upgrade; see [repository transfer compatibility](docs/REPOSITORY-TRANSFER.md).
+- Update rules and signed app candidates try `revive360/lmiptv360` first and `PedroHenrique0713/lmiptv360` as a reserve. Both exact repository paths remain allowed through HTTPS redirects, with Ed25519 verification and SHA-256 unchanged. Older public apps need a complete manual package upgrade; see [repository transfer compatibility](docs/REPOSITORY-TRANSFER.md).
 
 - Hold LT/RT to rewind/fast-forward with an accelerating destination preview; release seeks once and preserves pause. Speaker synchronization remains in Settings.
 
@@ -272,7 +272,7 @@ The first release since 0.4.1. Versions 0.4.2, 0.4.3 and 0.4.4 were never releas
 
 - Videos open again when Google flags your IP for unusual traffic: the watch page redirects to `google.com/sorry`, so the visitor session and the player script now come from routes outside that check.
 - Estimated dislike counts load: the public Return YouTube Dislike endpoint refused the app's generic agent with HTTP 403.
-- The phone's cast list shows the app's own name (Tube360, or the name in `marca.txt`) instead of a fixed "YouTube 360".
+- The phone's cast list shows the app's own name (LMIPTV360, or the name in `marca.txt`) instead of a fixed "YouTube 360".
 
 ### Known
 
@@ -331,4 +331,4 @@ Prepared against the last public release baseline, `89a7158` (`git log 89a7158..
 - YouTube may reject unofficial clients or TV grants; Music can fall back to public browsing.
 - Direct audio may continue on an unreachable speaker after a forced app exit. Leave playback with B first.
 
-[0.3.0]: https://github.com/revive360/tube360/compare/89a7158...v0.3.0
+[0.3.0]: https://github.com/revive360/lmiptv360/compare/89a7158...v0.3.0

@@ -75,10 +75,10 @@ class ReleaseTests(unittest.TestCase):
             (build / 'core.c').write_text('int core_helper(void) { return 0; }\nint core_secret(void) { return core_helper(); }\nint exported_to_lib(void) { return 0; }\n')
             (build / 'lib.c').write_text('int exported_to_lib(void); int library_call(void) { return exported_to_lib(); }\n')
             subprocess.run(['cc', '-g', '-c', 'main.c', 'core.c', 'lib.c'], cwd=build, check=True)
-            subprocess.run(['ar', 'rcs', 'libtube360-yt.a', 'core.o'], cwd=build, check=True)
+            subprocess.run(['ar', 'rcs', 'liblmiptv360-yt.a', 'core.o'], cwd=build, check=True)
             subprocess.run(['ar', 'rcs', 'libavcodec.a', 'lib.o'], cwd=build, check=True)
             app = []
-            command = mod.collect_link('cc main.o libtube360-yt.a libavcodec.a -o app', build, kit, app)
+            command = mod.collect_link('cc main.o liblmiptv360-yt.a libavcodec.a -o app', build, kit, app)
             self.assertEqual(len(app), 2)
             rebuilt, exported = mod.combine_app(command, app, kit, 'app')
             self.assertEqual(rebuilt[1], 'app-app.o')
@@ -86,7 +86,7 @@ class ReleaseTests(unittest.TestCase):
             symbols = subprocess.run(['nm', str(kit / 'app-app.o')], check=True, stdout=subprocess.PIPE, text=True).stdout
             self.assertNotIn('core_secret', symbols)
             self.assertNotIn('core_helper', symbols)
-            self.assertFalse(list(kit.glob('inputs/*libtube360-yt.a')), 'original archive must not stay in the kit')
+            self.assertFalse(list(kit.glob('inputs/*liblmiptv360-yt.a')), 'original archive must not stay in the kit')
             shutil.rmtree(build)
             subprocess.run(rebuilt, cwd=kit, check=True)
             self.assertEqual(subprocess.run([str(kit / 'app.elf')]).returncode, 0)
@@ -102,9 +102,9 @@ class ReleaseTests(unittest.TestCase):
             (build / 'core.cpp').write_text('namespace yt { struct Transport { int cancel(); }; int Transport::cancel() { return 0; } '
                                             'static const char* secretName() { return "x"; } int other() { return secretName()[0]; } }\n')
             subprocess.run(['c++', '-ffunction-sections', '-fdata-sections', '-c', 'main.cpp', 'core.cpp'], cwd=build, check=True)
-            subprocess.run(['ar', 'rcs', 'libtube360-yt.a', 'core.o'], cwd=build, check=True)
+            subprocess.run(['ar', 'rcs', 'liblmiptv360-yt.a', 'core.o'], cwd=build, check=True)
             app = []
-            command = mod.collect_link('c++ main.o libtube360-yt.a -o app', build, kit, app)
+            command = mod.collect_link('c++ main.o liblmiptv360-yt.a -o app', build, kit, app)
             before = subprocess.run(['objdump', '-h', str(kit / app[1])], check=True, stdout=subprocess.PIPE, text=True).stdout
             self.assertIn('_ZN2yt', before)
             rebuilt, _ = mod.combine_app(command, app, kit, 'app')

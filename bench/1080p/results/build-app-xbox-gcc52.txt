@@ -878,8 +878,8 @@ CC	libavcodec/packet.o
 CC	libavcodec/parser.o
 CC	libavcodec/parsers.o
 CC	libavcodec/ppc/fdctdsp.o
-CC	libavcodec/ppc/h264-tube360.o
-In file included from src/libavcodec/ppc/h264-tube360.c:9:
+CC	libavcodec/ppc/h264-lmiptv360.o
+In file included from src/libavcodec/ppc/h264-lmiptv360.c:9:
 src/libavcodec/ppc/h264-vmx128.h: In function 'tube_diagonal':
 src/libavcodec/ppc/h264-vmx128.h:78:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    78 |     tube_s16 v = vec_packs(hi, lo);
@@ -895,16 +895,16 @@ src/libavcodec/ppc/h264-vmx128.h: In function 'tube_weight_result':
 src/libavcodec/ppc/h264-vmx128.h:182:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
   182 |     tube_s16 v = vec_packs(hi,lo);
       |     ^~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_chroma_init':
-src/libavcodec/ppc/h264-tube360.c:23:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_chroma_init':
+src/libavcodec/ppc/h264-lmiptv360.c:23:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    23 |     h264_chroma_mc_func put[] = {tube_put_c8,tube_put_c4,tube_put_c2};
       |     ^~~~~~~~~~~~~~~~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_qpel_init':
-src/libavcodec/ppc/h264-tube360.c:33:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_qpel_init':
+src/libavcodec/ppc/h264-lmiptv360.c:33:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    33 |     const qpel_mc_func put[3][16] = {TUBE_QTABLE(put,8),TUBE_QTABLE(put,4),TUBE_QTABLE(put,2)};
       |     ^~~~~
-src/libavcodec/ppc/h264-tube360.c: In function 'ff_tube360_weight_init':
-src/libavcodec/ppc/h264-tube360.c:44:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+src/libavcodec/ppc/h264-lmiptv360.c: In function 'ff_lmiptv360_weight_init':
+src/libavcodec/ppc/h264-lmiptv360.c:44:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    44 |     h264_weight_func w[] = {tube_w16,tube_w8,tube_w4,tube_w2};
       |     ^~~~~~~~~~~~~~~~
 CC	libavcodec/ppc/h264chroma_init.o
@@ -963,11 +963,11 @@ src/libavcodec/ppc/h264dsp.c:786:1: note: in expansion of macro 'H264_WEIGHT'
   786 | H264_WEIGHT(16)
       | ^~~~~~~~~~~
 CC	libavcodec/ppc/h264qpel.o
-src/libavcodec/ppc/h264qpel.c: In function 'tube360_mul_e':
+src/libavcodec/ppc/h264qpel.c: In function 'lmiptv360_mul_e':
 src/libavcodec/ppc/h264qpel.c:43:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    43 |     vec_s32 five = vec_add(vec_sl(words, vec_splat_u32(2)), words);
       |     ^~~~~~~
-src/libavcodec/ppc/h264qpel.c: In function 'tube360_mul_o':
+src/libavcodec/ppc/h264qpel.c: In function 'lmiptv360_mul_o':
 src/libavcodec/ppc/h264qpel.c:51:5: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
    51 |     vec_s32 five = vec_add(vec_sl(words, vec_splat_u32(2)), words);
       |     ^~~~~~~
@@ -1066,7 +1066,7 @@ CC	libavcodec/pthread.o
 CC	libavcodec/pthread_frame.o
 src/libavcodec/pthread_frame.c: In function 'frame_worker_thread':
 src/libavcodec/pthread_frame.c:293:13: warning: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
-  293 |             int64_t tube360_begin = av_gettime_relative();
+  293 |             int64_t lmiptv360_begin = av_gettime_relative();
       |             ^~~~~~~
 src/libavcodec/pthread_frame.c:188:45: warning: '%d' directive output may be truncated writing between 1 and 9 bytes into a region of size between 3 and 10 [-Wformat-truncation=]
   188 |     snprintf(name, sizeof(name), "av:%.7s:df%d", avctx->codec->name, idx);
@@ -1250,7 +1250,7 @@ INSTALL	libavutil/libavutil.a
 VMX h264qpel: 13406 instruções, 4600 vetoriais, 0 multiplicações incompatíveis
 VMX h264dsp: 1708 instruções, 488 vetoriais, 0 multiplicações incompatíveis
 VMX idctdsp: 1 instruções, 0 vetoriais, 0 multiplicações incompatíveis
-VMX h264-tube360: 15764 instruções, 5539 vetoriais, 0 multiplicações incompatíveis
+VMX h264-lmiptv360: 15764 instruções, 5539 vetoriais, 0 multiplicações incompatíveis
 <repo>/.work/src/mbedtls-3.6.8.tar.bz2: OK
 <repo>/.work/src/curl-xenon.tar.gz: OK
 CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (cmake_minimum_required):
@@ -1640,14 +1640,14 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
       |     ^~~~~~~~~~~~~~~~~~~~~
 [ 26%] Linking C static library libmbedcrypto.a
 [ 26%] Built target mbedcrypto
-[ 26%] Building CXX object yt/CMakeFiles/tube360-update-core.dir<repo>/client/src/update/common.cpp.obj
-[ 27%] Building CXX object yt/CMakeFiles/tube360-update-core.dir<repo>/client/src/update/app.cpp.obj
+[ 26%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir<repo>/client/src/update/common.cpp.obj
+[ 27%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir<repo>/client/src/update/app.cpp.obj
 [ 27%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/pkcs7.c.obj
 [ 27%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509_create.c.obj
 [ 27%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509_crl.c.obj
-[ 27%] Building C object yt/CMakeFiles/tube360-update-core.dir<repo>/client/third_party/monocypher/monocypher-ed25519.c.obj
+[ 27%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir<repo>/client/third_party/monocypher/monocypher-ed25519.c.obj
 [ 28%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509.c.obj
-[ 28%] Building C object yt/CMakeFiles/tube360-update-core.dir<repo>/client/third_party/monocypher/monocypher.c.obj
+[ 28%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir<repo>/client/third_party/monocypher/monocypher.c.obj
 [ 28%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509_crt.c.obj
 [ 29%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509_csr.c.obj
 [ 29%] Building C object yt/tls/upstream/library/CMakeFiles/mbedx509.dir/x509write.c.obj
@@ -1684,18 +1684,18 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 38%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-h2-proxy.c.obj
 [ 38%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-haproxy.c.obj
 [ 38%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-https-connect.c.obj
-[ 38%] Linking CXX static library libtube360-update-core.a
+[ 38%] Linking CXX static library liblmiptv360-update-core.a
 [ 39%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-ip-happy.c.obj
 [ 39%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-recvbuf.c.obj
 [ 39%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-setup.c.obj
-[ 39%] Built target tube360-update-core
+[ 39%] Built target lmiptv360-update-core
 [ 40%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-socket.c.obj
 [ 40%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cfilters.c.obj
 [ 40%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/conncache.c.obj
 [ 40%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/connect.c.obj
-[ 40%] Building CXX object CMakeFiles/tube360-launcher.dir<repo>/client/src/update/launcher.cpp.obj
+[ 40%] Building CXX object CMakeFiles/lmiptv360-launcher.dir<repo>/client/src/update/launcher.cpp.obj
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/content_encoding.c.obj
-[ 41%] Building CXX object CMakeFiles/tube360-launcher.dir<repo>/client/src/update/launcher_x360.cpp.obj
+[ 41%] Building CXX object CMakeFiles/lmiptv360-launcher.dir<repo>/client/src/update/launcher_x360.cpp.obj
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cookie.c.obj
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/creds.c.obj
 [ 42%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cshutdn.c.obj
@@ -1742,7 +1742,7 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 53%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/http_aws_sigv4.c.obj
 [ 54%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/http_httpsig.c.obj
 [ 54%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/curl_ed25519.c.obj
-[ 54%] Linking CXX executable tube360-launcher
+[ 54%] Linking CXX executable lmiptv360-launcher
 [ 54%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/http_chunks.c.obj
 [ 55%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/http_digest.c.obj
 [ 55%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/http_negotiate.c.obj
@@ -1798,7 +1798,7 @@ xenia_scan: 23 instructions Xenia skips; Xenia results through these functions a
 [ 62%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/proxy.c.obj
 [ 63%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/psl.c.obj
 [ 63%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/ptrarray.c.obj
-[ 63%] Built target tube360-launcher
+[ 63%] Built target lmiptv360-launcher
 [ 64%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/ratelimit.c.obj
 [ 64%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/rand.c.obj
 [ 64%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/request.c.obj
@@ -1906,25 +1906,25 @@ xenia_scan: 23 instructions Xenia skips; Xenia results through these functions a
 [ 92%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/curlx/winapi.c.obj
 [ 92%] Linking C static library libcurl.a
 [ 92%] Built target libcurl_static
-[ 92%] Building CXX object yt/CMakeFiles/tube360-yt.dir/client.cpp.obj
-[ 93%] Building CXX object yt/CMakeFiles/tube360-yt.dir/account_transport.cpp.obj
-[ 94%] Building CXX object yt/CMakeFiles/tube360-yt.dir/https.cpp.obj
-[ 94%] Building CXX object yt/CMakeFiles/tube360-yt.dir/console_account.cpp.obj
-[ 94%] Building CXX object yt/CMakeFiles/tube360-yt.dir/cast.cpp.obj
-[ 94%] Building CXX object yt/CMakeFiles/tube360-yt.dir<repo>/client/src/update/rules.cpp.obj
-[ 95%] Linking CXX static library libtube360-yt.a
-[ 95%] Built target tube360-yt
-[ 96%] Building CXX object CMakeFiles/tube360-cast.dir<repo>/client/src/cast/discovery.cpp.obj
-[ 96%] Building CXX object CMakeFiles/tube360-cast.dir<repo>/client/src/cast/receiver.cpp.obj
-[ 96%] Building CXX object CMakeFiles/tube360-cast.dir<repo>/client/src/cast/lounge.cpp.obj
-[ 97%] Building CXX object CMakeFiles/tube360-update.dir<repo>/client/src/update/service.cpp.obj
-[ 97%] Building CXX object CMakeFiles/tube360-cast.dir<repo>/client/src/cast/stream.cpp.obj
+[ 92%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/client.cpp.obj
+[ 93%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/account_transport.cpp.obj
+[ 94%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/https.cpp.obj
+[ 94%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/console_account.cpp.obj
+[ 94%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/cast.cpp.obj
+[ 94%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir<repo>/client/src/update/rules.cpp.obj
+[ 95%] Linking CXX static library liblmiptv360-yt.a
+[ 95%] Built target lmiptv360-yt
+[ 96%] Building CXX object CMakeFiles/lmiptv360-cast.dir<repo>/client/src/cast/discovery.cpp.obj
+[ 96%] Building CXX object CMakeFiles/lmiptv360-cast.dir<repo>/client/src/cast/receiver.cpp.obj
+[ 96%] Building CXX object CMakeFiles/lmiptv360-cast.dir<repo>/client/src/cast/lounge.cpp.obj
+[ 97%] Building CXX object CMakeFiles/lmiptv360-update.dir<repo>/client/src/update/service.cpp.obj
+[ 97%] Building CXX object CMakeFiles/lmiptv360-cast.dir<repo>/client/src/cast/stream.cpp.obj
 <repo>/client/src/cast/receiver.cpp: In function 'std::string cast::{anonymous}::localAddress(const sockaddr_in&)':
 <repo>/client/src/cast/receiver.cpp:155:40: warning: unused parameter 'remote' [-Wunused-parameter]
   155 | string localAddress(const sockaddr_in& remote) {
       |                     ~~~~~~~~~~~~~~~~~~~^~~~~~
-[ 97%] Linking CXX static library libtube360-update.a
-[ 97%] Built target tube360-update
+[ 97%] Linking CXX static library liblmiptv360-update.a
+[ 97%] Built target lmiptv360-update
 In file included from <repo>/client/src/cast/discovery.cpp:3:
 In copy constructor 'picojson::value::value(const picojson::value&)',
     inlined from 'picojson::value& picojson::value::operator=(const picojson::value&)' at <repo>/client/third_party/picojson.h:256:16,
@@ -1970,12 +1970,12 @@ In copy constructor 'picojson::value::value(const picojson::value&)',
 <repo>/client/third_party/picojson.h:853:19: note: '<anonymous>' declared here
   853 |       a.push_back(value());
       |                   ^~~~~~~
-[ 98%] Linking CXX static library libtube360-cast.a
-[ 98%] Built target tube360-cast
-[ 98%] Building C object CMakeFiles/tube360.dir/shaders_bundle.c.obj
-[ 98%] Building CXX object CMakeFiles/tube360.dir<repo>/client/src/main.cpp.obj
-[100%] Building C object CMakeFiles/tube360.dir/ffmpeg-libc.c.obj
-[100%] Building C object CMakeFiles/tube360.dir/player-fault.c.obj
+[ 98%] Linking CXX static library liblmiptv360-cast.a
+[ 98%] Built target lmiptv360-cast
+[ 98%] Building C object CMakeFiles/lmiptv360.dir/shaders_bundle.c.obj
+[ 98%] Building CXX object CMakeFiles/lmiptv360.dir<repo>/client/src/main.cpp.obj
+[100%] Building C object CMakeFiles/lmiptv360.dir/ffmpeg-libc.c.obj
+[100%] Building C object CMakeFiles/lmiptv360.dir/player-fault.c.obj
 In file included from <repo>/client/src/nest.hpp:5,
                  from <repo>/client/src/player.hpp:22,
                  from <repo>/client/src/main.cpp:30:
@@ -1993,7 +1993,7 @@ In copy constructor 'picojson::value::value(const picojson::value&)',
 <repo>/client/x360/../third_party/picojson.h:853:19: note: '<anonymous>' declared here
   853 |       a.push_back(value());
       |                   ^~~~~~~
-[100%] Linking CXX executable tube360
+[100%] Linking CXX executable lmiptv360
 xenia_scan: _Z22plm_video_decode_blockP11plm_video_ti: 8227374c rldic r9,r9,8,48
 xenia_scan: _ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS5_ESaIS5_EE6insertERKS5_: 822ca558 rldic r9,r9,24,39
 xenia_scan: _ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS5_ESaIS5_EE6insertERKS5_: 822ca5a8 rldic r9,r9,24,39
@@ -2227,6 +2227,6 @@ xenia_scan: plan_values: 82a12ce4 rldic r10,r3,24,8
 xenia_scan: xsdk_xsc_integral_place: 82a5b1e0 rldic r31,r31,4,32
 xenia_scan: _dtoa_r: 82a8ce80 rldic r10,r9,32,1
 xenia_scan: 232 instructions Xenia skips; Xenia results through these functions are unreliable
-[100%] Built target tube360
-d949be6e243ee1d4a8d2781796a7450d8e744d1c9820b88162fed75e2223c544  build-x360/tube360.xex
-63f1e74a44983d3760897c49ad44fbd18a6e82e63127f43f632e7be24b61e724  build-x360/tube360-launcher.xex
+[100%] Built target lmiptv360
+d949be6e243ee1d4a8d2781796a7450d8e744d1c9820b88162fed75e2223c544  build-x360/lmiptv360.xex
+63f1e74a44983d3760897c49ad44fbd18a6e82e63127f43f632e7be24b61e724  build-x360/lmiptv360-launcher.xex

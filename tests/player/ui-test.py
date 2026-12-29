@@ -5,14 +5,14 @@ import copy, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve()
-OUT = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__import__('tempfile').mkdtemp(prefix='tube360-f63-'))
+OUT = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__import__('tempfile').mkdtemp(prefix='lmiptv360-f63-'))
 WANTED = set()
 OUT.mkdir(parents=True, exist_ok=True)
 A = OUT / '_A'   # client/src/yt/bench/search (feeds publicos)
 B = OUT / '_B'   # client/src/yt/bench/search-account (musica, player com midia sintetica)
-if not (A / 'tube360-search-replay').exists():
+if not (A / 'lmiptv360-search-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search/prepare.py'), str(A)], check=True, stdout=subprocess.DEVNULL)
-if not (B / 'tube360-replay').exists():
+if not (B / 'lmiptv360-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search-account/prepare.py'), str(B)], check=True, stdout=subprocess.DEVNULL)
 
 # video estatico (barras): qualquer quadro sai igual, so o relogio e a barra de progresso dependem do instante
@@ -90,7 +90,7 @@ def case_a(name, signed=False, nav=None, nav_id=None, nav_q=None, keys='', ms=30
         if nav_q: extra['XT_NAV_QUERY'] = nav_q
     if screen: extra['XT_SCREEN'] = screen
     if text: extra['XT_SEARCH_TEXT'] = text
-    shot(name, A / 'tube360-search-replay', assets, extra, ms, keys, settings)
+    shot(name, A / 'lmiptv360-search-replay', assets, extra, ms, keys, settings)
     (replay / 'responses.json').write_text(json.dumps(base_routes))
 
 
@@ -106,7 +106,7 @@ def case_b(name, signed=True, keys='', ms=3000, settings='lang=pt\ncols=4\nsound
             'expires_at': 4070908800, 'client': {'client_id': 'fixture-client', 'client_secret': 'fixture-secret'}, 'name': 'Demo'}))
     env = dict(F47_REPLAY=str(B / 'replay'), XT_ACCOUNT_FIXTURES=str(B / 'accounts'), F47_AUDIT=str(assets / 'audit.txt'))
     env.update(extra)
-    shot(name, B / 'tube360-replay', assets, env, ms, keys, settings)
+    shot(name, B / 'lmiptv360-replay', assets, env, ms, keys, settings)
 
 
 

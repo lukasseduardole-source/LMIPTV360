@@ -16,7 +16,7 @@ def run(name,ms,**extra):
     (assets/'local-library.json').write_text('{"version":1,"later":[],"history":[]}\n')
     env={**os.environ,'HOME':str(base),'XDG_CACHE_HOME':str(base/'cache'),'SDL_VIDEO_DRIVER':'offscreen','SDL_AUDIO_DRIVER':'dummy','XT_CAST_DISABLE':'1','XT_ASSETS':str(assets),'XT_QUALITY_FIXTURES':str(base/'media'),'XT_PLAY':'4p_9OPKgcDE','XT_SHOT':str(proofs/(name+'.ppm')),'XT_SHOT_MS':str(ms),**extra}
     for key in ('XT_YT_REPLAY','XT_CATALOG_REPLAY'):env.pop(key,None)
-    result=subprocess.run([str(root/'client/build/tube360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
+    result=subprocess.run([str(root/'client/build/lmiptv360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
     log=result.stdout.decode(errors='replace');(proofs/(name+'.log')).write_text(log)
     assert result.returncode==0,(name,result.returncode,log[-2000:])
     image=proofs/(name+'.ppm');assert image.exists(),name

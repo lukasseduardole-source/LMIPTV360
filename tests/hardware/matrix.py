@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES = ('xenon', 'zephyr', 'falcon', 'opus', 'jasper', 'trinity', 'corona', 'corona-e', 'winchester', 'unknown')
 p = argparse.ArgumentParser()
 p.add_argument('evidence', type=Path)
-p.add_argument('--app', type=Path, default=ROOT / 'client/build/tube360')
+p.add_argument('--app', type=Path, default=ROOT / 'client/build/lmiptv360')
 p.add_argument('--mapped-app', type=Path, default=ROOT / 'client/build/board-mapped-test')
 a = p.parse_args()
 base = a.evidence.resolve()

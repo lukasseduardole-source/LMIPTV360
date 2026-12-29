@@ -100,7 +100,7 @@ Não precisa SDL, GPU, fontes, configuração pessoal ou rede do console:
 ```bash
 export XSDK_DIR=<forcepush-360>/vendor/xsdk
 export XSDK_TOOLCHAIN=~/xsdk-gcc
-JOBS=3 flock ~/.cache/tube360-frota-xbox.lock \
+JOBS=3 flock ~/.cache/lmiptv360-frota-xbox.lock \
   systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=512M \
   bench/cpu-floor/build.sh xbox > bench/cpu-floor/results/build-xbox.txt 2>&1
 sha256sum bench/cpu-floor/build-xbox/cpu-floor.xex
@@ -120,7 +120,7 @@ deste worktree (confirme o IP e o nome do drive do console; neste ambiente, `HDD
 ```bash
 F30_XBDM=<forcepush-360>/tools/xbdm.py
 F30_IP=192.168.1.50
-F30_REMOTE='HDD:\Apps\Tube360-F30-CPU'
+F30_REMOTE='HDD:\Apps\LMIPTV360-F30-CPU'
 python3 "$F30_XBDM" "$F30_IP" mkdir "$F30_REMOTE"
 python3 "$F30_XBDM" "$F30_IP" put bench/cpu-floor/build-xbox/cpu-floor.xex "$F30_REMOTE\\cpu-floor.xex"
 for clip in bench/cpu-floor/media/*.mp4; do

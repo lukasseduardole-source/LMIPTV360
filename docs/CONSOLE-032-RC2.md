@@ -7,14 +7,14 @@ Não reiniciar, usar magicboot nem substituir a instalação habitual automatica
 
 ## Artefatos locais
 
-No worktree `tube360-frota/f42-integracao`:
+No worktree `lmiptv360-frota/f42-integracao`:
 
-- Público, bancadas OFF: `.work/f42/package/tube360-v0.3.2-rc2-xbox360.zip`
-  e `.7z`, payload `tube360.xex` e `manifest.json`. Launcher em `default.xex`.
-- Pasta pública extraída: `.work/f42/console/Tube360/`.
+- Público, bancadas OFF: `.work/f42/package/lmiptv360-v0.3.2-rc2-xbox360.zip`
+  e `.7z`, payload `lmiptv360.xex` e `manifest.json`. Launcher em `default.xex`.
+- Pasta pública extraída: `.work/f42/console/LMIPTV360/`.
 - Bancada F40 ON, separada: `.work/f42/bench-console/`, com manifesto SHA-256,
   casos `tv137`, `tv137-1080`, `motion137`, `full137` e `nest137`.
-  Esse kit executa `tube360.xex` diretamente. Não substitui a candidata pública.
+  Esse kit executa `lmiptv360.xex` diretamente. Não substitui a candidata pública.
 - Provas PC/build e relatório: `.work/f42/`. Os números de PC e os números herdados
   da F39 são identificados separadamente; nenhum deles aprova playback no Xbox.
 
@@ -59,7 +59,7 @@ do filtro é por arquivo. Revisão nativa do árabe continua pendente.
 ## 1. Smoke público e recursos F41
 
 Copiar a pasta pública completa para uma pasta temporária nova, como
-`HDD:\Apps\Tube360-F42-rc2`, e abrir `default.xex`. Manter os dois XEX, oito fontes
+`HDD:\Apps\LMIPTV360-F42-rc2`, e abrir `default.xex`. Manter os dois XEX, oito fontes
 e licenças. Não copiar conta/tokens para o notebook. Para a conta real, o dono
 opera no console e preserva o grant existente; os testes locais usam conta fictícia.
 
@@ -95,15 +95,15 @@ F42_IP=192.168.1.50 # conferir o IP atual com o dono
 F42_CASE=tv137
 F42_RUN=mudo # usar som na repetição sem mudo.txt
 F42_LOCAL="$PWD/.work/f42/bench-console/$F42_CASE"
-F42_REMOTE="HDD:\\Apps\\Tube360-F42-$F42_CASE"
+F42_REMOTE="HDD:\\Apps\\LMIPTV360-F42-$F42_CASE"
 python3 "$F42_XBDM" "$F42_IP" mkdir "$F42_REMOTE"
 for file in "$F42_LOCAL"/*; do
   python3 "$F42_XBDM" "$F42_IP" put "$file" "$F42_REMOTE\\${file##*/}"
 done
-python3 "$F42_XBDM" "$F42_IP" run "$F42_REMOTE\\tube360.xex"
+python3 "$F42_XBDM" "$F42_IP" run "$F42_REMOTE\\lmiptv360.xex"
 # Esperar saída normal: abertura + 10 s aquecimento + 120 s medidos.
 # Timeout da sonda: 220 s. Não reiniciar se travar; preservar os logs.
-python3 "$F42_XBDM" "$F42_IP" get "$F42_REMOTE\\tube360.log" ".work/f42/xbox-$F42_CASE-$F42_RUN.txt"
+python3 "$F42_XBDM" "$F42_IP" get "$F42_REMOTE\\lmiptv360.log" ".work/f42/xbox-$F42_CASE-$F42_RUN.txt"
 python3 bench/1080p-app/summarize.py ".work/f42/xbox-$F42_CASE-$F42_RUN.txt" ".work/f42/xbox-$F42_CASE-$F42_RUN.json"
 ```
 
@@ -113,7 +113,7 @@ Para repetir com som, depois de guardar o log mudo e fechar o app:
 rm -- "$F42_LOCAL/mudo.txt"
 python3 "$F42_XBDM" "$F42_IP" rm "$F42_REMOTE\\mudo.txt"
 F42_RUN=som
-python3 "$F42_XBDM" "$F42_IP" run "$F42_REMOTE\\tube360.xex"
+python3 "$F42_XBDM" "$F42_IP" run "$F42_REMOTE\\lmiptv360.xex"
 # Repetir get + summarize acima; os logs mudo e som ficam separados.
 ```
 

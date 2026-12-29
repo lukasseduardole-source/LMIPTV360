@@ -1,7 +1,7 @@
-# Tube360 art in Aurora
+# LMIPTV360 art in Aurora
 
 Aurora shows a cover, a background and an icon for every title. For homebrew those come from the XboxUnity site, which does not
-accept homebrew art, so Aurora keeps a 2048-byte placeholder for each file in its own game folder. Tube360 puts its own art there.
+accept homebrew art, so Aurora keeps a 2048-byte placeholder for each file in its own game folder. LMIPTV360 puts its own art there.
 
 ## What the app does
 
@@ -9,7 +9,7 @@ A few seconds after it opens (`client/src/aurora_art.hpp`, one background thread
 
 1. Finds Aurora. The `Default` of the `[Paths]` section of `launch.ini` on usb0, hdd, usb1 and usb2 (that is where DashLaunch says Aurora is),
    then `usb0:/Aurora`, `hdd:/Aurora`, `usb1:/Aurora` and `usb2:/Aurora`.
-2. Lists `<Aurora>/Data/GameData` and enters only folders named `58545542_` plus eight hexadecimal digits (Tube360's title id and Aurora's
+2. Lists `<Aurora>/Data/GameData` and enters only folders named `58545542_` plus eight hexadecimal digits (LMIPTV360's title id and Aurora's
    content id). Nothing is created: no folder, no `Data`, no `GameData`.
 3. In each folder, for `GC58545542.asset` (cover), `BK58545542.asset` (background) and `GL58545542.asset` (icon and banner), replaces
    **only** a missing file or Aurora's placeholder: exactly 2048 bytes, an `RXEA` header and no size in it (neither the texture total nor
@@ -31,9 +31,9 @@ summary), e.g. `aurora-art: usb0:/Aurora/58545542_0000003F GC=gravou BK=gravou G
 
 On the PC there is no Aurora: the default roots (`usb0:/Aurora`, ...) are relative paths that do not exist, so the app finds nothing and creates nothing. Tests point it at a fake tree with `XT_AURORA_ROOT` and drop the delay with `XT_AURORA_DELAY_MS`; both variables are ignored in the console build.
 
-## Why the art travels inside `tube360.xex`
+## Why the art travels inside `lmiptv360.xex`
 
-The automatic update replaces only `tube360.xex` (its manifest has one url, size and sha256). Art next to the app would never update, so the three
+The automatic update replaces only `lmiptv360.xex` (its manifest has one url, size and sha256). Art next to the app would never update, so the three
 `.asset` files (1.7 MB) are compressed with zlib into the XEX (about 120 KB, `tools/embed-aurora-art.py`, `client/aurora.cmake`), the same way the
 fonts are embedded. The app inflates one only when a folder needs it and checks size, the `RXEA` header and an FNV-1a hash first. The release package
 also carries `aurora-art/` (the three files and a README) for placing them by hand.
@@ -53,7 +53,7 @@ python3 tools/aurora-art.py check            # header and pixels of every .asset
 ```
 
 The `.asset` files in the repository are the ones copied by hand into Aurora's folder and accepted on a console, built from the same PNG (XboxUnity has no
-Tube360 art, so Aurora never downloaded any; only the sizes match what it downloads for other titles). A rebuild can differ from them
+LMIPTV360 art, so Aurora never downloaded any; only the sizes match what it downloads for other titles). A rebuild can differ from them
 by a byte in the DXT5 blocks, so `check` compares the header byte for byte and the pixels with a tolerance instead. Only these four sizes were seen on the
 console; another size needs a real `.asset` from Aurora measured first (`tools/aurora-art.py` explains the header).
 

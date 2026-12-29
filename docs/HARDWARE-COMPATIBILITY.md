@@ -64,7 +64,7 @@ nem instruções para alterar a ventoinha. [Dissipadores](https://xenonlibrary.c
 | Trinity / Corona / Winchester | 82 / 78 / 76; os dois primeiros sensores representam hotspot/média da XCGPU |
 
 Não há evidência de superaquecimento nos relatos. Travar logo na abertura não permite concluir defeito
-térmico. Alterar SMC, clocks ou alvos para “corrigir” Tube360 não faz parte da recomendação.
+térmico. Alterar SMC, clocks ou alvos para “corrigir” LMIPTV360 não faz parte da recomendação.
 
 ## 2. Detecção dentro de um título xsdk
 
@@ -152,7 +152,7 @@ de ambiente, local à F38, com caminhos conhecidos de toolchain/SDL. Ordem audit
 ### Superfícies e modos
 
 `prepare-native-display.py` acrescenta enums SD/1080 sem renumerar o ABI usado pelo SDL, guarda
-largura/altura, ajusta o scaler e sincroniza o extent divulgado pelo V4X. `tube360_set_output` só admite
+largura/altura, ajusta o scaler e sincroniza o extent divulgado pelo V4X. `lmiptv360_set_output` só admite
 1080 nativo se o dashboard já informa **1920×1080 progressivo**; não programa um novo sinal HDMI.
 SD escolhe 640×480 ou 864×480 (864 só com painel HD widescreen e saída 480 pedida, ou viewport do kernel SD wide fora de múltiplo de 32; 848 e 852 não são múltiplos de 32, que o resolve do Xenos exige: derrubavam o app, issue #7); o patch permite altura 480 com saída entrelaçada, caso antes delegado
 ao viewport do kernel. Código local: [patch](../tools/prepare-native-display.py),
@@ -193,7 +193,7 @@ exclusivo das Fat; a bancada host não reproduz o alocador real.
 
 V4X é uma implementação Vulkan sobre o command processor Xenos, com render targets na eDRAM,
 resolve para RAM e tiling quando necessário; não há um “driver Vulkan da Microsoft” instalado pelo
-exploit. A GPU não decodifica H.264 no Tube360: shaders fazem composição/amostragem dos planos de
+exploit. A GPU não decodifica H.264 no LMIPTV360: shaders fazem composição/amostragem dos planos de
 vídeo produzidos pelo FFmpeg. [render_pass.c](https://github.com/xenosworks/vulkan4xenon/blob/df25dc50e6296d89822626b433f4080db05bccc8/src/render_pass.c),
 [gpu_tiles.c](https://github.com/xenosworks/xsdk/blob/8c58c7a3fb37bb261c5a11a8a1f4fa8a8bfd0d28/src/gpu_tiles.c),
 [player](../client/src/player_h264.hpp), [shader](../client/shaders/video.frag).
@@ -216,7 +216,7 @@ por revisão que justifique trocar constantes por 500/50 MHz ou tocar PLLs.
 O libxenon inicia hardware a partir de XeLL, sem depender do kernel retail manter o display pronto.
 Em `xenos_init_phase1`, GPU ID `>=0x5841` muda sequência de PLL/registradores `0x218/244/204/208`;
 Fat mais antiga também muda `0x204` conforme ID `<0x5821`. Corona/Winchester usam tabelas próprias
-de modo e programação ANA/PLL. Isso demonstra diferenças reais, mas não que Tube360 tenha de
+de modo e programação ANA/PLL. Isso demonstra diferenças reais, mas não que LMIPTV360 tenha de
 repetir essa inicialização depois de `VdInitializeEngines`.
 [xenos.c](https://github.com/Free60Project/libxenon/blob/1334a0ff48c467974b84cdf5927352196cc33eab/libxenon/drivers/xenos/xenos.c#L221).
 
@@ -250,12 +250,12 @@ os timeouts de diagnóstico do primeiro frame não cobrem `vkDeviceWaitIdle` da 
 
 ### Segurança por família e caminho
 
-Nenhuma linha abaixo equivale a qualificação física. “Preferir safe” só retira as extensões Tube360.
+Nenhuma linha abaixo equivale a qualificação física. “Preferir safe” só retira as extensões LMIPTV360.
 
 | Operação | Xenon/Zephyr | Falcon/Opus/Jasper | Trinity/Corona/Winchester | Motivo / ação |
 | --- | --- | --- | --- | --- |
 | xsdk/V4X original, 720p progressivo | Não qualificado; variações ANA/HANA | Não qualificado; Jasper tem relato de abertura travada | Baseline E de revisão desconhecida | Preferir `safe`; localizar `gpu.*` versus `display.*` |
-| Scaler/framebuffer SD/1080 Tube360 | Suspeito | Suspeito; Falcon tem relato de reconfiguração | Só E foi exercitado antes, sem provar família | `native` explícito; 1080 exige dashboard progressivo; SD é ensaio separado |
+| Scaler/framebuffer SD/1080 LMIPTV360 | Suspeito | Suspeito; Falcon tem relato de reconfiguração | Só E foi exercitado antes, sem provar família | `native` explícito; 1080 exige dashboard progressivo; SD é ensaio separado |
 | Contador/IRQ/LUT | Ainda ativos no safe | Ainda ativos no safe | Ainda ativos no safe | Herdados do SDK; não remover waits ou mexer em clocks sem captura |
 | R8 linear + física cacheada | Não qualificado | Não qualificado | Medido no E, sem comprovação geral | `safe` usa staging; separar display de mapped em experimento posterior |
 | Recriar swapchain/atlas | Suspeito em todas | Prioridade no Falcon | Pode reproduzir no E para baseline | Novos checkpoints; futura troca transacional e memória antes/depois |
@@ -270,11 +270,11 @@ O próprio SDK expõe a estatística; a F32 já registra total e páginas dispon
 [kernel.h](https://github.com/xenosworks/xsdk/blob/8c58c7a3fb37bb261c5a11a8a1f4fa8a8bfd0d28/include/xsdk/kernel.h),
 [boot_platform.cpp](../client/src/boot_platform.cpp).
 
-| Entrada | Estado documentado / o que pode estar carregado | Consequência para Tube360 |
+| Entrada | Estado documentado / o que pode estar carregado | Consequência para LMIPTV360 |
 | --- | --- | --- |
 | BadUpdate | Exploit de hipervisor, temporário em RAM, dirigido a 17559; lança um XEX retail sem as restrições indicadas. O próprio autor distingue isso de uma solução completa de homebrew. Versões do exploit mudaram; não generalizar tempos/taxa de sucesso antigos. | Registrar versão e payload. Execução de um XEX não prova rede liberada, exports de debug ou conjunto completo de patches. [BadUpdate](https://github.com/grimdoomer/Xbox360BadUpdate), [releases](https://github.com/grimdoomer/Xbox360BadUpdate/releases) |
 | BadUpdate + XeUnshackle | Acrescenta patches kernel/HV equivalentes ao conjunto xeBuild, carrega Dashlaunch `launch.xex`, pode carregar plugins ao sair para outro título e reverte patches temporários dispensáveis do exploit. | Esse é o baseline declarado do dono; módulos/plugins ainda variam. XBDM só existe se carregado; o app não depende dele. [XeUnshackle](https://github.com/Byrom90/XeUnshackle) |
-| ABadAvatar | Entrada pelo dashboard/avatar; o README pede um payload separado, como XeUnshackle ou FreeMyXe. Documenta endereço/descarga específicos do estágio do exploit, sem fornecer um ambiente completo de título. | Não tratar “ABadAvatar” como variante de rede do app. Identificar payload/versão; separar falha Home/TLS de falha GPU. Não usar seus endereços de estágio no Tube360. [ABadAvatar](https://github.com/shutterbug2000/ABadAvatar) |
+| ABadAvatar | Entrada pelo dashboard/avatar; o README pede um payload separado, como XeUnshackle ou FreeMyXe. Documenta endereço/descarga específicos do estágio do exploit, sem fornecer um ambiente completo de título. | Não tratar “ABadAvatar” como variante de rede do app. Identificar payload/versão; separar falha Home/TLS de falha GPU. Não usar seus endereços de estágio no LMIPTV360. [ABadAvatar](https://github.com/shutterbug2000/ABadAvatar) |
 | PeerPressure | Persistência por alterações de NAND/HDD e ataques DMA no boot. Possui patches próprios: páginas executáveis, verificações XEX removidas, funções HV alteradas e remoção da checagem de privilégio XEX para sockets inseguros. Autor não garante paridade perfeita com freeboot. Não suporta Dashlaunch/plugins Dashlaunch; tem mecanismos próprios. | É outro conjunto de patches, mesmo em 17559. Jasper/Falcon são elegíveis; instalação documentada exclui Corona/Winchester. Não atribuir esse ambiente ao E do dono. [Projeto](https://github.com/grimdoomer/Xbox360PeerPressure), [features](https://github.com/grimdoomer/Xbox360PeerPressure/wiki/Softmod-Features), [compatibilidade de instalação](https://github.com/grimdoomer/Xbox360PeerPressure/wiki/Installation) |
 | RGH / JTAG | Ataques distintos ao boot que permitem iniciar código/imagens modificados; uso típico: kernel/HV xeBuild/freeboot e Dashlaunch/plugins opcionais. RGH não é um driver de GPU e o método de boot não especifica a versão da imagem instalada. JTAG depende de bootloaders antigos vulneráveis; as fontes históricas não são matriz atual completa de RGH. | Anotar imagem/kernel, Dashlaunch e plugins. Retorno ao Aurora pode ocorrer por erro/terminação do título; não demonstra defeito Trinity nem OOM. [RGH Free60](https://free60.org/Hacks/Reset_Glitch_Hack/), [JTAG Free60](https://free60.org/Hacks/SMC_Hack/), [conjunto xeBuild descrito pelo XeUnshackle](https://github.com/Byrom90/XeUnshackle) |
 
@@ -291,7 +291,7 @@ outras partes do SDK. TLS continua verificando certificados em todos os ambiente
    Conferir `model` como família, o `requested/selected` e a resolução real; não recomendar “native
    para todos os slim”.
    Na fase 2, o uso do dono permanece com override `native`; após confirmar e medir a família real,
-   `TUBE360_NATIVE_BOARD` permite aprovar somente ela para auto. A simulação não fornece essa aprovação.
+   `LMIPTV360_NATIVE_BOARD` permite aprovar somente ela para auto. A simulação não fornece essa aprovação.
 2. **Baixo risco, próxima frente:** tornar explícitos no diagnóstico os aliases Falcon/Opus,
    Jasper/Tonasket e Corona/Stingray; acrescentar memória disponível nas transições e retorno dos
    allocators, sem log por frame. Medir tempo de boot com/sem flush em USB antes de ampliar telemetria.
@@ -317,10 +317,10 @@ outras partes do SDK. TLS continua verificando certificados em todos os ambiente
 | E do dono | Baseline `auto/safe` e `native` separados, logs de flags/mode/AV pack, foto da TV; só então aprovar a família exata e, separadamente, as operações testadas. |
 
 Nenhum console foi acessado nesta frente. Para o coordenador, usar cópias numa pasta descartável,
-por exemplo `Usb0:\Apps\Tube360-F38\`, com dois XEX correspondentes e as quatro fontes, sem arquivos
+por exemplo `Usb0:\Apps\LMIPTV360-F38\`, com dois XEX correspondentes e as quatro fontes, sem arquivos
 de conta, servidor, debug ou net_log. Conteúdo inicial de `video-driver.txt`: `safe`.
 
-Sequência manual exata: dashboard em 720p progressivo → abrir `tube360.xex` direto → fechar normalmente
+Sequência manual exata: dashboard em 720p progressivo → abrir `lmiptv360.xex` direto → fechar normalmente
 → abrir `default.xex`/launcher correspondente → Configurações → linha Saída: 720→1080→480→720
 → Texto grande: ligar/desligar → B → sair. Em `safe`, **verificar que a resolução real permanece no
 caminho original**, apesar dos pedidos. Guardar logs/TV a cada tentativa. Para ensaiar 1080 nativo,

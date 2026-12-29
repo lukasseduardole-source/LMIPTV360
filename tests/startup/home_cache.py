@@ -1,5 +1,5 @@
 """Home direto da conta (sem o feed anônimo), cache da Home no disco, troca de conta e cache de miniaturas, no app de PC (replay, rede fechada).
-Uso: home_cache.py <pasta de trabalho> <tube360-replay> <_B do prepare.py>"""
+Uso: home_cache.py <pasta de trabalho> <lmiptv360-replay> <_B do prepare.py>"""
 import re
 import shutil
 import subprocess

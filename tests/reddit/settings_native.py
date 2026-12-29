@@ -16,10 +16,10 @@ prefix=r'''
 #include <stdexcept>
 #include <vector>
 #include <memory>
-enum{TUBE360_SIM_OUTPUT}; int tube360_board_sim_step(unsigned){return 0;}
+enum{LMIPTV360_SIM_OUTPUT}; int lmiptv360_board_sim_step(unsigned){return 0;}
 static bool native,kernel,failIdle,failReset,idle,reset;static int mutations,setter;
-extern "C" int tube360_native_video(){return native;}
-extern "C" int tube360_output_fixed(){return !native || kernel;}
+extern "C" int lmiptv360_native_video(){return native;}
+extern "C" int lmiptv360_output_fixed(){return !native || kernel;}
 void boot_event(const char*,const char*,const char*,...){}
 #define LOG(...) ((void)0)
 namespace gfx {[[noreturn]] void fail(const char*){throw std::runtime_error("GPU failure");}}
@@ -32,7 +32,7 @@ DESTROY(vkDestroyImageView,VkImageView)
 DESTROY(vkDestroyRenderPass,VkRenderPass)
 DESTROY(vkDestroySwapchainKHR,VkSwapchainKHR)
 extern "C" void vkDestroySurfaceKHR(VkInstance,VkSurfaceKHR,const VkAllocationCallbacks*){assert(idle && reset);++mutations;}
-extern "C" int tube360_set_output(int h){assert(idle && reset);++setter;return h;}
+extern "C" int lmiptv360_set_output(int h){assert(idle && reset);++setter;return h;}
 namespace gfx {
 enum Pipe {SHAPE};enum{PIPE_COUNT=1};
 struct Gfx {
@@ -65,7 +65,7 @@ int main(){
  puts("PASS native settings: safe is a complete no-op; idle/reset failures retire nothing; native change after GPU stopped");
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-settings-native-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-settings-native-') as tmp:
     work=Path(tmp);(work/'test.cpp').write_text(prefix+macro+'\n'+body+suffix)
     subprocess.run(['c++','-std=c++17','-D__XSDK__','-DVK_USE_64_BIT_PTR_DEFINES=0',str(work/'test.cpp'),'-o',str(work/'test')],check=True)
     subprocess.run([str(work/'test')],check=True)

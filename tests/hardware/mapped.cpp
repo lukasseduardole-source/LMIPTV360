@@ -7,7 +7,7 @@
 int main(int argc,char** argv) {
   assert(argc==3);
   const char* assets=std::getenv("XT_ASSETS");assert(assets);
-  boot_open(assets,"mapped-test");tube360_video_policy_init();
+  boot_open(assets,"mapped-test");lmiptv360_video_policy_init();
   assert(SDL_Init(SDL_INIT_VIDEO));
   gfx::Gfx g;g.readback=true;assert(gfx::init(g,1280,720,"board simulation"));
   gfx::DecodePool pool(g);int alignment[]={32,32,32};

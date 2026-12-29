@@ -169,29 +169,29 @@ int main() {
   {
     FakeXam xam; xaminput::Selector poller; Queue q; std::string query;
     auto type = [&](const char* text) { for (const char* c = text; *c; ++c) xam.keys.push_back(key(0x41, (uint16_t)(unsigned char)*c)); };
-    type("tube360");
+    type("lmiptv360");
     xam.keys.push_back(key(0x5800, 0));                               // A do controle chegando junto
     xam.keys.push_back(key(0x41, 'x', 0x0002));                       // soltar uma tecla
     xam.keys.push_back(key(0x50, 'p', 0x0001));
     xam.keys.push_back(key(0x50, 'p', 0x0002));
     Result r = frame(xam, poller, q, query, true);
-    CHECK(query == "tube360p" && r.edited && !r.submit);
+    CHECK(query == "lmiptv360p" && r.edited && !r.submit);
     xam.keys.push_back(key(0x45, 0xE9));
     xam.keys.push_back(key(VK_BACK, 8)); xam.keys.push_back(key(VK_BACK, 8));
     frame(xam, poller, q, query, true);
-    CHECK(query == "tube360");                                          // letra, acento e dois Backspace no mesmo quadro
+    CHECK(query == "lmiptv360");                                          // letra, acento e dois Backspace no mesmo quadro
     xam.keys.push_back(key(VK_RETURN, 13));
     r = frame(xam, poller, q, query, true);
-    CHECK(r.submit && query == "tube360");
+    CHECK(r.submit && query == "lmiptv360");
     CHECK(poller.chosen == 0);
 
     // teclas que chegam com a busca fechada: descartadas, não esperam a busca abrir
     type("zzz"); xam.keys.push_back(key(VK_BACK, 8)); xam.keys.push_back(key(VK_RETURN, 13));
     r = frame(xam, poller, q, query, false);
-    CHECK(query == "tube360" && !r.edited && !r.submit && !r.back);
+    CHECK(query == "lmiptv360" && !r.edited && !r.submit && !r.back);
     CHECK(xam.keys.empty() && !q.any());                               // o XAM foi drenado e a fila local ficou vazia
     r = frame(xam, poller, q, query, true);                            // a busca abre no quadro seguinte: nada para repetir
-    CHECK(query == "tube360" && !r.edited && !r.submit);
+    CHECK(query == "lmiptv360" && !r.edited && !r.submit);
 
     // no máximo 32 teclas por quadro; o resto vem no seguinte
     std::string many;

@@ -24,8 +24,8 @@ def run(*args, **kwargs):
 
 def configure(build, flags, number, version):
     run('cmake', '-S', ROOT / 'client/x360', '-B', build,
-        '-DCMAKE_CXX_FLAGS=' + flags, '-DTUBE360_BUILD_ID=' + str(number),
-        '-DTUBE360_VERSION=' + version)
+        '-DCMAKE_CXX_FLAGS=' + flags, '-DLMIPTV360_BUILD_ID=' + str(number),
+        '-DLMIPTV360_VERSION=' + version)
 
 
 def build_kit(args):
@@ -47,18 +47,18 @@ def build_kit(args):
     pub = subprocess.check_output(['openssl', 'pkey', '-in', str(key), '-pubout', '-outform', 'DER'])[-32:].hex()
     config = private / 'test-config.hpp'
     base = f'http://{args.host}:{args.port}/'
-    header = '#pragma once\n#define TUBE360_UPDATE_TEST_KEY "' + pub + '"\n#define TUBE360_UPDATE_TEST_BASE "' + base + '"\n'
+    header = '#pragma once\n#define LMIPTV360_UPDATE_TEST_KEY "' + pub + '"\n#define LMIPTV360_UPDATE_TEST_BASE "' + base + '"\n'
     curl_include = next((ROOT / '.work/src').glob('curl-xenon-*/include'))
-    flags = '-mcpu=cell -fno-pic -DTUBE360_UPDATE_TEST_CONFIG=' + shlex.quote('"' + str(config) + '"') + ' -I' + shlex.quote(str(curl_include))
+    flags = '-mcpu=cell -fno-pic -DLMIPTV360_UPDATE_TEST_CONFIG=' + shlex.quote('"' + str(config) + '"') + ' -I' + shlex.quote(str(curl_include))
     spec = importlib.util.spec_from_file_location('package_xbox', ROOT / 'tools/package-xbox.py')
     pack = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pack)
     cache = (build / 'CMakeCache.txt').read_text()
     title = re.search(r'^APP_NAME:[^=]+=(.+)$', cache, re.M)
-    title = title[1] if title else 'Tube360'
-    lock = Path.home() / '.cache/tube360-frota-xbox.lock'
+    title = title[1] if title else 'LMIPTV360'
+    lock = Path.home() / '.cache/lmiptv360-frota-xbox.lock'
     for offset, label in enumerate(('n', 'good', 'fail')):
-        config.write_text(header + ('#define TUBE360_UPDATE_TEST_FAIL_BOOT 1\n' if label == 'fail' else ''))
+        config.write_text(header + ('#define LMIPTV360_UPDATE_TEST_FAIL_BOOT 1\n' if label == 'fail' else ''))
         number = args.build_id + offset
         version = '0.3.2-f26-' + label
         configure(build, flags, number, version)

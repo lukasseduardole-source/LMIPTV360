@@ -56,7 +56,7 @@ def run(name, keys='S', shorts='row', mixed=False, screen='search', lang='en', h
                XT_SCREEN=screen, XT_SEARCH_TEXT='layout', XT_KEYS=keys, XT_KEYS_MS='130',
                XT_SHOT=str(assets / 'screen.ppm'), XT_SHOT_MS=str(max(2000, len(keys)*130+650)))
     with (assets / 'app.log').open('w') as log:
-        subprocess.run([str(work / 'tube360-search-replay')], env=env, stdout=log,
+        subprocess.run([str(work / 'lmiptv360-search-replay')], env=env, stdout=log,
                        stderr=subprocess.STDOUT, timeout=35, check=True)
     text = (assets / 'app.log').read_text()
     assert 'captura:' in text, text[-2500:]

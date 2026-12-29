@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Item 13 (decisão 13 da 0.4.1): na troca de degrau de qualidade o som pausa junto com a imagem, e volta com o primeiro quadro novo.
 
-App e player reais (tube360-quality-fixture, FFmpeg); só o HTTPS, o atraso de decodificação e o limite de rede vêm da fixture local. Console lento
+App e player reais (lmiptv360-quality-fixture, FFmpeg); só o HTTPS, o atraso de decodificação e o limite de rede vêm da fixture local. Console lento
 (decodificação 44/19/8 ms por quadro em 1080/720/480) numa saída HD: o Automático sai do 1080p e REABRE o vídeo; sem a correção o PCM seguia tocando com a
 imagem parada. Confere, no log, que cada reabertura que esvaziou a fila de quadros pausou o áudio e o retomou depois (e que o relógio não saltou).
 
-  cmake --build client/build -j2 --target tube360-quality-fixture
+  cmake --build client/build -j2 --target lmiptv360-quality-fixture
   python3 tests/backlog/quality_step.py <pasta de trabalho> <pasta da mídia> [--seconds 28]
 Sem conta nem rede; som: SDL_AUDIO_DRIVER=dummy."""
 import argparse, json, os, re, shutil, subprocess, sys
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser()
 ap.add_argument('work', type=Path); ap.add_argument('media', type=Path)
-ap.add_argument('--fixture', type=Path, default=ROOT / 'client/build/tube360-quality-fixture')
+ap.add_argument('--fixture', type=Path, default=ROOT / 'client/build/lmiptv360-quality-fixture')
 ap.add_argument('--seconds', type=int, default=28)
 args = ap.parse_args()
 work, media = args.work.resolve(), args.media.resolve()

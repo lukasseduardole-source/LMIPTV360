@@ -11,7 +11,7 @@ void boot_event(const char* phase,const char* step,const char* format,...) __att
 void boot_close(void);
 const char* boot_log_path(void);
 void boot_log_rotate(const char* path);
-void tube360_boot_early(void);
+void lmiptv360_boot_early(void);
 void boot_environment(void);
 void boot_app_environment(void);
 void boot_network(void);

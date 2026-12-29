@@ -9,17 +9,17 @@ levantamento para reduzir automaticamente o clock ou a RAM de um Falcon/Jasper.
 ## Regra para preservar o console do dono
 
 1. A integração 0.3.2 mantém Corona e Winchester em `native` por padrão, como na F32 e no baseline confirmado pelo coordenador. As demais famílias/unknown usam `safe`.
-2. `TUBE360_NATIVE_BOARD=corona` ou `winchester` restringe explicitamente esse padrão à família escolhida. `unconfirmed` mantém o padrão Corona/Winchester; não significa qualificação física de todas as revisões.
+2. `LMIPTV360_NATIVE_BOARD=corona` ou `winchester` restringe explicitamente esse padrão à família escolhida. `unconfirmed` mantém o padrão Corona/Winchester; não significa qualificação física de todas as revisões.
 3. `video-driver.txt=safe` ou inválido reduz o caminho. `native` pede explicitamente o caminho nativo; `auto` mantém a regra acima.
 4. `board-sim.txt` tem precedência: por padrão força seguro; `driver=native` pede experimento declarado. Arquivo inválido força seguro e desliga as injeções. A detecção física permanece separada.
 
 Exemplo de build **só após confirmar** a família Corona no log do dono:
 
 ```bash
-TUBE360_NATIVE_BOARD=corona tools/build-xbox.sh
+LMIPTV360_NATIVE_BOARD=corona tools/build-xbox.sh
 # PC de bancada com a mesma regra:
-cmake -S client -B client/build -DTUBE360_NATIVE_BOARD=corona
-cmake --build client/build -j2 --target tube360
+cmake -S client -B client/build -DLMIPTV360_NATIVE_BOARD=corona
+cmake --build client/build -j2 --target lmiptv360
 ```
 
 Não remover o override nativo do uso normal antes de comparar o baseline. O check de modo real do
@@ -37,7 +37,7 @@ SDL_VIDEO_DRIVER=offscreen SDL_AUDIO_DRIVER=dummy \
   XT_ASSETS="$PWD/.work/meu-teste/assets" XT_YT_REPLAY="$PWD/.work/meu-teste" \
   XT_BOARD=jasper XT_CAST_DISABLE=1 XT_SCREEN=settings \
   XT_SHOT="$PWD/.work/meu-teste/screen.ppm" XT_SHOT_MS=2600 \
-  XT_KEYS_MS=90 XT_KEYS=DDDDDDDDDRRRDDRR client/build/tube360
+  XT_KEYS_MS=90 XT_KEYS=DDDDDDDDDRRRDDRR client/build/lmiptv360
 ```
 
 Preparar assets isolados com as quatro fontes e `settings.txt`; `error.txt=network` na pasta de replay
@@ -127,7 +127,7 @@ depois os acessos normais do SDK. Nenhum failpoint deixa um MMIO intencionalment
 ## Matriz e calibração
 
 ```bash
-cmake --build client/build -j2 --target tube360 board-mapped-test
+cmake --build client/build -j2 --target lmiptv360 board-mapped-test
 python3 tests/hardware/policy.py .work/f38/phase2/policy
 python3 tests/hardware/matrix.py .work/f38/phase2/matrix
 python3 tests/hardware/driver.py .work/f38/phase2/driver-contract
@@ -148,7 +148,7 @@ mapped, safe, mapped off, cota de 1 MiB e falha de alocação. A falha de uma te
 quota não deixa bytes/slots publicados. As imagens de staging e mapped precisam diferir em no máximo
 dois níveis por canal. Essa prova não mede H.264/1080p30 no console.
 
-`driver.py` extrai a função real `tube360_set_output` do V4X preparado e a liga ao parser real;
+`driver.py` extrai a função real `lmiptv360_set_output` do V4X preparado e a liga ao parser real;
 prova redução de extent, staging separado e que o dashboard real 720p não é elevado para 1080.
 A bancada F32 de display/memória/present também passou com os novos hooks, incluindo injeção que
 retorna antes de criar buffers/IRQ. Nenhuma comparação de registradores usa `/dev/mem`.
@@ -185,13 +185,13 @@ Substituir `$CONSOLE_IP` pelo IP conhecido, sem varredura. O cliente está em
 ```bash
 XBDM=<forcepush-360>/tools/xbdm.py
 KIT="$PWD/.work/f38/phase2/console-kit/00-native-baseline"
-python3 "$XBDM" "$CONSOLE_IP" mkdir 'HDD:\Games\Tube360-F38-Native'
+python3 "$XBDM" "$CONSOLE_IP" mkdir 'HDD:\Games\LMIPTV360-F38-Native'
 for asset in "$KIT"/*; do
-  python3 "$XBDM" "$CONSOLE_IP" put "$asset" 'HDD:\Games\Tube360-F38-Native\'"${asset##*/}"
+  python3 "$XBDM" "$CONSOLE_IP" put "$asset" 'HDD:\Games\LMIPTV360-F38-Native\'"${asset##*/}"
 done
-python3 "$XBDM" "$CONSOLE_IP" run 'HDD:\Games\Tube360-F38-Native\tube360.xex'
+python3 "$XBDM" "$CONSOLE_IP" run 'HDD:\Games\LMIPTV360-F38-Native\lmiptv360.xex'
 # Depois do ensaio, baixar ANTES de relançar:
-python3 "$XBDM" "$CONSOLE_IP" get 'HDD:\Games\Tube360-F38-Native\boot-app.log' .work/f38/phase2/native-boot-app.log
+python3 "$XBDM" "$CONSOLE_IP" get 'HDD:\Games\LMIPTV360-F38-Native\boot-app.log' .work/f38/phase2/native-boot-app.log
 ```
 
 Repetir com diretório próprio para cada cenário; testar direto e `default.xex` (launcher). O kit usa

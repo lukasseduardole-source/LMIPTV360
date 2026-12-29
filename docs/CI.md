@@ -11,11 +11,11 @@ The image exports its toolchain/library paths. `tools/ci/build.sh` isolates down
 The temporary F55 push triggers (`f55-ci` in devkit, `f55-ci-release` here) allow new workflows to run before they exist on default branches. GitHub manual dispatch requires a workflow to exist on the default branch; the proof does not merge either branch to enable it. A branch release proof uses version `0.4.5-ci.<run-id>`, builds/packages/attests, and retains an Actions artifact for three days. It creates no tag and no release. Download it promptly:
 
 ```sh
-gh run download <run-id> --repo revive360/tube360 --name tube360-0.4.5-ci.<run-id> --dir evidence
+gh run download <run-id> --repo revive360/lmiptv360 --name lmiptv360-0.4.5-ci.<run-id> --dir evidence
 (cd evidence && sha256sum -c SHA256SUMS)
-gh attestation verify evidence/tube360-v0.4.5-ci.<run-id>-xbox360.zip --repo revive360/tube360
-gh attestation verify evidence/tube360-v0.4.5-ci.<run-id>-xbox360.7z --repo revive360/tube360
-gh attestation verify evidence/tube360.xex --repo revive360/tube360
+gh attestation verify evidence/lmiptv360-v0.4.5-ci.<run-id>-xbox360.zip --repo revive360/lmiptv360
+gh attestation verify evidence/lmiptv360-v0.4.5-ci.<run-id>-xbox360.7z --repo revive360/lmiptv360
+gh attestation verify evidence/lmiptv360.xex --repo revive360/lmiptv360
 ```
 
 The saved `attestation.jsonl` can also be supplied with `--bundle evidence/attestation.jsonl`. Check the source commit/ref and workflow in the verification output, not only the repository name. A branch proof does not certify reviewed release source or real hardware.
@@ -28,7 +28,7 @@ The attested assets also include the exact Git source, dependency source (privat
 
 The attestation job has only `contents: read`, `id-token: write`, `attestations: write`. A separate host job receives `contents: write` to create/upload the **draft** from the already-existing tag. It refuses a public release and does not overwrite assets on reruns. A three-day artifact bridges the two jobs; public distribution belongs in Releases. All Actions use full commit pins. Rerun a failed release with unchanged inputs; do not replace an already-reviewed asset.
 
-The normal packager still embeds the pinned production update verification key; provenance does not sign the separate in-app update protocol. Before enabling a public update, review the monotonic `TUBE360_BUILD_ID` (currently this workflow's run number) against all previously distributed builds.
+The normal packager still embeds the pinned production update verification key; provenance does not sign the separate in-app update protocol. Before enabling a public update, review the monotonic `LMIPTV360_BUILD_ID` (currently this workflow's run number) against all previously distributed builds.
 
 ## What the Official/Project record still needs
 

@@ -80,7 +80,7 @@ int main(int argc,char** argv) {
   check(i18n::language("es")==i18n::Lang::ES && i18n::cycle(i18n::Lang::PT,1)==i18n::Lang::ES && i18n::cycle(i18n::Lang::EN,-1)==i18n::Lang::AR,"four-way language selection in either direction");
   for (size_t i=1;i<size_t(i18n::Key::Count);++i) check(i18n::get(i18n::Lang::ES,i18n::Key(i))[0]!=0,"every Spanish key has text");
   check(i18n::shortDate("2026-01-24",i18n::Lang::ES)=="24 ene 2026","Spanish dates");
-  std::string dir=(std::filesystem::temp_directory_path()/"tube360-display-XXXXXX").string();
+  std::string dir=(std::filesystem::temp_directory_path()/"lmiptv360-display-XXXXXX").string();
   std::vector<char> path(dir.begin(),dir.end()); path.push_back(0); check(mkdtemp(path.data()),"isolated settings directory"); dir=std::string(path.data())+"/";
   Settings settings; settings.lang=i18n::Lang::ES; settings.outputHeight=480; settings.textSize=2; settings.videoFill=true;
   check(settings.save(dir),"save new settings"); Settings loaded; loaded.load(dir);

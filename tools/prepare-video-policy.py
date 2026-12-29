@@ -5,18 +5,18 @@ import sys
 
 HEADER='''#pragma once
 #include <stdbool.h>
-extern int tube360_native_video(void) __attribute__((weak));
+extern int lmiptv360_native_video(void) __attribute__((weak));
 extern void boot_event(const char*,const char*,const char*,...) __attribute__((weak));
-static inline bool tube360_native_path(void) { return tube360_native_video && tube360_native_video(); }
+static inline bool lmiptv360_native_path(void) { return lmiptv360_native_video && lmiptv360_native_video(); }
 #define VIDEO_BOOT(phase,step,...) do { if(boot_event)boot_event(phase,step,__VA_ARGS__); } while(0)
-void tube360_display_boot_done(void);
+void lmiptv360_display_boot_done(void);
 '''
 
 def prepare(sdk,v4x):
     sdk,v4x=Path(sdk),Path(v4x)
-    stamp=sdk/'tube360-video-policy-v1'
+    stamp=sdk/'lmiptv360-video-policy-v1'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v1').exists():raise RuntimeError('SDK/V4X policy copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v1').exists():raise RuntimeError('SDK/V4X policy copies do not match')
         finish(sdk,v4x)
         finish_sim(sdk,v4x)
         finish_sim_limits(sdk,v4x)
@@ -27,22 +27,22 @@ def prepare(sdk,v4x):
         if text is None:text=path.read_text()
         if text.count(before)!=1:raise RuntimeError(f'Incompatible video hook: {path}: {before[:70]!r}')
         pending[path]=text.replace(before,after)
-    pending[sdk/'include/xsdk/tube360_video.h']=HEADER
+    pending[sdk/'include/xsdk/lmiptv360_video.h']=HEADER
     for root,names in ((sdk,('display.c','present.c','gpu.c')),(v4x,('display.c','physical_device.c','memory.c','image.c'))):
         for name in names:
             anchor='#include "xsdk/gpu.h"' if name=='physical_device.c' else '#include "xsdk/log.h"'
-            replace(root,name,anchor,anchor+'\n#include "xsdk/tube360_video.h"')
-    replace(v4x,'display.c','int tube360_set_output(int height)\n{','''int tube360_set_output(int height)
+            replace(root,name,anchor,anchor+'\n#include "xsdk/lmiptv360_video.h"')
+    replace(v4x,'display.c','int lmiptv360_set_output(int height)\n{','''int lmiptv360_set_output(int height)
 {
-    if(!tube360_native_path()) {
-        tube360_display_width=1280;tube360_display_height=720;
+    if(!lmiptv360_native_path()) {
+        lmiptv360_display_width=1280;lmiptv360_display_height=720;
         VIDEO_BOOT("detect","display.output","path=safe requested=%d selected=1280x720; original V4X extent",height);
         return 720;
     }
     VIDEO_BOOT("begin","display.output","path=native; query dashboard before SD/1080 selection");''')
-    replace(v4x,'display.c','    return (int)tube360_display_height;','    VIDEO_BOOT("end","display.output","path=native extent=%ux%u",tube360_display_width,tube360_display_height);\n    return (int)tube360_display_height;')
-    replace(sdk,'present.c','\tif (mode != XSDK_DISPLAY_720P) xsdk_splash_end();','''    if(!tube360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;
-    VIDEO_BOOT("begin","display.splash","mode=%d path=%s",mode,tube360_native_path()?"native":"safe");
+    replace(v4x,'display.c','    return (int)lmiptv360_display_height;','    VIDEO_BOOT("end","display.output","path=native extent=%ux%u",lmiptv360_display_width,lmiptv360_display_height);\n    return (int)lmiptv360_display_height;')
+    replace(sdk,'present.c','\tif (mode != XSDK_DISPLAY_720P) xsdk_splash_end();','''    if(!lmiptv360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;
+    VIDEO_BOOT("begin","display.splash","mode=%d path=%s",mode,lmiptv360_native_path()?"native":"safe");
 \tif (mode != XSDK_DISPLAY_720P) xsdk_splash_end();''')
     replace(sdk,'present.c','\tconst NTSTATUS status = splash_held ? STATUS_SUCCESS : xsdk_display_open(mode, width, height);','''    VIDEO_BOOT("end","display.splash","held=%d",splash_held);
     VIDEO_BOOT("begin","display.open","splash held=%d",splash_held);
@@ -54,18 +54,18 @@ def prepare(sdk,v4x):
     VIDEO_BOOT("begin","display.buffers","allocate and clear %u buffers %ux%u",buffer_count,present.width,present.height);''')
     replace(sdk,'present.c','\t// The last buffer stands for frame -1,','    VIDEO_BOOT("end","display.buffers","cleared black");\n    VIDEO_BOOT("begin","display.first-show","before scaler/framebuffer MMIO");\n\t// The last buffer stands for frame -1,')
     replace(sdk,'present.c','\tpresent.open = true;\n\tVdSetGraphicsInterruptCallback(on_interrupt, NULL);','''    VIDEO_BOOT("end","display.first-show","returned");
-    tube360_display_boot_done();
+    lmiptv360_display_boot_done();
 \tpresent.open = true;
     VIDEO_BOOT("begin","display.interrupt","install callback; future IRQ reads 0x1951/0x194c and flips surface; no file I/O in IRQ");
 \tVdSetGraphicsInterruptCallback(on_interrupt, NULL);
     VIDEO_BOOT("end","display.interrupt","installed");''')
     replace(sdk,'display.c','static bool is_open;','''static bool is_open;
-static bool tube360_display_boot;
-void tube360_display_boot_done(void){tube360_display_boot=false;}''')
+static bool lmiptv360_display_boot;
+void lmiptv360_display_boot_done(void){lmiptv360_display_boot=false;}''')
     replace(sdk,'display.c','\tassert(!is_open);','''\tassert(!is_open);
-    tube360_display_boot=true;
-    if(!tube360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;
-    VIDEO_BOOT("begin","display.viewport","read MMIO 0x1961; mode=%d path=%s",mode,tube360_native_path()?"native":"safe");''')
+    lmiptv360_display_boot=true;
+    if(!lmiptv360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;
+    VIDEO_BOOT("begin","display.viewport","read MMIO 0x1961; mode=%d path=%s",mode,lmiptv360_native_path()?"native":"safe");''')
     replace(sdk,'display.c','\tconst uint32_t viewport = gpu_registers[AVIVO_D1MODE_VIEWPORT_SIZE];','\tconst uint32_t viewport = gpu_registers[AVIVO_D1MODE_VIEWPORT_SIZE];\n    VIDEO_BOOT("end","display.viewport","value=%08x",viewport);')
     replace(sdk,'display.c','static NTSTATUS fill_lut(void)\n{','''static NTSTATUS fill_lut(void)
 {
@@ -82,19 +82,19 @@ void tube360_display_boot_done(void){tube360_display_boot=false;}''')
     VIDEO_BOOT("end","display.scaler-snapshot","saved");''')
     replace(sdk,'display.c','static void write_scaler(const uint32_t *values)\n{','''static void write_scaler(const uint32_t *values)
 {
-    if(tube360_display_boot)VIDEO_BOOT("begin","display.scaler-write","lock 0x1973; write 10 registers; release lock");''')
-    replace(sdk,'display.c','\tgpu_registers[AVIVO_D1SCL_UPDATE] = 0;','\tgpu_registers[AVIVO_D1SCL_UPDATE] = 0;\n    if(tube360_display_boot)VIDEO_BOOT("end","display.scaler-write","written");')
+    if(lmiptv360_display_boot)VIDEO_BOOT("begin","display.scaler-write","lock 0x1973; write 10 registers; release lock");''')
+    replace(sdk,'display.c','\tgpu_registers[AVIVO_D1SCL_UPDATE] = 0;','\tgpu_registers[AVIVO_D1SCL_UPDATE] = 0;\n    if(lmiptv360_display_boot)VIDEO_BOOT("end","display.scaler-write","written");')
     replace(sdk,'display.c','static NTSTATUS apply(const Surface *surface)\n{','''static NTSTATUS apply(const Surface *surface)
 {
-    if(tube360_display_boot)VIDEO_BOOT("begin","display.surface-write","MMIO 0xa10/0xa11,0x1844/48/4d/4e,0x183b; bounded poll 100ms");''')
+    if(lmiptv360_display_boot)VIDEO_BOOT("begin","display.surface-write","MMIO 0xa10/0xa11,0x1844/48/4d/4e,0x183b; bounded poll 100ms");''')
     replace(sdk,'display.c','\t\t\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;\n\t\t\treturn STATUS_IO_TIMEOUT;','''\t\t\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;
-            if(tube360_display_boot)VIDEO_BOOT("error","display.surface-write","timeout");
+            if(lmiptv360_display_boot)VIDEO_BOOT("error","display.surface-write","timeout");
 \t\t\treturn STATUS_IO_TIMEOUT;''')
-    replace(sdk,'display.c','\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;\n\treturn STATUS_SUCCESS;','\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;\n    if(tube360_display_boot)VIDEO_BOOT("end","display.surface-write","applied");\n\treturn STATUS_SUCCESS;')
+    replace(sdk,'display.c','\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;\n\treturn STATUS_SUCCESS;','\tgpu_registers[D1CRTC_DOUBLE_BUFFER_CONTROL] = 0;\n    if(lmiptv360_display_boot)VIDEO_BOOT("end","display.surface-write","applied");\n\treturn STATUS_SUCCESS;')
     replace(sdk,'display.c','static void wait_for_scaler(uint32_t height)\n{','''static void wait_for_scaler(uint32_t height)
 {
-    if(tube360_display_boot)VIDEO_BOOT("begin","display.line-counter","read MMIO 0x194c; height=%u poll<=50000us; inherited xsdk wait",height);''')
-    replace(sdk,'display.c','\txsdk_log_write("display: the line counter reached %u after %u us",','    if(tube360_display_boot)VIDEO_BOOT("end","display.line-counter","line=%u waited_us=%u",gpu_registers[R500_D1MODE_V_COUNTER],waited_us);\n\txsdk_log_write("display: the line counter reached %u after %u us",')
+    if(lmiptv360_display_boot)VIDEO_BOOT("begin","display.line-counter","read MMIO 0x194c; height=%u poll<=50000us; inherited xsdk wait",height);''')
+    replace(sdk,'display.c','\txsdk_log_write("display: the line counter reached %u after %u us",','    if(lmiptv360_display_boot)VIDEO_BOOT("end","display.line-counter","line=%u waited_us=%u",gpu_registers[R500_D1MODE_V_COUNTER],waited_us);\n\txsdk_log_write("display: the line counter reached %u after %u us",')
     replace(sdk,'display.c','\tif (scaler_applied)\n\t\twrite_scaler(old_scaler);','    VIDEO_BOOT("begin","display.restore","restore scaler/surface MMIO after callback removal");\n\tif (scaler_applied)\n\t\twrite_scaler(old_scaler);')
     replace(sdk,'display.c','\tis_open = false;','\tis_open = false;\n    VIDEO_BOOT("end","display.restore","returned");')
     # Nenhuma gravação em callbacks/por frame: só a inicialização da GPU.
@@ -114,59 +114,59 @@ void tube360_display_boot_done(void){tube360_display_boot=false;}''')
         body=text[start:end];needle='\t'+call
         if body.count(needle)!=1:raise RuntimeError(f'Incompatible GPU open hook: {call}')
         pending[path]=text[:start]+body.replace(needle,'    VIDEO_BOOT("begin","'+step+'","'+detail+'");\n\t'+call+'\n    VIDEO_BOOT("end","'+step+'","returned");')+text[end:]
-    replace(v4x,'physical_device.c','.memoryTypeCount = 3,','.memoryTypeCount = tube360_native_path() ? 3 : 2,')
-    replace(v4x,'physical_device.c','if (format == VK_FORMAT_R8_UNORM)','if (tube360_native_path() && format == VK_FORMAT_R8_UNORM)')
+    replace(v4x,'physical_device.c','.memoryTypeCount = 3,','.memoryTypeCount = lmiptv360_native_path() ? 3 : 2,')
+    replace(v4x,'physical_device.c','if (format == VK_FORMAT_R8_UNORM)','if (lmiptv360_native_path() && format == VK_FORMAT_R8_UNORM)')
     for file in ('physical_device.c','image.c'):
-        replace(v4x,file,'V4X_LINEAR_IMAGE_USAGE','(tube360_native_path() ? V4X_LINEAR_IMAGE_USAGE : (V4X_LINEAR_IMAGE_USAGE & ~VK_IMAGE_USAGE_SAMPLED_BIT))')
-    replace(v4x,'image.c','object->is_texture && !object->texture.tiled ? 4u : 0u','tube360_native_path() && object->is_texture && !object->texture.tiled ? 4u : 0u')
-    replace(v4x,'memory.c','if (type != MEMORY_TYPE_GPU && type != MEMORY_TYPE_CACHED && type != 2)','if ((type != MEMORY_TYPE_GPU && type != MEMORY_TYPE_CACHED && type != 2) || (type == 2 && !tube360_native_path()))')
+        replace(v4x,file,'V4X_LINEAR_IMAGE_USAGE','(lmiptv360_native_path() ? V4X_LINEAR_IMAGE_USAGE : (V4X_LINEAR_IMAGE_USAGE & ~VK_IMAGE_USAGE_SAMPLED_BIT))')
+    replace(v4x,'image.c','object->is_texture && !object->texture.tiled ? 4u : 0u','lmiptv360_native_path() && object->is_texture && !object->texture.tiled ? 4u : 0u')
+    replace(v4x,'memory.c','if (type != MEMORY_TYPE_GPU && type != MEMORY_TYPE_CACHED && type != 2)','if ((type != MEMORY_TYPE_GPU && type != MEMORY_TYPE_CACHED && type != 2) || (type == 2 && !lmiptv360_native_path()))')
     for path,text in pending.items():path.write_text(text)
     stamp.write_text('safe original 720p and staging; native SD/1080/mapped opt-in; durable setup checkpoints\n')
-    (v4x/'tube360-video-policy-v1').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v1').write_text(stamp.read_text())
     finish(sdk,v4x)
     finish_sim(sdk,v4x)
     finish_sim_limits(sdk,v4x)
 
 def finish_sim_limits(sdk,v4x):
-    stamp=sdk/'tube360-board-sim-v3'
+    stamp=sdk/'lmiptv360-board-sim-v3'
     if stamp.exists():return
     path=v4x/'src/display.c';text=path.read_text()
-    before='if(tube360_board_sim_extent && tube360_board_sim_extent(height,1,&sim_width,&sim_height)>0) {'
-    after='''if(tube360_board_sim_extent && tube360_board_sim_extent(height,1,&sim_width,&sim_height)>0
-       && sim_height<=(int)tube360_display_height && sim_width<=(int)tube360_display_width) {'''
+    before='if(lmiptv360_board_sim_extent && lmiptv360_board_sim_extent(height,1,&sim_width,&sim_height)>0) {'
+    after='''if(lmiptv360_board_sim_extent && lmiptv360_board_sim_extent(height,1,&sim_width,&sim_height)>0
+       && sim_height<=(int)lmiptv360_display_height && sim_width<=(int)lmiptv360_display_width) {'''
     if text.count(before)!=1:raise RuntimeError('Incompatible board-sim hardware limits hook')
     path.write_text(text.replace(before,after))
     stamp.write_text('simulation cannot raise the output above actual dashboard/native limits\n')
 
 def finish_sim(sdk,v4x):
-    stamp=sdk/'tube360-board-sim-v2'
+    stamp=sdk/'lmiptv360-board-sim-v2'
     if stamp.exists():return
-    header=sdk/'include/xsdk/tube360_video.h'
-    header.write_text(header.read_text()+'''\nextern int tube360_board_sim_step(unsigned) __attribute__((weak));
-extern int tube360_board_sim_extent(int,int,int*,int*) __attribute__((weak));
-extern int tube360_board_sim_display_ok(int) __attribute__((weak));
+    header=sdk/'include/xsdk/lmiptv360_video.h'
+    header.write_text(header.read_text()+'''\nextern int lmiptv360_board_sim_step(unsigned) __attribute__((weak));
+extern int lmiptv360_board_sim_extent(int,int,int*,int*) __attribute__((weak));
+extern int lmiptv360_board_sim_display_ok(int) __attribute__((weak));
 ''')
     path=sdk/'src/present.c';text=path.read_text()
     before='\tconst NTSTATUS status = splash_held ? STATUS_SUCCESS : xsdk_display_open(mode, width, height);'
     old='''    int sim_width=0,sim_height=0;
-    int sim_extent=tube360_board_sim_extent?tube360_board_sim_extent(720,tube360_native_path(),&sim_width,&sim_height):0;
-    const NTSTATUS status = tube360_board_sim_step && tube360_board_sim_step(0) ? STATUS_IO_TIMEOUT
+    int sim_extent=lmiptv360_board_sim_extent?lmiptv360_board_sim_extent(720,lmiptv360_native_path(),&sim_width,&sim_height):0;
+    const NTSTATUS status = lmiptv360_board_sim_step && lmiptv360_board_sim_step(0) ? STATUS_IO_TIMEOUT
         : sim_extent<0 ? STATUS_NOT_SUPPORTED
         : splash_held ? STATUS_SUCCESS : xsdk_display_open(mode, width, height);'''
-    if (sdk/'tube360-board-sim-v1').exists():before=old
-    after='''    const NTSTATUS status = tube360_board_sim_step && tube360_board_sim_step(0) ? STATUS_IO_TIMEOUT
-        : tube360_board_sim_display_ok && !tube360_board_sim_display_ok(tube360_native_path()) ? STATUS_NOT_SUPPORTED
+    if (sdk/'lmiptv360-board-sim-v1').exists():before=old
+    after='''    const NTSTATUS status = lmiptv360_board_sim_step && lmiptv360_board_sim_step(0) ? STATUS_IO_TIMEOUT
+        : lmiptv360_board_sim_display_ok && !lmiptv360_board_sim_display_ok(lmiptv360_native_path()) ? STATUS_NOT_SUPPORTED
         : splash_held ? STATUS_SUCCESS : xsdk_display_open(mode, width, height);'''
     if text.count(before)!=1:raise RuntimeError('Incompatible board-sim present hook')
     path.write_text(text.replace(before,after))
-    if (sdk/'tube360-board-sim-v1').exists():
+    if (sdk/'lmiptv360-board-sim-v1').exists():
         stamp.write_text('upgrade simulated display validation without misleading extent logs\n')
         return
     path=v4x/'src/display.c';text=path.read_text()
-    before='    VIDEO_BOOT("end","display.output","path=native extent=%ux%u",tube360_display_width,tube360_display_height);'
-    after='''    int sim_width=(int)tube360_display_width,sim_height=(int)tube360_display_height;
-    if(tube360_board_sim_extent && tube360_board_sim_extent(height,1,&sim_width,&sim_height)>0) {
-        tube360_display_width=(uint32_t)sim_width;tube360_display_height=(uint32_t)sim_height;
+    before='    VIDEO_BOOT("end","display.output","path=native extent=%ux%u",lmiptv360_display_width,lmiptv360_display_height);'
+    after='''    int sim_width=(int)lmiptv360_display_width,sim_height=(int)lmiptv360_display_height;
+    if(lmiptv360_board_sim_extent && lmiptv360_board_sim_extent(height,1,&sim_width,&sim_height)>0) {
+        lmiptv360_display_width=(uint32_t)sim_width;lmiptv360_display_height=(uint32_t)sim_height;
     }
 '''+before
     if text.count(before)!=1:raise RuntimeError('Incompatible board-sim extent hook')
@@ -175,7 +175,7 @@ extern int tube360_board_sim_display_ok(int) __attribute__((weak));
 
 def finish(sdk,v4x):
     finish_present(sdk)
-    stamp=sdk/'tube360-video-policy-v2'
+    stamp=sdk/'lmiptv360-video-policy-v2'
     if stamp.exists():
         finish_sd(sdk,v4x)
         finish_sim_display(sdk,v4x)
@@ -183,14 +183,14 @@ def finish(sdk,v4x):
     display=sdk/'src/display.c';text=display.read_text()
     needle='\tVIDEO_MODE video;\n\tVdQueryVideoMode(&video);\n\tif (mode == XSDK_DISPLAY_1080P'
     assert text.count(needle)==1
-    text=text.replace(needle,'\tVIDEO_MODE video={0};\n    if(tube360_native_path())VdQueryVideoMode(&video);\n\tif (mode == XSDK_DISPLAY_1080P')
+    text=text.replace(needle,'\tVIDEO_MODE video={0};\n    if(lmiptv360_native_path())VdQueryVideoMode(&video);\n\tif (mode == XSDK_DISPLAY_1080P')
     memory=v4x/'src/memory.c';body=memory.read_text()
     for name in ('vkFlushMappedMemoryRanges','vkInvalidateMappedMemoryRanges'):
         start=body.index('VKAPI_ATTR VkResult VKAPI_CALL '+name+'(');brace=body.index('{',start)
-        body=body[:brace+1]+'\n    if(!tube360_native_path())return VK_SUCCESS;'+body[brace+1:]
+        body=body[:brace+1]+'\n    if(!lmiptv360_native_path())return VK_SUCCESS;'+body[brace+1:]
     display.write_text(text);memory.write_text(body)
     stamp.write_text('safe cache operations remain original no-ops; no extra native-mode query\n')
-    (v4x/'tube360-video-policy-v2').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v2').write_text(stamp.read_text())
     finish_sd(sdk,v4x)
     finish_sim_display(sdk,v4x)
 
@@ -200,9 +200,9 @@ def finish_sim_display(sdk,v4x):
 
 def finish_display_fix(sdk,v4x):
     """Largura SD wide 864 (múltipla de 32, exigência do resolve), saída 5:4 e aspecto físico do pixel."""
-    stamp=sdk/'tube360-video-policy-v6'
+    stamp=sdk/'lmiptv360-video-policy-v6'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v6').exists():raise RuntimeError('SDK/V4X v6 copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v6').exists():raise RuntimeError('SDK/V4X v6 copies do not match')
         finish_display_fix_v7(sdk,v4x)
         return
     pending={}
@@ -217,14 +217,14 @@ def finish_display_fix(sdk,v4x):
             '// Monitor 5:4 (1280x1024) e maior: 720p com barras, nitidez de HD; só 4:3 de verdade (CRT, 640x480, 1024x768) vai a 480.\n'
             '    bool monitor54 = !video.is_widescreen && video.display_width >= 1280 && video.display_height >= 1024;\n'
             '    bool sd = height == 480 || video.display_height <= 576 || (!video.is_widescreen && !monitor54);')
-    replace(output,'tube360_display_width = sd ? (video.is_widescreen ? 848 : 640) : native ? 1920 : 1280;',
-            'tube360_display_width = sd ? (video.is_widescreen ? 864 : 640) : native ? 1920 : 1280;')
+    replace(output,'lmiptv360_display_width = sd ? (video.is_widescreen ? 848 : 640) : native ? 1920 : 1280;',
+            'lmiptv360_display_width = sd ? (video.is_widescreen ? 864 : 640) : native ? 1920 : 1280;')
     replace(output,'    xsdk_log_write("display: dashboard %ux%u %s %s; framebuffer %ux%u", video.display_width, video.display_height,',
             '    // O pixel do framebuffer SD não é quadrado quando o raster não é 4:3 (5:4 em 480p) nem 16:9 (864x480).\n'
-            '    tube360_display_aspect = sd ? (video.is_widescreen ? 16.0f/9.0f : video.display_height > 576 ? (float)video.display_width/(float)video.display_height : 4.0f/3.0f) : 0;\n'
+            '    lmiptv360_display_aspect = sd ? (video.is_widescreen ? 16.0f/9.0f : video.display_height > 576 ? (float)video.display_width/(float)video.display_height : 4.0f/3.0f) : 0;\n'
             '    xsdk_log_write("display: dashboard %ux%u %s %s; framebuffer %ux%u", video.display_width, video.display_height,')
-    replace(output,'float tube360_output_aspect(void){return tube360_display_kernel ? tube360_display_aspect : 0;}',
-            'float tube360_output_aspect(void){return tube360_display_kernel || tube360_display_height == 480 ? tube360_display_aspect : 0;}')
+    replace(output,'float lmiptv360_output_aspect(void){return lmiptv360_display_kernel ? lmiptv360_display_aspect : 0;}',
+            'float lmiptv360_output_aspect(void){return lmiptv360_display_kernel || lmiptv360_display_height == 480 ? lmiptv360_display_aspect : 0;}')
     # Diagnóstico para o próximo log: o raster que o kernel programou, lido só em leitura (sem escrita de registrador).
     replace(sdk/'src/display.c','    VIDEO_BOOT("end","display.scaler-snapshot","saved");',
             '    VIDEO_BOOT("end","display.scaler-snapshot","saved");\n'
@@ -232,14 +232,14 @@ def finish_display_fix(sdk,v4x):
             '        (unsigned)gpu_registers[AVIVO_D1MODE_VIEWPORT_SIZE],(unsigned)old_scaler[HORIZONTAL_SCALE],(unsigned)old_scaler[VERTICAL_SCALE],(unsigned)gpu_registers[0x1800],(unsigned)gpu_registers[0x1801],(unsigned)video.display_width,(unsigned)video.display_height,(unsigned)video.is_widescreen);')
     for path,text in pending.items():path.write_text(text)
     stamp.write_text('SD wide 864 (multiple of 32), 720p letterbox on 5:4 monitors, physical pixel aspect, raster diagnostics\n')
-    (v4x/'tube360-video-policy-v6').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v6').write_text(stamp.read_text())
     finish_display_fix_v7(sdk,v4x)
 
 def finish_display_fix_v7(sdk,v4x):
     """5:4 fica em 640x480 (o 720p com barras usa o logo retido que travou o safe); kernel com largura fora de 32 cai em SD próprio."""
-    stamp=sdk/'tube360-video-policy-v7'
+    stamp=sdk/'lmiptv360-video-policy-v7'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v7').exists():raise RuntimeError('SDK/V4X v7 copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v7').exists():raise RuntimeError('SDK/V4X v7 copies do not match')
         finish_display_fix_v8(sdk,v4x)
         return
     pending={}
@@ -252,21 +252,21 @@ def finish_display_fix_v7(sdk,v4x):
             '    bool monitor54 = !video.is_widescreen && video.display_width >= 1280 && video.display_height >= 1024;\n'
             '    bool sd = height == 480 || video.display_height <= 576 || (!video.is_widescreen && !monitor54);',
             '    bool sd = forcedSd || height == 480 || video.display_height <= 576 || !video.is_widescreen;')
-    replace(output,'video.display_height > 576 ? (float)video.display_width/(float)video.display_height : 4.0f/3.0f) : 0;','tube360_raster_aspect(&video)) : 0;')
-    replace(output,'    tube360_display_kernel=tube360_display_mode(XSDK_DISPLAY_720P)==XSDK_DISPLAY_KERNEL;',
-            '    XsdkDisplayMode chosen=tube360_display_mode(XSDK_DISPLAY_720P);\n'
-            '    tube360_display_kernel=chosen==XSDK_DISPLAY_KERNEL;\n'
+    replace(output,'video.display_height > 576 ? (float)video.display_width/(float)video.display_height : 4.0f/3.0f) : 0;','lmiptv360_raster_aspect(&video)) : 0;')
+    replace(output,'    lmiptv360_display_kernel=lmiptv360_display_mode(XSDK_DISPLAY_720P)==XSDK_DISPLAY_KERNEL;',
+            '    XsdkDisplayMode chosen=lmiptv360_display_mode(XSDK_DISPLAY_720P);\n'
+            '    lmiptv360_display_kernel=chosen==XSDK_DISPLAY_KERNEL;\n'
             '    // Viewport do kernel fora de múltiplo de 32 (852x480 em painel wide) o resolve não aceita: SD com scaler próprio, nos dois caminhos.\n'
             '    bool forcedSd=chosen==XSDK_DISPLAY_480P || chosen==XSDK_DISPLAY_480W;')
-    replace(output,'    if(!tube360_native_path()) {\n        tube360_display_width=1280;','    if(!tube360_native_path() && !forcedSd) {\n        tube360_display_width=1280;')
-    replace(output,'int tube360_set_output(int height)\n{','''// Raster 16:9 sem a flag wide é a tela 4:3 que o xsdk assume em 720p; só monitor VGA (5:4, XGA) usa largura/altura.
-static float tube360_raster_aspect(const VIDEO_MODE *v)
+    replace(output,'    if(!lmiptv360_native_path()) {\n        lmiptv360_display_width=1280;','    if(!lmiptv360_native_path() && !forcedSd) {\n        lmiptv360_display_width=1280;')
+    replace(output,'int lmiptv360_set_output(int height)\n{','''// Raster 16:9 sem a flag wide é a tela 4:3 que o xsdk assume em 720p; só monitor VGA (5:4, XGA) usa largura/altura.
+static float lmiptv360_raster_aspect(const VIDEO_MODE *v)
 {
     if(v->display_height<=576 || !v->display_width)return 4.0f/3.0f;
     float a=(float)v->display_width/(float)v->display_height;
     return a>1.7f && a<1.85f ? 4.0f/3.0f : a;
 }
-int tube360_set_output(int height)
+int lmiptv360_set_output(int height)
 {''')
     replace(sdk/'src/display.c','    VIDEO_BOOT("end","display.signal","dashboard=%ux%u interlaced',
             '    if(selected==XSDK_DISPLAY_KERNEL) {\n'
@@ -276,14 +276,14 @@ int tube360_set_output(int height)
             '    VIDEO_BOOT("end","display.signal","dashboard=%ux%u interlaced')
     for path,text in pending.items():path.write_text(text)
     stamp.write_text('5:4 stays 640x480; kernel viewport width not a multiple of 32 uses own SD scaler\n')
-    (v4x/'tube360-video-policy-v7').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v7').write_text(stamp.read_text())
     finish_display_fix_v8(sdk,v4x)
 
 def finish_display_fix_v8(sdk,v4x):
     """Aspecto do VGA 1360x768 pela largura/altura; log display.raster só com dado de modo."""
-    stamp=sdk/'tube360-video-policy-v8'
+    stamp=sdk/'lmiptv360-video-policy-v8'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v8').exists():raise RuntimeError('SDK/V4X v8 copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v8').exists():raise RuntimeError('SDK/V4X v8 copies do not match')
         finish_display_fix_v9(sdk,v4x)
         return
     pending={}
@@ -298,15 +298,15 @@ def finish_display_fix_v8(sdk,v4x):
     replace(sdk/'src/display.c','; read-only, to compare the kernel raster with VdQueryVideoMode"','; mode registers only, nothing that identifies the screen"')
     for path,text in pending.items():path.write_text(text)
     stamp.write_text('VGA raster aspect outside the TV sizes; display.raster label carries mode data only\n')
-    (v4x/'tube360-video-policy-v8').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v8').write_text(stamp.read_text())
     finish_display_fix_v9(sdk,v4x)
 
 def finish_display_fix_v9(sdk,v4x):
     """O viewport do kernel pode mudar entre a escolha da saída e a abertura do display (um relatório da 0.3.3: 640x480 e depois 852x480):
     o swapchain fecha o display, reescolhe a saída e devolve OUT_OF_DATE para a aplicação refazer a superfície, em vez de falhar a partida."""
-    stamp=sdk/'tube360-video-policy-v9'
+    stamp=sdk/'lmiptv360-video-policy-v9'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v9').exists():raise RuntimeError('SDK/V4X v9 copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v9').exists():raise RuntimeError('SDK/V4X v9 copies do not match')
         finish_guide_kernel(sdk,v4x)
         return
     path=v4x/'src/swapchain.c';text=path.read_text()
@@ -319,8 +319,8 @@ def finish_display_fix_v9(sdk,v4x):
 \t\t\tconst uint32_t opened_width = width, opened_height = height;
 \t\t\txsdk_present_close();
 \t\t\t// Com o estado de agora a saída escolhida é a que o display abriu: a aplicação refaz a superfície e tenta de novo.
-\t\t\textern int tube360_set_output(int);
-\t\t\ttube360_set_output((int)opened_height);
+\t\t\textern int lmiptv360_set_output(int);
+\t\t\tlmiptv360_set_output((int)opened_height);
 \t\t\tmoved = V4X_DISPLAY_WIDTH == opened_width && V4X_DISPLAY_HEIGHT == opened_height;
 \t\t}
 \t\tv4x_host_free(v4x_host_device_allocator(device, pAllocator), swapchain);
@@ -328,14 +328,14 @@ def finish_display_fix_v9(sdk,v4x):
     if text.count(before)!=1:raise RuntimeError('Incompatible swapchain display-change hook')
     path.write_text(text.replace(before,after))
     stamp.write_text('swapchain returns OUT_OF_DATE when the display opened at an extent other than the chosen one and the output now agrees\n')
-    (v4x/'tube360-video-policy-v9').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v9').write_text(stamp.read_text())
     finish_guide_kernel(sdk,v4x)
 
 # Modo kernel (SD/entrelaçado): sem scaler nosso, a superfície do XAM só pode ser exibida se tiver o tamanho do quadro do app (mesma largura, altura e pitch);
 # então basta trocar o endereço, como no ramo escalado. Qualquer outra medida mantém o aviso e o Guide não aparece.
-GUIDE_KERNEL_HELPER='''static bool tube360_kernel_shown_logged;  // uma flag por linha de log: a primeira superficie do XAM nao cala a outra linha
+GUIDE_KERNEL_HELPER='''static bool lmiptv360_kernel_shown_logged;  // uma flag por linha de log: a primeira superficie do XAM nao cala a outra linha
 
-static inline bool tube360_kernel_can_show(uint32_t system_width, uint32_t system_height, uint32_t system_pitch, uint32_t width, uint32_t height)
+static inline bool lmiptv360_kernel_can_show(uint32_t system_width, uint32_t system_height, uint32_t system_pitch, uint32_t width, uint32_t height)
 {
 	return system_width == width && system_height == height && system_pitch == width;
 }
@@ -344,72 +344,72 @@ static inline bool tube360_kernel_can_show(uint32_t system_width, uint32_t syste
 
 def finish_guide_kernel(sdk,v4x):
     """Guide com o app aberto no modo kernel (480i/480p/576): mostra a superfície do XAM trocando só o endereço exibido."""
-    stamp=sdk/'tube360-video-policy-v10'
+    stamp=sdk/'lmiptv360-video-policy-v10'
     if stamp.exists():
-        if not (v4x/'tube360-video-policy-v10').exists():raise RuntimeError('SDK/V4X v10 copies do not match')
+        if not (v4x/'lmiptv360-video-policy-v10').exists():raise RuntimeError('SDK/V4X v10 copies do not match')
         return
     path=sdk/'src/present.c';text=path.read_text()
     anchor="// Runs in the kernel's interrupt handling, twice a frame; it only reads registers, flips and counts.\nstatic void on_interrupt("
     before='\t\t} else if (!present.unshown_logged) {\n\t\t\tpresent.unshown_logged = true;'
-    after=('\t\t} else if (tube360_kernel_can_show(system.width, system.height, system.pitch, present.width, present.height)) {\n'
+    after=('\t\t} else if (lmiptv360_kernel_can_show(system.width, system.height, system.pitch, present.width, present.height)) {\n'
            '\t\t\tshown->address = system.address;\n\t\t\tshown->system = true;\n\t\t\tpresent.system_frames = present.system_frames + 1;\n'
-           '\t\t\tif (!tube360_kernel_shown_logged) {\n\t\t\t\ttube360_kernel_shown_logged = true;\n'
+           '\t\t\tif (!lmiptv360_kernel_shown_logged) {\n\t\t\t\tlmiptv360_kernel_shown_logged = true;\n'
            '\t\t\t\txsdk_log_write("present: XAM\'s %ux%u surface shown on the kernel\'s display mode over the app\'s %ux%u (Guide or another system surface)", (unsigned)system.width, (unsigned)system.height, (unsigned)present.width, (unsigned)present.height);\n'
            '\t\t\t}\n'
            '\t\t} else if (!present.unshown_logged) {\n\t\t\tpresent.unshown_logged = true;')
     if text.count(anchor)!=1 or text.count(before)!=1:raise RuntimeError('Incompatible Guide kernel hook')
     path.write_text(text.replace(anchor,GUIDE_KERNEL_HELPER+anchor).replace(before,after))
     stamp.write_text('Guide on the kernel display mode: an XAM surface of the same size is shown by address swap; other sizes keep the log line\n')
-    (v4x/'tube360-video-policy-v10').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v10').write_text(stamp.read_text())
 
 def finish_sim_display_v5(sdk,v4x):
-    stamp=sdk/'tube360-video-policy-v5'
+    stamp=sdk/'lmiptv360-video-policy-v5'
     if stamp.exists():return
-    header=sdk/'include/xsdk/tube360_video.h'
-    header.write_text(header.read_text()+'''extern int tube360_board_sim_sd(void) __attribute__((weak));
-extern float tube360_board_sim_aspect(void) __attribute__((weak));
+    header=sdk/'include/xsdk/lmiptv360_video.h'
+    header.write_text(header.read_text()+'''extern int lmiptv360_board_sim_sd(void) __attribute__((weak));
+extern float lmiptv360_board_sim_aspect(void) __attribute__((weak));
 ''')
     path=sdk/'src/display.c';text=path.read_text()
     before='if(video.is_interlaced || (video.display_height && video.display_height<=576))selected=XSDK_DISPLAY_KERNEL;'
-    after='if(video.is_interlaced || (video.display_height && video.display_height<=576) || (tube360_board_sim_sd && tube360_board_sim_sd()))selected=XSDK_DISPLAY_KERNEL;'
+    after='if(video.is_interlaced || (video.display_height && video.display_height<=576) || (lmiptv360_board_sim_sd && lmiptv360_board_sim_sd()))selected=XSDK_DISPLAY_KERNEL;'
     if text.count(before)!=1:raise RuntimeError('Incompatible simulated SD display hook')
     path.write_text(text.replace(before,after))
     path=v4x/'src/display.c';text=path.read_text()
-    before='tube360_display_aspect=video.is_widescreen ? 16.0f/9.0f : 4.0f/3.0f;'
-    after=before+'\n        if(tube360_board_sim_aspect && tube360_board_sim_aspect()>0)tube360_display_aspect=tube360_board_sim_aspect();'
+    before='lmiptv360_display_aspect=video.is_widescreen ? 16.0f/9.0f : 4.0f/3.0f;'
+    after=before+'\n        if(lmiptv360_board_sim_aspect && lmiptv360_board_sim_aspect()>0)lmiptv360_display_aspect=lmiptv360_board_sim_aspect();'
     if text.count(before)!=1:raise RuntimeError('Incompatible simulated SD aspect hook')
     path.write_text(text.replace(before,after))
     stamp.write_text('board-sim SD selects kernel path in safe and native; real viewport/timings preserved\n')
 
 def finish_sd(sdk,v4x):
-    stamp=sdk/'tube360-video-policy-v4'
+    stamp=sdk/'lmiptv360-video-policy-v4'
     if stamp.exists():return
     pending={}
     def replace(path,before,after):
         text=pending.get(path,path.read_text())
         if text.count(before)!=1:raise RuntimeError(f'Incompatible SD hook: {path}: {before[:70]!r}')
         pending[path]=text.replace(before,after)
-    header=sdk/'include/xsdk/tube360_video.h'
+    header=sdk/'include/xsdk/lmiptv360_video.h'
     pending[header]=header.read_text()+'''#include "xsdk/display.h"
-XsdkDisplayMode tube360_display_mode(XsdkDisplayMode requested);
-bool tube360_display_kernel_extent(uint32_t *width,uint32_t *height);
+XsdkDisplayMode lmiptv360_display_mode(XsdkDisplayMode requested);
+bool lmiptv360_display_kernel_extent(uint32_t *width,uint32_t *height);
 '''
     display=sdk/'src/display.c'
     replace(display,'NTSTATUS xsdk_display_open(XsdkDisplayMode mode, uint32_t *width, uint32_t *height)', '''// SD/entrelaçado conserva o viewport e o scaler que o painel já programou.
-XsdkDisplayMode tube360_display_mode(XsdkDisplayMode requested)
+XsdkDisplayMode lmiptv360_display_mode(XsdkDisplayMode requested)
 {
     VIDEO_MODE video={0};
     VIDEO_BOOT("begin","display.signal","query dashboard; signal timings unchanged");
     VdQueryVideoMode(&video);
     XsdkDisplayMode selected=requested;
     if(video.is_interlaced || (video.display_height && video.display_height<=576))selected=XSDK_DISPLAY_KERNEL;
-    else if(!tube360_native_path() && requested!=XSDK_DISPLAY_KERNEL)selected=XSDK_DISPLAY_720P;
+    else if(!lmiptv360_native_path() && requested!=XSDK_DISPLAY_KERNEL)selected=XSDK_DISPLAY_720P;
     VIDEO_BOOT("end","display.signal","dashboard=%ux%u interlaced=%u wide=%u hz=%.3f standard=%u requested=%d selected=%d kernel=%d",
         video.display_width,video.display_height,video.is_interlaced,video.is_widescreen,(double)video.refresh_rate,video.video_standard,requested,selected,selected==XSDK_DISPLAY_KERNEL);
     return selected;
 }
 
-bool tube360_display_kernel_extent(uint32_t *width,uint32_t *height)
+bool lmiptv360_display_kernel_extent(uint32_t *width,uint32_t *height)
 {
     VIDEO_BOOT("begin","display.kernel-viewport","read MMIO 0x1961; preserve dashboard scaler");
     const uint32_t viewport=gpu_registers[AVIVO_D1MODE_VIEWPORT_SIZE];
@@ -422,35 +422,35 @@ bool tube360_display_kernel_extent(uint32_t *width,uint32_t *height)
 
 NTSTATUS xsdk_display_open(XsdkDisplayMode mode, uint32_t *width, uint32_t *height)''')
     for path in (display,sdk/'src/present.c'):
-        replace(path,'    if(!tube360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;',
-                '    mode=tube360_display_mode(mode);')
+        replace(path,'    if(!lmiptv360_native_path() && mode!=XSDK_DISPLAY_KERNEL)mode=XSDK_DISPLAY_720P;',
+                '    mode=lmiptv360_display_mode(mode);')
     output=v4x/'src/display.c'
-    replace(output,'uint32_t tube360_display_width = 1280, tube360_display_height = 720;', '''uint32_t tube360_display_width = 1280, tube360_display_height = 720;
-int tube360_display_kernel;
-static float tube360_display_aspect;
-int tube360_output_fixed(void){return !tube360_native_path() || tube360_display_kernel;}
-float tube360_output_aspect(void){return tube360_display_kernel ? tube360_display_aspect : 0;}''')
-    replace(output,'int tube360_set_output(int height)\n{','''int tube360_set_output(int height)
+    replace(output,'uint32_t lmiptv360_display_width = 1280, lmiptv360_display_height = 720;', '''uint32_t lmiptv360_display_width = 1280, lmiptv360_display_height = 720;
+int lmiptv360_display_kernel;
+static float lmiptv360_display_aspect;
+int lmiptv360_output_fixed(void){return !lmiptv360_native_path() || lmiptv360_display_kernel;}
+float lmiptv360_output_aspect(void){return lmiptv360_display_kernel ? lmiptv360_display_aspect : 0;}''')
+    replace(output,'int lmiptv360_set_output(int height)\n{','''int lmiptv360_set_output(int height)
 {
-    tube360_display_kernel=tube360_display_mode(XSDK_DISPLAY_720P)==XSDK_DISPLAY_KERNEL;
-    if(tube360_display_kernel) {
+    lmiptv360_display_kernel=lmiptv360_display_mode(XSDK_DISPLAY_720P)==XSDK_DISPLAY_KERNEL;
+    if(lmiptv360_display_kernel) {
         VIDEO_MODE video={0};VdQueryVideoMode(&video);
-        tube360_display_aspect=video.is_widescreen ? 16.0f/9.0f : 4.0f/3.0f;
-        bool valid=tube360_display_kernel_extent(&tube360_display_width,&tube360_display_height);
-        xsdk_log_write("display: dashboard framebuffer %ux%u; kernel viewport, scaler and signal unchanged",tube360_display_width,tube360_display_height);
-        VIDEO_BOOT(valid?"detect":"error","display.output","path=%s requested=%d selected=%ux%u kernel=1; dashboard scaler unchanged",tube360_native_path()?"native":"safe",height,tube360_display_width,tube360_display_height);
-        return (int)tube360_display_height;
+        lmiptv360_display_aspect=video.is_widescreen ? 16.0f/9.0f : 4.0f/3.0f;
+        bool valid=lmiptv360_display_kernel_extent(&lmiptv360_display_width,&lmiptv360_display_height);
+        xsdk_log_write("display: dashboard framebuffer %ux%u; kernel viewport, scaler and signal unchanged",lmiptv360_display_width,lmiptv360_display_height);
+        VIDEO_BOOT(valid?"detect":"error","display.output","path=%s requested=%d selected=%ux%u kernel=1; dashboard scaler unchanged",lmiptv360_native_path()?"native":"safe",height,lmiptv360_display_width,lmiptv360_display_height);
+        return (int)lmiptv360_display_height;
     }''')
-    replace(v4x/'src/objects.h','extern uint32_t tube360_display_width, tube360_display_height;',
-            'extern uint32_t tube360_display_width, tube360_display_height;\nextern int tube360_display_kernel;')
+    replace(v4x/'src/objects.h','extern uint32_t lmiptv360_display_width, lmiptv360_display_height;',
+            'extern uint32_t lmiptv360_display_width, lmiptv360_display_height;\nextern int lmiptv360_display_kernel;')
     replace(v4x/'src/swapchain.c','xsdk_present_open(V4X_DISPLAY_HEIGHT == 480 ?',
-            'xsdk_present_open(tube360_display_kernel ? XSDK_DISPLAY_KERNEL : V4X_DISPLAY_HEIGHT == 480 ?')
+            'xsdk_present_open(lmiptv360_display_kernel ? XSDK_DISPLAY_KERNEL : V4X_DISPLAY_HEIGHT == 480 ?')
     for path,text in pending.items():path.write_text(text)
     stamp.write_text('SD/interlaced uses kernel viewport in SDK, display surface and swapchain; no custom scaler\n')
-    (v4x/'tube360-video-policy-v4').write_text(stamp.read_text())
+    (v4x/'lmiptv360-video-policy-v4').write_text(stamp.read_text())
 
 def finish_present(sdk):
-    stamp=sdk/'tube360-video-policy-v3'
+    stamp=sdk/'lmiptv360-video-policy-v3'
     if stamp.exists():return
     path=sdk/'src/present.c';text=path.read_text()
     before='''\tif (!splash_held && letterbox)

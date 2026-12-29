@@ -25,7 +25,7 @@ shot=base/'screen.ppm';shot.unlink(missing_ok=True)
 env={k:v for k,v in os.environ.items() if not k.startswith('XT_')}
 env.update(HOME=str(base),XDG_CACHE_HOME=str(base/'cache'),SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_QUALITY_FIXTURES=str(media),XT_PLAY='4p_9OPKgcDE',XT_QUALITY_DECODE_1080_MS='44',XT_QUALITY_DECODE_720_MS='19',XT_SHOT=str(shot),XT_SHOT_MS='170000',XT_KEYS_MS='700',XT_KEYS='.'*70+'l.')
 with (base/'player.log').open('w') as output:
-    run=subprocess.run([str(ROOT/'client/build/tube360-quality-fixture')],cwd=base,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=210)
+    run=subprocess.run([str(ROOT/'client/build/lmiptv360-quality-fixture')],cwd=base,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=210)
 log=(base/'player.log').read_text(errors='replace')
 assert run.returncode==0 and shot.exists(),(run.returncode,log[-4000:])
 assert 'decod: falha' not in log and 'get_buffer() failed' not in log,log[-4000:]

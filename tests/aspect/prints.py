@@ -14,8 +14,8 @@ EXTRA = ''.join(a + '\n' for a in sys.argv[5:])
 WORK.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
 (ROOT / '.work').mkdir(exist_ok=True)
 if not (ROOT / '.work/ffmpeg-pc').exists():   # a bancada de search-account procura os cabeçalhos do ffmpeg do PC em .work/ffmpeg-pc
-    (ROOT / '.work/ffmpeg-pc').symlink_to(Path.home() / 'Documentos/VS/tube360/.work/ffmpeg-pc')
-if not (WORK / 'tube360-replay').exists():
+    (ROOT / '.work/ffmpeg-pc').symlink_to(Path.home() / 'Documentos/VS/lmiptv360/.work/ffmpeg-pc')
+if not (WORK / 'lmiptv360-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search-account/prepare.py'), str(WORK)], check=True, stdout=subprocess.DEVNULL)
 replay = WORK / 'replay'
 
@@ -56,7 +56,7 @@ def shot(name, height, *, replay_dir=replay, keys='', ms=2600, signed=True, sett
                        XT_KEYS=keys, XT_KEYS_MS='200', XT_SHOT_FRAME='2147483647')
     environment.update(env)
     with (case / 'app.log').open('w') as log:
-        subprocess.run([str(WORK / 'tube360-replay')], env=environment, cwd=case, stdout=log, stderr=subprocess.STDOUT, timeout=90, check=True)
+        subprocess.run([str(WORK / 'lmiptv360-replay')], env=environment, cwd=case, stdout=log, stderr=subprocess.STDOUT, timeout=90, check=True)
     image = Image.open(case / 'screen.ppm').convert('RGB')
     assert image.size == ((640, 480) if height == 480 else (1280, 720)), image.size
     image.save(OUT / f'{name}-{height}-{LABEL}.png')

@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-with tempfile.TemporaryDirectory(prefix='tube360-f65-') as folder:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-f65-') as folder:
     binary = Path(folder) / 'queue_test'
     subprocess.run(['c++', '-std=c++20', '-Wall', '-I' + str(ROOT / 'client/src'), str(ROOT / 'tests/f65/queue_test.cpp'), '-o', str(binary)], check=True)
     result = subprocess.run([str(binary)])

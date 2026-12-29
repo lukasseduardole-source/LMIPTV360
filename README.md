@@ -1,14 +1,14 @@
-<a href="https://github.com/revive360/catalog/blob/main/generated/apps/tube360.md"><img align="right" width="128" src="https://raw.githubusercontent.com/revive360/catalog/main/generated/badges/tube360-medal.svg" alt="Revive360 Project medal"></a>
+<a href="https://github.com/revive360/catalog/blob/main/generated/apps/lmiptv360.md"><img align="right" width="128" src="https://raw.githubusercontent.com/revive360/catalog/main/generated/badges/lmiptv360-medal.svg" alt="Revive360 Project medal"></a>
 
 # YouTube on Xbox 360. No PC needed.
 
 <p align="center">
-  <img src="docs/img/hero.jpg" alt="Tube360 running on an Xbox 360: a YouTube-style home grid" width="100%">
+  <img src="docs/img/hero.jpg" alt="LMIPTV360 running on an Xbox 360: a YouTube-style home grid" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/revive360/catalog/blob/main/generated/apps/tube360.md"><img src="https://raw.githubusercontent.com/revive360/catalog/main/generated/badges/tube360.svg" alt="Revive360 Official" height="28"></a><br>
-  <a href="https://github.com/revive360/tube360/releases/latest"><img src="docs/img/badges/release.svg" alt="Release v0.4.6"></a>
+  <a href="https://github.com/revive360/catalog/blob/main/generated/apps/lmiptv360.md"><img src="https://raw.githubusercontent.com/revive360/catalog/main/generated/badges/lmiptv360.svg" alt="Revive360 Official" height="28"></a><br>
+  <a href="https://github.com/revive360/lmiptv360/releases/latest"><img src="docs/img/badges/release.svg" alt="Release v0.4.6"></a>
   <img src="docs/img/badges/xbox360.svg" alt="Xbox 360">
   <img src="docs/img/badges/console-first.svg" alt="Console-first H.264">
   <a href="LICENSE"><img src="docs/img/badges/license.svg" alt="Source-available"></a>
@@ -19,24 +19,24 @@
 </p>
 
 > [!TIP]
-> **Tube360 is free and source-available.** If it brought your old console back to life, **give the repo a ⭐**. It's the only thing I ask, and it's how other people find it.
+> **LMIPTV360 is free and source-available.** If it brought your old console back to life, **give the repo a ⭐**. It's the only thing I ask, and it's how other people find it.
 
-**Tube360** is a native YouTube client for the Xbox 360. Open the `.xex` from Aurora, FSD or XeXMenu and watch YouTube **directly on the console, without a PC**. Your account, history, subscriptions, library, Music, Shorts player, phone Cast and Google Nest sound run on the Xbox too, and your phone can be the remote. v0.3.2 is the last version with a companion server.
+**LMIPTV360** is a native YouTube client for the Xbox 360. Open the `.xex` from Aurora, FSD or XeXMenu and watch YouTube **directly on the console, without a PC**. Your account, history, subscriptions, library, Music, Shorts player, phone Cast and Google Nest sound run on the Xbox too, and your phone can be the remote. v0.3.2 is the last version with a companion server.
 
 A [Revive360](https://github.com/revive360) project: homebrew for the Xbox 360.
 
 ---
 
 
-> **Privacy:** automatic error reports are on by default. After a crash or a failed start, on the next launch the launcher sends version, console model/board, screen, error and up to 300 sanitized log lines to `tube360.hypermind.space`. IPs, video IDs, Cast names and tokens are removed before upload. Turn off in **Settings → Error reports** or create `no-error-reports.txt` beside `default.xex`. [Data, retention and scrubber source](docs/PRIVACY.md).
+> **Privacy:** automatic error reports are on by default. After a crash or a failed start, on the next launch the launcher sends version, console model/board, screen, error and up to 300 sanitized log lines to `lmiptv360.hypermind.space`. IPs, video IDs, Cast names and tokens are removed before upload. Turn off in **Settings → Error reports** or create `no-error-reports.txt` beside `default.xex`. [Data, retention and scrubber source](docs/PRIVACY.md).
 
 ## What's new in 0.4.6
 
 **Fixed in 0.4.6**
 
-- **Videos that stopped around the first minute** ([#94](https://github.com/revive360/tube360/issues/94)): YouTube cuts some sessions after the first megabyte of a stream, and the player now opens a new session and carries on instead of stopping until you reopen the app
-- **Media Remote buttons** ([#13](https://github.com/revive360/tube360/issues/13)): OK selects, Back and Title go back, Info opens the options, and Play, Pause, Stop, fast-forward, rewind, next, previous and volume act on the player. Thanks to arek0041-debug (Nextell_2077) and theholyjosh1 for the logs
-- **YouTube Music in Europe** ([#90](https://github.com/revive360/tube360/issues/90)): it opens again instead of "No response from YouTube"
+- **Videos that stopped around the first minute** ([#94](https://github.com/revive360/lmiptv360/issues/94)): YouTube cuts some sessions after the first megabyte of a stream, and the player now opens a new session and carries on instead of stopping until you reopen the app
+- **Media Remote buttons** ([#13](https://github.com/revive360/lmiptv360/issues/13)): OK selects, Back and Title go back, Info opens the options, and Play, Pause, Stop, fast-forward, rewind, next, previous and volume act on the player. Thanks to arek0041-debug (Nextell_2077) and theholyjosh1 for the logs
+- **YouTube Music in Europe** ([#90](https://github.com/revive360/lmiptv360/issues/90)): it opens again instead of "No response from YouTube"
 - **No connection** in the player and Shorts now says so and offers to try again, instead of blaming the chosen quality
 - **"Saved on this console"** shows only when you save something yourself, not over and over while you watch
 
@@ -52,29 +52,29 @@ The first release since 0.4.1. 0.4.2, 0.4.3 and 0.4.4 never shipped on their own
 - **Smoother everywhere**: lists scroll by time with a soft start and stop, loading lists show placeholder cards, search shows the first results while you type, and the next video is ready before the current one ends
 - **Stable volume** (on by default): loud videos and songs are turned down to a common level, quiet ones are never turned up
 - **Guide button on 480i/480p**: it now opens over the app on CRT TVs and at 640x480 too (not yet confirmed on every setup)
-- **Chatpad, USB keyboard and Media Remote** ([#85](https://github.com/revive360/tube360/issues/85), [#13](https://github.com/revive360/tube360/issues/13)): new, and not tried on a real console yet. If yours does nothing, send `tube360.log`
+- **Chatpad, USB keyboard and Media Remote** ([#85](https://github.com/revive360/lmiptv360/issues/85), [#13](https://github.com/revive360/lmiptv360/issues/13)): new, and not tried on a real console yet. If yours does nothing, send `lmiptv360.log`
 - **Channel pages** show views and upload date on every video, and **round avatars** are really round now
 - **Opens faster**: the last Home and its thumbnails are saved on the drive and show up right away, even with no connection
 - **Add to queue** from the View menu, your **private videos** play when you are signed in, and **Ambient light** and **Animated preview** in Settings → Video (both off by default)
 
 **Also in this update (from 0.4.3)**
 
-- **Comments, rebuilt** ([#87](https://github.com/revive360/tube360/issues/87)): beside the video, with replies, Top / Newest, and like or dislike when signed in
+- **Comments, rebuilt** ([#87](https://github.com/revive360/lmiptv360/issues/87)): beside the video, with replies, Top / Newest, and like or dislike when signed in
 - **Home made for you**: signed in, "For you" starts with your own recommendations, and watched videos get a progress bar
-- **4:3 TVs** ([#43](https://github.com/revive360/tube360/issues/43)): Settings → Video → Screen shape. If the picture still looks wide, turn off the TV's own "16:9 Enhanced", "Wide" or "Zoom" first
-- **Synced lyrics in Music** ([#80](https://github.com/revive360/tube360/issues/80)), straight from YouTube Music
+- **4:3 TVs** ([#43](https://github.com/revive360/lmiptv360/issues/43)): Settings → Video → Screen shape. If the picture still looks wide, turn off the TV's own "16:9 Enhanced", "Wide" or "Zoom" first
+- **Synced lyrics in Music** ([#80](https://github.com/revive360/lmiptv360/issues/80)), straight from YouTube Music
 - **QWERTY search keyboard**, **Xbox 360 button icons**, the **Arabic keyboard in any language** (RB), **720p · 30 fps**, **cover art in Aurora**, **DeArrow titles** (off by default), **chapters** and a **seek preview**
 - If the connection drops mid-video, the app reconnects and keeps going
 
 **Fixed from your reports:** Shorts stopped loading after 10 to 15 videos; 720p was missing on 30 fps videos.
 
-**Known issues, fixed in the next update:** a network failure in Shorts shows a video-quality warning instead of a connection one, and in some European countries Music can stop at "No response from YouTube" ([#90](https://github.com/revive360/tube360/issues/90)).
+**Known issues, fixed in the next update:** a network failure in Shorts shows a video-quality warning instead of a connection one, and in some European countries Music can stop at "No response from YouTube" ([#90](https://github.com/revive360/lmiptv360/issues/90)).
 
 ### Updating
 
 From 0.3.2, 0.3.3 or 0.4.1: Settings → App updates, press A, then open the app again. The update replaces the app; the full ZIP/7z also brings the new launcher.
 
-From 0.3.0 or 0.3.1: copy the whole new `Tube360` folder over the old one **once**. Your sign in and settings stay. From then on, updates come from Settings → App updates.
+From 0.3.0 or 0.3.1: copy the whole new `LMIPTV360` folder over the old one **once**. Your sign in and settings stay. From then on, updates come from Settings → App updates.
 
 Everything else is in the [CHANGELOG](CHANGELOG.md).
 
@@ -89,15 +89,15 @@ Everything was tested on the author's Xbox 360 E (Corona board) with BadUpdate. 
 | Fat (Xenon, Zephyr, Falcon, Jasper) | Jasper confirmed by a user (BadUpdate, CRT at 480i). Xenon, Zephyr and Falcon not confirmed yet. Runs the safer video mode |
 | RGH, JTAG, ABadAvatar | RGH confirmed by a user on a Slim Trinity, ABadAvatar by a user on a Corona. JTAG not confirmed yet |
 | CRT TVs at 480i | Confirmed by a user on a Fat Jasper. Pick Fill (crop) in Settings to drop the black frame around 4:3 videos |
-| HDMI to VGA adapter at 720p | Crash right after the Vulkan logo fixed in 0.4.1 ([#7](https://github.com/revive360/tube360/issues/7)), waiting for a user to confirm it on real hardware. With the dashboard at the monitor's own resolution it opens, at 640x480 |
+| HDMI to VGA adapter at 720p | Crash right after the Vulkan logo fixed in 0.4.1 ([#7](https://github.com/revive360/lmiptv360/issues/7)), waiting for a user to confirm it on real hardware. With the dashboard at the monitor's own resolution it opens, at 640x480 |
 
 `video-driver.txt` accepts `auto`, `safe` or `native` if you want to force a mode. [Board detection and simulation](docs/BOARD-SIMULATION.md)
 
 ### Something broke? Send the logs
 
-1. Right after the crash or freeze, **before opening the app again**, open the `Tube360` folder over FTP. Some logs are overwritten on every launch.
+1. Right after the crash or freeze, **before opening the app again**, open the `LMIPTV360` folder over FTP. Some logs are overwritten on every launch.
 2. Grab `startup.log`, `launcher.log` and every `boot-*.log`.
-3. Open an [issue](https://github.com/revive360/tube360/issues) with them, your console model, exploit (BadUpdate, RGH, JTAG or ABadAvatar) and video output (HDMI, component or VGA, and 480/720/1080). A photo of the error screen helps too.
+3. Open an [issue](https://github.com/revive360/lmiptv360/issues) with them, your console model, exploit (BadUpdate, RGH, JTAG or ABadAvatar) and video output (HDMI, component or VGA, and 480/720/1080). A photo of the error screen helps too.
 
 > [!WARNING]
 > Never send `yt-console-account.json` or any account, cookie or pairing file. Logs include local paths and the console clock, so take a look before posting. [How to read the startup logs](docs/STARTUP-DIAGNOSTICS.md)
@@ -111,7 +111,7 @@ Everything was tested on the author's Xbox 360 E (Corona board) with BadUpdate. 
 | 🎞️ **Playback and audio choices** | Adaptive Automatic, 720p60 and 1080p30 profiles, plus fixed 480p/360p/240p/144p sources. Settings and the player's Y menu offer available H.264 qualities during playback; manual choices warn under load and keep their source. 480/720p/1080p output and original/dubbed audio are separate choices. |
 | 🔴 **Captions and live** | VOD caption selection, seeking, live-edge action and autoplay. Live captions are not supported yet. |
 | 🔊 **Google Nest / Google Cast speaker** | The console sends the selected YouTube audio URL directly to the speaker and follows its clock. No PC or Bluetooth pairing needed. Direct live streams currently use TV sound. |
-| 📱 **Official YouTube phone app** | Pair with a TV code or find Tube360 on the local network. Play, pause, seek, volume and queues use the native Xbox receiver. |
+| 📱 **Official YouTube phone app** | Pair with a TV code or find LMIPTV360 on the local network. Play, pause, seek, volume and queues use the native Xbox receiver. |
 | ⏭️ **SponsorBlock** | Skip sponsors, self promotion and subscription reminders with a button or automatically. Segments come from the SponsorBlock community and can be wrong. |
 | 🏹 **DeArrow titles** (off by default) | Settings → DeArrow titles swaps clickbait video titles for the ones the DeArrow community wrote. Read-only; the original shows wherever there is no community title. |
 | 🕒 **Watch later without an account** | Save videos and pick up where you stopped, stored on the console. |
@@ -157,8 +157,8 @@ New in 0.4.5:
 | ![Music Now playing](docs/img/music-now.jpg) | ![Music search with the top result](docs/img/music-search.jpg) |
 | **Library with Your videos** | **Text size: Larger** |
 | ![Library with Your videos](docs/img/library.jpg) | ![Text size: Larger](docs/img/text-size.jpg) |
-| **Settings in sections** | **"Exit Tube360?"** |
-| ![Settings in sections](docs/img/settings.jpg) | !["Exit Tube360?"](docs/img/exit.jpg) |
+| **Settings in sections** | **"Exit LMIPTV360?"** |
+| ![Settings in sections](docs/img/settings.jpg) | !["Exit LMIPTV360?"](docs/img/exit.jpg) |
 
 | **Comments with the replies open** | **Synced lyrics in Music** |
 |---|---|
@@ -180,9 +180,9 @@ New in 0.4.5:
 
 ---
 
-## Why Tube360
+## Why LMIPTV360
 
-Your Xbox 360 can still be the living-room TV. Tube360 brings your account, controller, live streams close to the live edge, original audio and a Cast speaker into one app. Launch its own title in Aurora and watch without keeping another computer on or signing in to Xbox Live.
+Your Xbox 360 can still be the living-room TV. LMIPTV360 brings your account, controller, live streams close to the live edge, original audio and a Cast speaker into one app. Launch its own title in Aurora and watch without keeping another computer on or signing in to Xbox Live.
 
 720p60 and 1080p profiles give you more choices; actual frame rate and resolution depend on the video, network and console load. These adaptive profiles can lower quality to keep playing. Fixed 480p/360p/240p/144p choices retain their source and show a warning if it struggles. The YouTube integration is unofficial and may change.
 
@@ -190,7 +190,7 @@ Your Xbox 360 can still be the living-room TV. Tube360 brings your account, cont
 
 ```mermaid
 flowchart LR
-    YT["YouTube / media CDN"] <-->|HTTPS| X["Xbox 360 · Tube360<br/>UI · account · Music · H.264/AAC"]
+    YT["YouTube / media CDN"] <-->|HTTPS| X["Xbox 360 · LMIPTV360<br/>UI · account · Music · H.264/AAC"]
     P["YouTube phone app"] <-->|DIAL / lounge| X
     X -->|Cast v2 control| N["Nest / Google Cast speaker"]
     YT -->|selected audio URL| N
@@ -210,17 +210,17 @@ Native **1080p30** now uses the measured Xenon VMX kernels, six FRAME workers on
 - Aurora, FSD or XeXMenu to launch `.xex` files; writable storage for settings, account and Cast identity files.
 - Internet access on the console and a correct console date/time for HTTPS. Wired networking is preferable for high-bitrate sources; original streams have variable bandwidth requirements.
 - For a Nest: a configured Google Cast speaker with internet access, reachable from the Xbox on the same LAN. For phone discovery: phone and Xbox on the same LAN with multicast allowed.
-- For native 1080p output: HDMI and **1080p progressive selected in the Xbox dashboard**. Selecting 1080p in Tube360 does not change HDMI timings; unsupported dashboard modes retain a 720p framebuffer.
+- For native 1080p output: HDMI and **1080p progressive selected in the Xbox dashboard**. Selecting 1080p in LMIPTV360 does not change HDMI timings; unsupported dashboard modes retain a 720p framebuffer.
 
 ## Install in 3 steps
 
 ### 1. Copy the app folder
 
-Download the ZIP or .7z from [Releases](https://github.com/revive360/tube360/releases), extract it and copy the whole `Tube360` folder to `Hdd1:\Games\Tube360\` or `Usb0:\Apps\Tube360\`. Keep `default.xex` (launcher), `tube360.xex` (app), the four `noto-sans-arabic-*.ttf` fonts and the license notices together. The `inter-*.ttf` fonts are optional: the app carries a copy and uses the files beside it first. `.example.txt` files remain inactive until renamed.
+Download the ZIP or .7z from [Releases](https://github.com/revive360/lmiptv360/releases), extract it and copy the whole `LMIPTV360` folder to `Hdd1:\Games\LMIPTV360\` or `Usb0:\Apps\LMIPTV360\`. Keep `default.xex` (launcher), `lmiptv360.xex` (app), the four `noto-sans-arabic-*.ttf` fonts and the license notices together. The `inter-*.ttf` fonts are optional: the app carries a copy and uses the files beside it first. `.example.txt` files remain inactive until renamed.
 
 ### 2. Launch from Aurora, FSD or XeXMenu
 
-Add the folder to Aurora’s scan paths and rescan, or open `default.xex` in the file manager. Tube360 has its own title ID: `0x58545542`.
+Add the folder to Aurora’s scan paths and rescan, or open `default.xex` in the file manager. LMIPTV360 has its own title ID: `0x58545542`.
 
 ### 3. Pick a video and watch
 
@@ -228,13 +228,13 @@ Connect Xbox to the internet, check its date and time, and browse with your cont
 
 ### YouTube account (optional)
 
-Open **Settings → YouTube account → A**. In a browser on your phone or computer, open the URL shown on the TV (normally [google.com/device](https://www.google.com/device)), enter the displayed code and approve your account. Return to Tube360 for the connected account. No password is entered on the Xbox; a phone is optional for playback.
+Open **Settings → YouTube account → A**. In a browser on your phone or computer, open the URL shown on the TV (normally [google.com/device](https://www.google.com/device)), enter the displayed code and approve your account. Return to LMIPTV360 for the connected account. No password is entered on the Xbox; a phone is optional for playback.
 
 The local grant is saved in `yt-console-account.json` beside the XEX. Use the app's sign-out action before sharing the folder; never include this file, Cast identities, logs or ownership journals in a release. A TV grant does not guarantee access to every video or every Music endpoint.
 
 > I use it every day with my Premium account, with no warning so far. It is an unofficial client and things can change; use a secondary account if you prefer.
 
-The token stays only on the console, beside the XEX. It is not sent to this website or a Tube360 service. Never share the folder with a saved session.
+The token stays only on the console, beside the XEX. It is not sent to this website or a LMIPTV360 service. Never share the folder with a saved session.
 
 ### Google Nest / Cast speaker (optional)
 
@@ -253,13 +253,13 @@ The speaker downloads audio from YouTube itself. It needs its own internet conne
 
 ### Send from your phone (optional)
 
-Open Tube360's **Phone** panel. In the official YouTube phone app, use **Settings → Watch on TV → Enter TV code** and enter the code from that panel. This is a separate code from account sign-in. On networks with discovery enabled, Tube360 also appears in the Cast menu as `YouTube 360`. No Node receiver is needed in console mode.
+Open LMIPTV360's **Phone** panel. In the official YouTube phone app, use **Settings → Watch on TV → Enter TV code** and enter the code from that panel. This is a separate code from account sign-in. On networks with discovery enabled, LMIPTV360 also appears in the Cast menu as `YouTube 360`. No Node receiver is needed in console mode.
 
 ### Signed updates
 
 **Settings → App updates** shows the installed version, candidate and download size. **A Update** downloads and verifies Ed25519/SHA-256; **B** goes back or cancels. Home also announces new versions with a note pointing to **Settings → System** (it has no button of its own); **Menu** checks again inside the panel. Reopen **default.xex** to install; the next launch restores the previous app if startup is not confirmed.
 
-**Upgrading from v0.3.0/v0.3.1:** close the app, keep the old folder as a backup, then copy the new complete folder one last time. Keep `default.xex`, `tube360.xex` and the four `noto-sans-arabic-*.ttf` fonts together (the `inter-*.ttf` fonts are optional); preserve your settings/account files if desired, but leave old update journals/candidates behind. Later app updates arrive from inside the app. Allow free space for the installed app, candidate and backup. [Details and recovery](docs/UPDATES.md).
+**Upgrading from v0.3.0/v0.3.1:** close the app, keep the old folder as a backup, then copy the new complete folder one last time. Keep `default.xex`, `lmiptv360.xex` and the four `noto-sans-arabic-*.ttf` fonts together (the `inter-*.ttf` fonts are optional); preserve your settings/account files if desired, but leave old update journals/candidates behind. Later app updates arrive from inside the app. Allow free space for the installed app, candidate and backup. [Details and recovery](docs/UPDATES.md).
 
 Arabic is available in **Settings → Language** (`lang=ar`). Arabic video titles work in every interface language. Text blocks read right to left; menus and controller directions keep their positions. RB switches the Arabic search keyboard to Latin. Copy the complete folder once when upgrading to add the Noto fonts; executable-only updates cannot add missing font files. Font sources, licenses, memory costs and current limits are in [Arabic text](docs/ARABIC.md).
 
@@ -307,7 +307,7 @@ The optional `sponsorblock=off|button|auto` setting is saved with the other pref
 
 Segments: [SponsorBlock, sponsor.ajay.app](https://sponsor.ajay.app/), by the SponsorBlock community,
 licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-Tube360 uses the public API in this noncommercial project; these data have a separate license from the
+LMIPTV360 uses the public API in this noncommercial project; these data have a separate license from the
 app code. Requests contain only four hexadecimal characters of the video ID's SHA-256; matching happens
 locally, with a bounded session cache. Unavailable data silently leave playback unchanged.
 Lookup runs alongside player resolution without a playback startup wait. On Xbox its worker temporarily
@@ -320,7 +320,7 @@ never submits or votes), changes only what is drawn (history and the library kee
 stays wherever the community has nothing or the title is not trusted (negative votes without a moderator lock). Covers are
 not replaced: the DeArrow cover service returns WebP and takes the full video ID, and this app decodes neither.
 Requests are `GET https://sponsor.ajay.app/api/branding/<4 hex>`: only four hexadecimal characters of the video ID's
-SHA-256 leave the console, with no account, token or cookie of ours (the connection's in-memory cookie jar, if the server sets any, is gone when the app closes) and only the generic `User-Agent: Tube360/1.0` header, the same on every console; the answer covers every video under that prefix and matching
+SHA-256 leave the console, with no account, token or cookie of ours (the connection's in-memory cookie jar, if the server sets any, is gone when the app closes) and only the generic `User-Agent: LMIPTV360/1.0` header, the same on every console; the answer covers every video under that prefix and matching
 happens locally. One worker asks one prefix at a time, only for cards on screen, with a cache, retries and a pause when
 the network is down; the screen never waits for it. Titles: [DeArrow, sponsor.ajay.app](https://sponsor.ajay.app/), by the
 DeArrow community under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see `THIRD_PARTY.md`).
@@ -336,9 +336,9 @@ Legacy `quality.txt` / `audio.txt` are read when `settings.txt` is absent. Origi
 
 ## Building from source
 
-Official builds come only from this repo's [Releases](https://github.com/revive360/tube360/releases), built by CI. The part that talks to YouTube (`client/src/yt`) lives in a private core, so a clone of this repo does not build on its own: without the core, the configure step stops with a message saying so (`client/core-check.cmake`). Maintainers with access attach it with `tools/init-core.sh <core clone>`.
+Official builds come only from this repo's [Releases](https://github.com/revive360/lmiptv360/releases), built by CI. The part that talks to YouTube (`client/src/yt`) lives in a private core, so a clone of this repo does not build on its own: without the core, the configure step stops with a message saying so (`client/core-check.cmake`). Maintainers with access attach it with `tools/init-core.sh <core clone>`.
 
-**Swapping FFmpeg or fribidi (LGPL):** every release ships `tube360-relink.tar.gz` with the prebuilt app objects, the FFmpeg and other libraries it links, the exact link commands (`commands.json`) and `relink.py`. Rebuild your own FFmpeg or fribidi and relink the app with them; no core source is needed. Steps are in the kit's `README.txt` and in [docs/RELEASE.md](docs/RELEASE.md).
+**Swapping FFmpeg or fribidi (LGPL):** every release ships `lmiptv360-relink.tar.gz` with the prebuilt app objects, the FFmpeg and other libraries it links, the exact link commands (`commands.json`) and `relink.py`. Rebuild your own FFmpeg or fribidi and relink the app with them; no core source is needed. Steps are in the kit's `README.txt` and in [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Project layout
 
@@ -355,19 +355,19 @@ tools/           builds and packaging
 - YouTube is an unofficial integration and can change or block clients. Age/region restrictions, DRM and paid content are not bypassed; account sign-in does not guarantee media access. Reload a failed feed or retry later.
 - 720p60/1080p30 are source profiles. The Xbox may lower rate or resolution under load. Check the actual player status; native 1080p needs the dashboard HDMI mode described above. No promise of 1080p60, HDR, VP9 or AV1 decoding.
 - Music tries the TV music catalogue with the existing grant before falling back to clearly labeled public browsing; account Music was validated on the owner’s Xbox on November 25, 2026; Music/TV recommendation parity is not guaranteed. [Music account behavior](docs/MUSIC-ACCOUNT.md). Lyrics are optional; synced lyrics (the line being sung is highlighted) are on by default and come from YouTube Music itself: when you open the Lyrics tab the console asks YouTube Music for the song's lyrics with the Android Music app's public identity, with no sign-in and no cookie, and nothing goes to any other server. Turn it off in **Settings → Sound → Synced lyrics**. Live captions and direct live Nest audio are not implemented; live uses TV sound.
-- Empty text or app exits at startup: copy the whole folder again (both `.xex` files). The Inter interface fonts are built into `tube360.xex` (the TTF files beside it, when present, are used first); the Arabic interface still needs the four `noto-sans-arabic-*.ttf` beside it. HTTPS failures: check the console clock and internet/DNS access.
+- Empty text or app exits at startup: copy the whole folder again (both `.xex` files). The Inter interface fonts are built into `lmiptv360.xex` (the TTF files beside it, when present, are used first); the Arabic interface still needs the four `noto-sans-arabic-*.ttf` beside it. HTTPS failures: check the console clock and internet/DNS access.
 - Speaker unavailable or silent: check its IP, internet access and Wi-Fi; disable guest/client isolation between Xbox and speaker, then retry X. Do not use Bluetooth pairing. A missing silence confirmation can delay TV sound.
-- Speaker still playing after exit: reconnect its Wi-Fi and reopen Tube360 so its saved pending STOP can complete, or stop Cast in Google Home. Press B to leave playback before closing the app; shutdown waits up to five seconds but cannot stop an unreachable speaker.
-- Phone cannot find Tube360: use the Phone panel's TV code; allow local discovery and check that both devices can reach YouTube. Keep account and Cast pairing codes separate.
+- Speaker still playing after exit: reconnect its Wi-Fi and reopen LMIPTV360 so its saved pending STOP can complete, or stop Cast in Google Home. Press B to leave playback before closing the app; shutdown waits up to five seconds but cannot stop an unreachable speaker.
+- Phone cannot find LMIPTV360: use the Phone panel's TV code; allow local discovery and check that both devices can reach YouTube. Keep account and Cast pairing codes separate.
 - Xbox won't turn off the TV: the console has no HDMI-CEC; use your TV's no-signal power-off option. Console mode cannot turn off an unrelated PC.
 
 ## Roadmap
 
 Next up:
 
-- [ ] Xbox 360 Media Remote: confirming the Back key and the new mapping, and the chatpad, on real consoles ([#13](https://github.com/revive360/tube360/issues/13), [#85](https://github.com/revive360/tube360/issues/85), help wanted)
-- [ ] Live streams with less delay and Nest sound on lives ([#44](https://github.com/revive360/tube360/issues/44))
-- [ ] Channel banner loading late ([#25](https://github.com/revive360/tube360/issues/25))
+- [ ] Xbox 360 Media Remote: confirming the Back key and the new mapping, and the chatpad, on real consoles ([#13](https://github.com/revive360/lmiptv360/issues/13), [#85](https://github.com/revive360/lmiptv360/issues/85), help wanted)
+- [ ] Live streams with less delay and Nest sound on lives ([#44](https://github.com/revive360/lmiptv360/issues/44))
+- [ ] Channel banner loading late ([#25](https://github.com/revive360/lmiptv360/issues/25))
 - [ ] Physical tests on Fat consoles, with the logs you send
 - [ ] Arabic reviewed by a native speaker
 
@@ -384,25 +384,25 @@ Done in 0.4.5: miniplayer, stats for nerds, best moment, Music speed, gapless tr
 
 **AI-assisted, reviewed and tested on a real console.** AI helps with development; decisions and review are human. Fat board families still have no physical acceptance test; Arabic still needs native-speaker review.
 
-**VirusTotal (0.3.2):** [zip](https://www.virustotal.com/gui/file/a27f8cdc408194523e6f8813cac92f00c8f5e439c3f416349c198b8da2c6e53f) 0/63 · [default.xex](https://www.virustotal.com/gui/file/c710cfc83c4c6a47fa380d99dd1b9aee5110cf339c69dde6e16569d8f8793bde) 0/57 · [tube360.xex](https://www.virustotal.com/gui/file/7ca9fa0e387392494453a75d94869afd0513d1e4126f7274d8e314d4bb2694c7) 0/60. VirusTotal does not open a zip this size, so both executables were scanned on their own. Package hashes accompany the release files.
+**VirusTotal (0.3.2):** [zip](https://www.virustotal.com/gui/file/a27f8cdc408194523e6f8813cac92f00c8f5e439c3f416349c198b8da2c6e53f) 0/63 · [default.xex](https://www.virustotal.com/gui/file/c710cfc83c4c6a47fa380d99dd1b9aee5110cf339c69dde6e16569d8f8793bde) 0/57 · [lmiptv360.xex](https://www.virustotal.com/gui/file/7ca9fa0e387392494453a75d94869afd0513d1e4126f7274d8e314d4bb2694c7) 0/60. VirusTotal does not open a zip this size, so both executables were scanned on their own. Package hashes accompany the release files.
 
 ## Revive360
 
-Tube360 lives in the [Revive360](https://github.com/revive360) organization, a home for open source Xbox 360 homebrew. It moved from `PedroHenrique0713/tube360` on 2026-11-25; old links redirect. [What the move means for older apps](docs/REPOSITORY-TRANSFER.md).
+LMIPTV360 lives in the [Revive360](https://github.com/revive360) organization, a home for open source Xbox 360 homebrew. It moved from `PedroHenrique0713/lmiptv360` on 2026-11-25; old links redirect. [What the move means for older apps](docs/REPOSITORY-TRANSFER.md).
 
 **Risk notice:** Homebrew can lead to an Xbox Live account/console ban, data loss or console damage. Use at your own risk. Revive360 is independent of Microsoft. Software is **as is** under its license; no badge or review guarantees safety, service access or compatibility.
 
 **Privacy:** optional error reports are on by default; [see what is sent and how to disable them](docs/PRIVACY.md). Sign-in credentials and tokens stay on your console; never include them manually in issues or logs.
 
-**Responsibility:** Owner: [@PedroHenrique0713](https://github.com/PedroHenrique0713). License: PolyForm Strict 1.0.0 ([LICENSE](LICENSE)); versions up to v0.4.1 were also released under MIT. Membership is not certification. Security: repository **Security → Report a vulnerability**. Bugs and ideas: [issues](https://github.com/revive360/tube360/issues).
+**Responsibility:** Owner: [@PedroHenrique0713](https://github.com/PedroHenrique0713). License: PolyForm Strict 1.0.0 ([LICENSE](LICENSE)); versions up to v0.4.1 were also released under MIT. Membership is not certification. Security: repository **Security → Report a vulnerability**. Bugs and ideas: [issues](https://github.com/revive360/lmiptv360/issues).
 
 ## Credits & license
 
-Tube360 is source-available under the PolyForm Strict License 1.0.0: you can read the code and use it for noncommercial purposes, but you can't redistribute it, modify it or build on it. Versions up to v0.4.1 were also released under MIT, and copies of those keep that grant. The YouTube core is private, so official builds come only from this repo's releases and tube360.hypermind.space. You're welcome to share the unmodified release packages with credit and a link back here. Modified versions and copies can't use the Tube360 name or logo. Full terms in [LICENSE](LICENSE). Third-party parts and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md). Thanks to **FFmpeg** and the **xsdk / vulkan4xenon / SDL-xenon** projects, which made modern homebrew on the 360 possible.
+LMIPTV360 is source-available under the PolyForm Strict License 1.0.0: you can read the code and use it for noncommercial purposes, but you can't redistribute it, modify it or build on it. Versions up to v0.4.1 were also released under MIT, and copies of those keep that grant. The YouTube core is private, so official builds come only from this repo's releases and lmiptv360.hypermind.space. You're welcome to share the unmodified release packages with credit and a link back here. Modified versions and copies can't use the LMIPTV360 name or logo. Full terms in [LICENSE](LICENSE). Third-party parts and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md). Thanks to **FFmpeg** and the **xsdk / vulkan4xenon / SDL-xenon** projects, which made modern homebrew on the 360 possible.
 
 Built by [@PedroHenrique0713](https://github.com/PedroHenrique0713).
 
 > [!IMPORTANT]
-> Tube360 is an independent project. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or Microsoft. "YouTube" and "Xbox" are trademarks of their owners. Use it for personal use, at your own risk, and respect the terms of the services you connect to.
+> LMIPTV360 is an independent project. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or Microsoft. "YouTube" and "Xbox" are trademarks of their owners. Use it for personal use, at your own risk, and respect the terms of the services you connect to.
 
 <p align="center"><b>Found it useful? A ⭐ on the repo is the best thank-you.</b></p>

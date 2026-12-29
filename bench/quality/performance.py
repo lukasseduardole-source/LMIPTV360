@@ -32,7 +32,7 @@ for mode in ("1080p30", "720p60"):
                    XT_CAST_DISABLE="1", XT_ASSETS=str(assets), XT_QUALITY_FIXTURES=str(root / "media"),
                    XT_PLAY="4p_9OPKgcDE", XT_SHOT=str(folder / "player.ppm"), XT_SHOT_MS=str(args.milliseconds))
         with (folder / "player.log").open("w") as log:
-            subprocess.run([repo / "client/build/tube360-quality-fixture"], env=env, stdout=log, stderr=subprocess.STDOUT,
+            subprocess.run([repo / "client/build/lmiptv360-quality-fixture"], env=env, stdout=log, stderr=subprocess.STDOUT,
                            timeout=args.milliseconds / 1000 + 45, check=True)
         text = (folder / "player.log").read_text()
         samples = re.findall(r"qualidade: .*?alvo (\d+), ([\d.]+) fps na TV.*?decode ([\d.]+) ms/s de video, copia ([\d.]+) ms/quadro", text)

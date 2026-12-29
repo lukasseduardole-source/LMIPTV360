@@ -53,7 +53,7 @@ def run(name, height=480, keys='', seconds=2.5, fill=False, large=False, caption
                XT_ACCOUNT_FIXTURES=str(accounts), XT_KEYS=keys, XT_KEYS_MS='150',
                XT_SHOT=str(assets/'screen.ppm'), XT_SHOT_MS=str(int(seconds*1000)), **args)
     with (assets/'app.log').open('w') as log:
-        subprocess.run([str(work/'tube360-replay')], env=env, stdout=log, stderr=subprocess.STDOUT, timeout=35, check=True)
+        subprocess.run([str(work/'lmiptv360-replay')], env=env, stdout=log, stderr=subprocess.STDOUT, timeout=35, check=True)
     subprocess.run(['magick', str(assets/'screen.ppm'), str(assets/'screen.png')], check=True)
     text = (assets/'app.log').read_text()
     assert f'tela {640 if height==480 else 1280}x{height}' in text

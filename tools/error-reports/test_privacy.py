@@ -31,9 +31,9 @@ class PrivacyTests(unittest.TestCase):
             ('access_token=short.secret', 'short.secret'),
             ('SAPISID=short.private.value', 'short.private.value'),
             ('__Secure-1PSID=short.private.value', 'short.private.value'),
-            ('path /home/Alice/.config/tube360', 'Alice'),
-            ('path /Users/Alice/tube360', 'Alice'),
-            ('path C:\\Users\\Alice\\tube360', 'Alice'),
+            ('path /home/Alice/.config/lmiptv360', 'Alice'),
+            ('path /Users/Alice/lmiptv360', 'Alice'),
+            ('path C:\\Users\\Alice\\lmiptv360', 'Alice'),
         ]
         for raw, secret in cases:
             with self.subTest(raw=raw):

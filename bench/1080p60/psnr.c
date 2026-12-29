@@ -1,5 +1,5 @@
 /* Perda do MC bilinear em quadros não referenciados: decodifica o clipe duas vezes em passo (uma exata, uma com
- * ff_tube360_set_fast_nonref(1)), com thread única (decode síncrono, a chave global é por chamada) e compara pixel a pixel.
+ * ff_lmiptv360_set_fast_nonref(1)), com thread única (decode síncrono, a chave global é por chamada) e compara pixel a pixel.
  * Quadros de referência saem idênticos por construção (nada os referencia errado); só os não referenciados diferem. */
 #include <libavcodec/avcodec.h>
 #include <libavformat/avformat.h>
@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-void ff_tube360_set_fast_nonref(int on);
+void ff_lmiptv360_set_fast_nonref(int on);
 
 static AVCodecContext* open(AVCodecParameters* par) {
     const AVCodec* c = avcodec_find_decoder(AV_CODEC_ID_H264); AVCodecContext* x = avcodec_alloc_context3(c);
@@ -23,9 +23,9 @@ int main(int argc, char** argv) {
     long n = 0, same = 0, diff = 0; double minpsnr = 1e9, sumpsnr = 0, sse_all = 0, px_all = 0; long bytype[4] = {0}, difftype[4] = {0};
     while (av_read_frame(f, p) >= 0) {
         if (p->stream_index == vi) {
-            ff_tube360_set_fast_nonref(0); avcodec_send_packet(a, p);
-            ff_tube360_set_fast_nonref(1); avcodec_send_packet(b, p);
-            ff_tube360_set_fast_nonref(0);
+            ff_lmiptv360_set_fast_nonref(0); avcodec_send_packet(a, p);
+            ff_lmiptv360_set_fast_nonref(1); avcodec_send_packet(b, p);
+            ff_lmiptv360_set_fast_nonref(0);
             while (avcodec_receive_frame(a, fa) == 0) {
                 if (avcodec_receive_frame(b, fb) != 0) { fprintf(stderr, "dessincronizou\n"); return 3; }
                 double sse = 0; long px = 0; int t = fa->pict_type > 3 ? 0 : fa->pict_type;

@@ -7,7 +7,7 @@
 #include <vector>
 
 // Cópia embutida das fontes (client/fonts.cmake). Fraca: bancadas que incluem gfx.hpp sem o arquivo gerado seguem sem reserva.
-extern "C" const unsigned char* tube360_embedded_font(const char* name, size_t* size) __attribute__((weak));
+extern "C" const unsigned char* lmiptv360_embedded_font(const char* name, size_t* size) __attribute__((weak));
 
 namespace fontsrc {
 inline bool validHeader(const unsigned char h[4]) {
@@ -19,7 +19,7 @@ inline const unsigned char* embedded(const char* name, size_t* size) {
   if (const char* off = std::getenv("XT_NO_EMBEDDED_FONTS")) if (off[0] == '1') return nullptr;
 #endif
   size_t unused = 0;
-  return tube360_embedded_font ? tube360_embedded_font(name, size ? size : &unused) : nullptr;
+  return lmiptv360_embedded_font ? lmiptv360_embedded_font(name, size ? size : &unused) : nullptr;
 }
 // O arquivo ao lado do xex tem prioridade; ausente, ilegível ou com cabeçalho inválido, vale a cópia embutida. false se nenhuma serve.
 inline bool load(const std::string& dir, const char* name, std::vector<unsigned char>& data, bool* fromEmbedded = nullptr) {

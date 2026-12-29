@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 work = Path(sys.argv[1]).resolve(); work.mkdir(parents=True, exist_ok=True)
-if not (work / 'tube360-replay').exists():
+if not (work / 'lmiptv360-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search-account/prepare.py'), str(work)], check=True, stdout=subprocess.DEVNULL)
 fails = []
 
@@ -35,7 +35,7 @@ def run(name, keys, ms):
                F47_AUDIT=str(case / 'audit.txt'), XT_SHOT=str(case / 'screen.ppm'), XT_SHOT_MS=str(ms), XT_KEYS=keys, XT_KEYS_MS='180', XT_SHOT_FRAME='2147483647',
                XT_NAV='radio', XT_NAV_ID='F12audio001', XT_MUSIC='1')
     with (case / 'app.log').open('w') as out:
-        subprocess.run([str(work / 'tube360-replay')], env=env, cwd=case, stdout=out, stderr=subprocess.STDOUT, timeout=90, check=True)
+        subprocess.run([str(work / 'lmiptv360-replay')], env=env, cwd=case, stdout=out, stderr=subprocess.STDOUT, timeout=90, check=True)
     log = (case / 'app.log').read_text(errors='replace')
     assert 'captura:' in log, log[-2000:]
     with Image.open(case / 'screen.ppm') as im: im.convert('RGB').save(work / (name + '.png'))

@@ -7,10 +7,10 @@ namespace phonectl {
 
 // Ordem: título, instrução do código, entrar, código errado, bloqueado, buscar (placeholder), buscar (botão), nada tocando, desconectado, pausado, pareamento fechado
 inline const char* const kPageText[4][11] = {
-  /* EN */ {"Tube360 remote", "Type the code shown on the TV", "Connect", "Wrong code", "Too many wrong codes. Open the pairing screen on the TV again for a new code", "Search YouTube", "Search", "Nothing playing", "Disconnected. Pair again", "Paused", "Open the pairing screen on the TV first: Settings, Privacy, Phone as remote"},
-  /* PT */ {"Controle do Tube360", "Digite o código que aparece na TV", "Conectar", "Código errado", "Muitos códigos errados. Abra de novo a tela de pareamento na TV para gerar outro código", "Buscar no YouTube", "Buscar", "Nada tocando", "Desconectado. Pareie de novo", "Pausado", "Abra a tela de pareamento na TV antes: Configurações, Privacidade, Celular como controle"},
-  /* ES */ {"Control de Tube360", "Escribe el código que aparece en la TV", "Conectar", "Código incorrecto", "Demasiados códigos incorrectos. Abre otra vez la pantalla de emparejamiento en la TV para generar otro código", "Buscar en YouTube", "Buscar", "Nada en reproducción", "Desconectado. Vuelve a emparejar", "En pausa", "Abre antes la pantalla de emparejamiento en la TV: Configuración, Privacidad, Móvil como control"},
-  /* AR */ {"ريموت Tube360", "اكتب الرمز الظاهر على التلفاز", "اتصال", "رمز خاطئ", "رموز خاطئة كثيرة. افتح شاشة الاقتران على التلفاز مرة أخرى لإنشاء رمز جديد", "ابحث في يوتيوب", "بحث", "لا شيء قيد التشغيل", "انقطع الاتصال. اقترن من جديد", "متوقف مؤقتًا", "افتح شاشة الاقتران على التلفاز أولًا: الإعدادات، الخصوصية، الهاتف كريموت"},
+  /* EN */ {"LMIPTV360 remote", "Type the code shown on the TV", "Connect", "Wrong code", "Too many wrong codes. Open the pairing screen on the TV again for a new code", "Search YouTube", "Search", "Nothing playing", "Disconnected. Pair again", "Paused", "Open the pairing screen on the TV first: Settings, Privacy, Phone as remote"},
+  /* PT */ {"Controle do LMIPTV360", "Digite o código que aparece na TV", "Conectar", "Código errado", "Muitos códigos errados. Abra de novo a tela de pareamento na TV para gerar outro código", "Buscar no YouTube", "Buscar", "Nada tocando", "Desconectado. Pareie de novo", "Pausado", "Abra a tela de pareamento na TV antes: Configurações, Privacidade, Celular como controle"},
+  /* ES */ {"Control de LMIPTV360", "Escribe el código que aparece en la TV", "Conectar", "Código incorrecto", "Demasiados códigos incorrectos. Abre otra vez la pantalla de emparejamiento en la TV para generar otro código", "Buscar en YouTube", "Buscar", "Nada en reproducción", "Desconectado. Vuelve a emparejar", "En pausa", "Abre antes la pantalla de emparejamiento en la TV: Configuración, Privacidad, Móvil como control"},
+  /* AR */ {"ريموت LMIPTV360", "اكتب الرمز الظاهر على التلفاز", "اتصال", "رمز خاطئ", "رموز خاطئة كثيرة. افتح شاشة الاقتران على التلفاز مرة أخرى لإنشاء رمز جديد", "ابحث في يوتيوب", "بحث", "لا شيء قيد التشغيل", "انقطع الاتصال. اقترن من جديد", "متوقف مؤقتًا", "افتح شاشة الاقتران على التلفاز أولًا: الإعدادات، الخصوصية، الهاتف كريموت"},
 };
 
 inline std::string page(i18n::Lang lang) {
@@ -21,7 +21,7 @@ inline std::string page(i18n::Lang lang) {
   js += "];";
   std::string html = R"HTML(<!doctype html><html lang=")HTML" + std::string(i18n::code(lang)) + R"HTML(" dir=")HTML" + (l == 3 ? "rtl" : "ltr") + R"HTML("><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0b0b0e">
-<title>Tube360</title><style>
+<title>LMIPTV360</title><style>
 :root{--bg:#0b0b0e;--s1:#18181d;--s2:#24242b;--tx:#f5f5f7;--mu:#9a9aa6;--red:#ff0f3c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}

@@ -9,7 +9,7 @@ static void add(char* out,size_t* used,size_t capacity,const char* value) {
     while(*value && *used+1<capacity){char c=*value++;out[(*used)++]=(c=='\n'||c=='\r')?' ':c;}
     out[*used]=0;
 }
-void tube360_boot_raw(const char* phase,const char* step) {
+void lmiptv360_boot_raw(const char* phase,const char* step) {
     if(!attempted) {
         attempted=1;
         char path[1024];size_t n=0;
@@ -39,8 +39,8 @@ void tube360_boot_raw(const char* phase,const char* step) {
     NtWriteFile(raw_file,0,NULL,NULL,&io,line,(uint32_t)used,NULL);
     NtFlushBuffersFile(raw_file,&io);
 }
-void tube360_boot_raw_close(void){if(raw_file){NtClose(raw_file);raw_file=0;}}
+void lmiptv360_boot_raw_close(void){if(raw_file){NtClose(raw_file);raw_file=0;}}
 #else
-void tube360_boot_raw(const char* phase,const char* step){(void)phase;(void)step;}
-void tube360_boot_raw_close(void){}
+void lmiptv360_boot_raw(const char* phase,const char* step){(void)phase;(void)step;}
+void lmiptv360_boot_raw_close(void){}
 #endif

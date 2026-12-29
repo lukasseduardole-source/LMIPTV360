@@ -58,7 +58,7 @@ Em um ZIP isolado de medição com DEFLATE nível 9, são 509923 bytes de payloa
 A biblioteca estática FriBidi mede 124884 bytes no PC e 121288 bytes no PowerPC; a soma de código/dados
 dos objetos é cerca de 100 KiB, sem HarfBuzz. Não é uma comparação de tamanho total do app com uma base recompilada.
 
-As quatro Noto ficam **ao lado de default.xex e tube360.xex**, com as quatro Inter. O empacotador inclui
+As quatro Noto ficam **ao lado de default.xex e lmiptv360.xex**, com as quatro Inter. O empacotador inclui
 as oito fontes e licenças em ZIP/7z e atualiza START-HERE. Uma atualização somente do executável não instala
 arquivos de fonte: ao migrar de versão sem árabe, copie a pasta completa uma vez.
 
@@ -79,11 +79,11 @@ Se faltar uma Noto, o app mostra um aviso com o nome dos arquivos (inglês se n�
 `Arabic font missing:`. Sem árabe no conteúdo, as quatro Inter continuam suficientes para desenhar a interface.
 
 O lançador usa a fonte bitmap ASCII do xsdk antes de iniciar o renderizador. Com `lang=ar`, exibe somente
-a marca `Tube360` durante esse breve bootstrap; o aplicativo completo abre em árabe.
+a marca `LMIPTV360` durante esse breve bootstrap; o aplicativo completo abre em árabe.
 
 ## Tradução e integração
 
-`i18n.hpp` mantém `TUBE360_TEXT(X)` com quatro argumentos (chave/en/pt/es). O árabe fica em
+`i18n.hpp` mantém `LMIPTV360_TEXT(X)` com quatro argumentos (chave/en/pt/es). O árabe fica em
 `i18n_ar.hpp`, em um switch por `Key`; `Lang::AR` foi acrescentado depois de ES. Novas strings de F32/F34/F35
 continuam compilando e têm fallback inglês em árabe enquanto aguardam tradução.
 
@@ -91,7 +91,7 @@ Para integrar cada string nova, adicione `case Key::NovaChave: return "…";` ao
 `arabic-text-test`; ele exige tradução explícita para toda chave, sem deixar o fallback mascarar faltas.
 Mantenha nomes de botões A/B/X/Y/LB/RB, códigos, URLs e nomes próprios na forma original. Não inverta as strings.
 Revise o aviso de fonte da F32 para citar **oito fontes**, incluindo os quatro nomes Noto e as duas XEX.
-Inclua `libtube360-text.a` no kit de relink e a licença FriBidi no pacote.
+Inclua `liblmiptv360-text.a` no kit de relink e a licença FriBidi no pacote.
 
 A tradução usa árabe padrão moderno; falta revisão por falante nativo. Menor certeza terminológica:
 Charts (الأكثر رواجًا), Mixes (مزيج), PlayerTimeline (شريط التقدم), VideoFitLetterbox (ملاءمة / أشرطة),
@@ -141,4 +141,4 @@ Todas as 41 chaves novas de início/TLS, qualidade manual, SponsorBlock e Músic
 
 Não há revisão por falante nativo nem garantia de posicionamento tipográfico completo sem GPOS. A substituição de atlas conserva a espera da GPU e o reset de comandos da F32 antes de retirar recursos árabes e latinos. As fontes Noto continuam sob demanda; o preflight de início exige Inter, e a carga de árabe informa a falta de Noto. O pacote completo traz as oito fontes.
 
-A tela de emergência embutida (falha de fonte/SDL/GPU/pasta/launch) usa inglês quando o idioma salvo é árabe: o bitmap independente de TTF não cobre árabe. As traduções continuam explícitas para a interface completa. O bootstrap do lançador mostra a marca ASCII Tube360.
+A tela de emergência embutida (falha de fonte/SDL/GPU/pasta/launch) usa inglês quando o idioma salvo é árabe: o bitmap independente de TTF não cobre árabe. As traduções continuam explícitas para a interface completa. O bootstrap do lançador mostra a marca ASCII LMIPTV360.

@@ -27,9 +27,9 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
 }
 
 // Texto do app. Títulos, nomes e metadados vindos do YouTube continuam sendo dados.
-#define TUBE360_TEXT(X) \
+#define LMIPTV360_TEXT(X) \
   X(None, "", "", "") \
-  X(LauncherOpening, "Tube360 – opening…", "Tube360 – abrindo…", "Tube360 – abriendo…") \
+  X(LauncherOpening, "LMIPTV360 – opening…", "LMIPTV360 – abrindo…", "LMIPTV360 – abriendo…") \
   X(UpdateAvailable, "Update · ", "Atualização · ", "Actualización · ") \
   X(Updates, "App updates", "Atualizações do app", "Actualizaciones de la app") \
   X(UpdateInstalled, "Installed · ", "Instalada · ", "Instalada · ") \
@@ -38,8 +38,8 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(UpdateCheckFailed, "Could not verify updates. Menu tries again.", "Não foi possível verificar atualizações. Menu tenta de novo.", "No se pudieron verificar las actualizaciones. Menu reintenta.") \
   X(UpdateDownload, "Update", "Atualizar", "Actualizar") \
   X(UpdateDownloading, "Downloading and checking…", "Baixando e conferindo…", "Descargando y verificando…") \
-  X(UpdateNextStart, "The update will be installed the next time you open Tube360.", "A atualização será instalada na próxima abertura do Tube360.", "La actualización se instalará la próxima vez que abras Tube360.") \
-  X(UpdateReady, "Update ready · reopen Tube360", "Atualização pronta · reabra o Tube360", "Actualización lista · vuelve a abrir Tube360") \
+  X(UpdateNextStart, "The update will be installed the next time you open LMIPTV360.", "A atualização será instalada na próxima abertura do LMIPTV360.", "La actualización se instalará la próxima vez que abras LMIPTV360.") \
+  X(UpdateReady, "Update ready · reopen LMIPTV360", "Atualização pronta · reabra o LMIPTV360", "Actualización lista · vuelve a abrir LMIPTV360") \
   X(UpdateFailed, "Could not verify or save the update. Try again.", "Não foi possível conferir ou salvar. Tente novamente.", "No se pudo verificar o guardar la actualización. Inténtalo de nuevo.") \
   X(UpdateSetup, "Install the complete app package once to enable automatic updates.", "Instale o pacote completo uma vez para ativar as atualizações.", "Instala el paquete completo una vez para activar las actualizaciones.") \
   X(ConsoleVideoError, "Could not open the YouTube stream on this console.", "O console não conseguiu abrir o fluxo do YouTube.", "No se pudo abrir el video de YouTube en esta consola.") \
@@ -111,15 +111,15 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(DNSFailed, "DNS failed. Check your network DNS settings.", "Falha no DNS. Confira o DNS nas configurações de rede.", "Falló el DNS. Revisa el DNS en los ajustes de red.") \
   X(NetworkFailed, "No connection. Check your cable or Wi-Fi.", "Sem conexão. Confira o cabo ou Wi-Fi.", "Sin conexión. Revisa el cable o Wi-Fi.") \
   X(YouTubeRefused, "YouTube refused the request. Try again later.", "YouTube recusou o pedido. Tente mais tarde.", "YouTube rechazó la solicitud. Inténtalo más tarde.") \
-  X(StartupTitle, "Tube360 could not start", "Tube360 não conseguiu iniciar", "Tube360 no pudo iniciar") \
+  X(StartupTitle, "LMIPTV360 could not start", "LMIPTV360 não conseguiu iniciar", "LMIPTV360 no pudo iniciar") \
   X(StartupSDL, "Controller or audio initialization failed.", "Falha ao iniciar o controle ou áudio.", "Falló el inicio del mando o audio.") \
   X(StartupVideo, "Video or GPU initialization failed.", "Falha ao iniciar o vídeo ou GPU.", "Falló el inicio del vídeo o GPU.") \
   X(StartupFonts, "Missing or invalid fonts:", "Fontes ausentes ou inválidas:", "Fuentes ausentes o no válidas:") \
-  X(StartupCopy, "Extract the complete app folder again. Keep all eight fonts beside default.xex and tube360.xex.", "Extraia a pasta completa do app de novo. Mantenha as oito fontes junto de default.xex e tube360.xex.", "Extrae de nuevo la carpeta completa. Deja las ocho fuentes junto a default.xex y tube360.xex.") \
+  X(StartupCopy, "Extract the complete app folder again. Keep all eight fonts beside default.xex and lmiptv360.xex.", "Extraia a pasta completa do app de novo. Mantenha as oito fontes junto de default.xex e lmiptv360.xex.", "Extrae de nuevo la carpeta completa. Deja las ocho fuentes junto a default.xex y lmiptv360.xex.") \
   X(StartupRetry, "Restart the console and try again. If it persists, copy the complete app folder again.", "Reinicie o console e tente de novo. Se persistir, copie a pasta completa do app outra vez.", "Reinicia la consola y reintenta. Si persiste, copia de nuevo la carpeta completa de la app.") \
   X(StartupFolder, "App folder is not writable.", "Não é possível gravar na pasta do app.", "No se puede escribir en la carpeta de la app.") \
   X(StartupStorage, "Free storage space and check the app folder permissions.", "Libere espaço e confira as permissões da pasta do app.", "Libera espacio y revisa los permisos de la carpeta de la app.") \
-  X(StartupLaunch, "Could not open tube360.xex.", "Não foi possível abrir tube360.xex.", "No se pudo abrir tube360.xex.") \
+  X(StartupLaunch, "Could not open lmiptv360.xex.", "Não foi possível abrir lmiptv360.xex.", "No se pudo abrir lmiptv360.xex.") \
   X(StartupTimeout, "The app did not start within 20 seconds.", "O app não iniciou em 20 segundos.", "La app no inició en 20 segundos.") \
   X(StartupExit, "Exit", "Sair", "Salir") \
   X(SeekTarget, "Seek to ", "Ir para ", "Ir a ") \
@@ -288,7 +288,7 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(KeyboardLayoutAbc, "ABC (alphabetical)", "ABC (alfabético)", "ABC (alfabético)") \
   X(KeyboardLayoutQwerty, "QWERTY", "QWERTY", "QWERTY") \
   X(KeyboardLayoutHelp, "Letter order of the on-screen keyboard in search. A chatpad or USB keyboard types without it.", "Ordem das letras do teclado da tela na busca. O chatpad e o teclado USB digitam sem ele.", "Orden de las letras del teclado en pantalla de la búsqueda. El chatpad y el teclado USB escriben sin él.") \
-  X(ArabicFontMissing, "Arabic fonts missing. Copy noto-sans-arabic-300/400/600/700.ttf beside default.xex and tube360.xex.", "Fontes árabes ausentes. Copie noto-sans-arabic-300/400/600/700.ttf junto de default.xex e tube360.xex.", "Faltan fuentes árabes. Copia noto-sans-arabic-300/400/600/700.ttf junto a default.xex y tube360.xex.") \
+  X(ArabicFontMissing, "Arabic fonts missing. Copy noto-sans-arabic-300/400/600/700.ttf beside default.xex and lmiptv360.xex.", "Fontes árabes ausentes. Copie noto-sans-arabic-300/400/600/700.ttf junto de default.xex e lmiptv360.xex.", "Faltan fuentes árabes. Copia noto-sans-arabic-300/400/600/700.ttf junto a default.xex y lmiptv360.xex.") \
   X(Arabic, "العربية", "العربية", "العربية") \
   X(Portuguese, "Português", "Português", "Português") \
   X(SignedOut, "Signed out", "Desconectado", "Sesión cerrada") \
@@ -530,7 +530,7 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(ButtonIconsHelp, "One/Series or 360 controller icons. With the 360, View and Menu become Back and Start.", "Ícones do controle One/Series ou do 360. No 360, View e Menu viram Back e Start.", "Iconos del mando One/Series o del 360. Con el 360, View y Menu pasan a Back y Start.") \
   /* */ \
   /* ---- Leva 2 (F86): telas e textos */ \
-  X(QuitTitle, "Exit Tube360?", "Sair do Tube360?", "¿Salir de Tube360?") \
+  X(QuitTitle, "Exit LMIPTV360?", "Sair do LMIPTV360?", "¿Salir de LMIPTV360?") \
   X(AnswerYes, "Yes", "Sim", "Sí") \
   X(AnswerNo, "No", "Não", "No") \
   X(TryAgain, "Try again", "Tentar de novo", "Reintentar") \
@@ -589,17 +589,17 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
 
 enum class Key {
 #define TEXT_KEY(k, en, pt, es) k,
-  TUBE360_TEXT(TEXT_KEY)
+  LMIPTV360_TEXT(TEXT_KEY)
 #undef TEXT_KEY
   Count
 };
 static_assert(size_t(Key::None)==0);
 inline constexpr const char* texts[][3] = {
 #define TEXT_VALUE(k, en, pt, es) {en, pt, es},
-  TUBE360_TEXT(TEXT_VALUE)
+  LMIPTV360_TEXT(TEXT_VALUE)
 #undef TEXT_VALUE
 };
-#undef TUBE360_TEXT
+#undef LMIPTV360_TEXT
 static_assert(sizeof(texts) / sizeof(texts[0]) == (size_t)Key::Count);
 #include "i18n_ar.hpp"
 inline bool rtl(Lang lang) { return lang == Lang::AR; }

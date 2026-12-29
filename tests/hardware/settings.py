@@ -29,7 +29,7 @@ env.update(HOME=str(folder), XDG_CACHE_HOME=str(folder / 'cache'),
            XT_CAST_DISABLE='1', XT_ASSETS=str(assets), XT_YT_REPLAY=str(folder),
            XT_SCREEN='settings', XT_SHOT=str(shot), XT_SHOT_MS='5000',
            XT_KEYS=seq(9, 'RRR', 11, 'RR'), XT_KEYS_MS='100')
-run = subprocess.run([str(ROOT / 'client/build/tube360')], cwd=folder, env=env,
+run = subprocess.run([str(ROOT / 'client/build/lmiptv360')], cwd=folder, env=env,
                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
 (folder / 'stdout.log').write_bytes(run.stdout)
 assert run.returncode == 0, run.stdout[-3000:]

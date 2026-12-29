@@ -1,9 +1,9 @@
-log: game:\tube360.log
+log: game:\lmiptv360.log
 [private line removed]
 log: also over UDP to [ip]:7400
 excecao: registro 00000000
 open: NtCreateFile(game:\marca.txt) failed: 0xC0000034
-Tube360 iniciando
+LMIPTV360 iniciando
 open: NtCreateFile(game:\server.txt) failed: 0xC0000034
 servidor [ip]:8091 (desligado: só console)
 open: NtCreateFile(game:\video-metrics.txt) failed: 0xC0000034

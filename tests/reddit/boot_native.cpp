@@ -17,8 +17,8 @@ static std::string scenario;
 static FILE* raw;
 static std::atomic<unsigned> syncs;
 extern "C" void xsdk_log_write(const char*,...){}
-extern "C" void tube360_boot_raw(const char*,const char*);
-extern "C" void tube360_boot_raw_close();
+extern "C" void lmiptv360_boot_raw(const char*,const char*);
+extern "C" void lmiptv360_boot_raw_close();
 extern "C" FILE* __real_fopen(const char*,const char*);
 extern "C" int __real_fsync(int);
 static const char* filename(const char* path){const char* p=std::strrchr(path,'\\');return p?p+1:path;}
@@ -57,11 +57,11 @@ extern "C" int xsdk_net_link(uint32_t* value){*value=1;return scenario=="absent"
 extern "C" int xsdk_net_address(in_addr*){return EAGAIN;}
 int main(int argc,char** argv){
     assert(argc==3);scenario=argv[1];assert(!chdir(argv[2]));
-    std::string root=scenario=="hdd"?"\\Device\\Harddisk0\\Partition1\\Tube360\\":"\\Device\\Mass0\\Tube360\\";
+    std::string root=scenario=="hdd"?"\\Device\\Harddisk0\\Partition1\\LMIPTV360\\":"\\Device\\Mass0\\LMIPTV360\\";
     if(scenario=="long")root="\\Device\\Mass0\\"+std::string(235,'x')+"\\";
-    std::snprintf(image,sizeof(image),"%stube360.xex",root.c_str());
-    tube360_boot_raw("begin","crt.entry");tube360_boot_raw("begin","crt.locks");
-    tube360_boot_raw("end","crt.locks");tube360_boot_raw_close();
+    std::snprintf(image,sizeof(image),"%slmiptv360.xex",root.c_str());
+    lmiptv360_boot_raw("begin","crt.entry");lmiptv360_boot_raw("begin","crt.locks");
+    lmiptv360_boot_raw("end","crt.locks");lmiptv360_boot_raw_close();
     boot_open("","app");boot_environment();boot_network();
     errno=E2BIG;
     boot_event("begin","gpu.fixture-stop","terminating without boot_close/fclose");

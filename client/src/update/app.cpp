@@ -7,7 +7,7 @@ namespace updates {
 bool decodeManifest(const string& raw,Manifest& m) {
     J j; m={};
     if(raw.size()>maxDocument || !parse(raw,j) || !fields(j,{"schema","kind","build","version","url","size","sha256","notes"}) ||
-        number(get(j,"schema"),1,1)!=1 || text(j,"kind")!="tube360-app" || !fields(get(j,"notes"),{"en","pt"})) return false;
+        number(get(j,"schema"),1,1)!=1 || text(j,"kind")!="lmiptv360-app" || !fields(get(j,"notes"),{"en","pt"})) return false;
     m.build=number(get(j,"build"),1,INT_MAX); m.size=number(get(j,"size"),4,64*1024*1024);
     m.version=text(j,"version");m.url=text(j,"url");m.hash=text(j,"sha256");m.notesEn=text(get(j,"notes"),"en");m.notesPt=text(get(j,"notes"),"pt");
     auto note=[](const string& s){return !s.empty() && s.size()<=1200 && std::none_of(s.begin(),s.end(),[](unsigned char c){return c<32 || c==127;});};
@@ -54,10 +54,10 @@ bool AppUpdate::stage(const string& raw,const string& signature,string& error) {
 bool AppUpdate::restore(string& error) {
     if(trace)trace("rollback inicio");
     phase="rollback";if(!save()){error="journal";return false;}
-    auto backup=dir+"tube360.previous.xex";
+    auto backup=dir+"lmiptv360.previous.xex";
     if(exists(backup)) {
-        if(exists(dir+"tube360.failed.xex") && std::remove((dir+"tube360.failed.xex").c_str())){error="remove_failed";return false;}
-        if(exists(executable()) && std::rename(executable().c_str(),(dir+"tube360.failed.xex").c_str())){error="move_failed";return false;}
+        if(exists(dir+"lmiptv360.failed.xex") && std::remove((dir+"lmiptv360.failed.xex").c_str())){error="remove_failed";return false;}
+        if(exists(executable()) && std::rename(executable().c_str(),(dir+"lmiptv360.failed.xex").c_str())){error="move_failed";return false;}
         if(std::rename(backup.c_str(),executable().c_str())){error="restore";return false;}
     }
     if(!exists(executable())){error="missing_backup";return false;}
@@ -69,7 +69,7 @@ string AppUpdate::prepare(string& error) {
     error.clear();
     if(!valid){
         // Journal ilegível não pode impedir a abertura da reserva já instalada, nem promover .next.
-        auto backup=dir+"tube360.previous.xex";
+        auto backup=dir+"lmiptv360.previous.xex";
         if(exists(backup)){if(trace)trace("prepare journal invalido: reserva instalada");return backup;}
         if(exists(executable()))return executable();
         error="state";return {};
@@ -78,7 +78,7 @@ string AppUpdate::prepare(string& error) {
     if(phase=="staged" || phase=="swapping") {
         bool checked=false;
         Manifest m;if(!verify(bytes,sig,key) || !decodeManifest(bytes,m)){error="signature";return {};}
-        auto backup=dir+"tube360.previous.xex";
+        auto backup=dir+"lmiptv360.previous.xex";
         if(phase=="staged") {
             if(!exists(executable())){error="missing_app";return {};}
             if(!checkPending(m)){

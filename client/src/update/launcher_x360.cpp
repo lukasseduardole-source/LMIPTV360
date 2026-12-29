@@ -82,7 +82,7 @@ struct Host:updates::LauncherHost {
             std::fclose(settings);
         }
         // O bootstrap usa a fonte bitmap ASCII do xsdk; a interface árabe começa no app.
-        const char* label=lang==i18n::Lang::AR ? "Tube360" : i18n::get(lang,i18n::Key::LauncherOpening);
+        const char* label=lang==i18n::Lang::AR ? "LMIPTV360" : i18n::get(lang,i18n::Key::LauncherOpening);
         uint32_t w=0,h=0,scale=width>=1000?2:1;
         xsdk_text_measure(label,scale,&w,&h);
         xsdk_text_draw(int32_t(width-w)/2,int32_t(height-h)/2,scale,0xFFFFFFFF,label);
@@ -102,7 +102,7 @@ struct Host:updates::LauncherHost {
         if(gpu){auto status=xsdk_gpu_close();gpu=false;log("tela gpu fechada status="+std::to_string(uint32_t(status)));boot_event(NT_SUCCESS(status)?"end":"error","launcher.release-gpu","status=%08x",unsigned(status));return NT_SUCCESS(status);}
         return true;
     }
-    // As fontes não são mais pré-requisito do launcher: o tube360.xex carrega uma cópia de reserva e confere as suas próprias (main.cpp, fonts.preflight).
+    // As fontes não são mais pré-requisito do launcher: o lmiptv360.xex carrega uma cópia de reserva e confere as suas próprias (main.cpp, fonts.preflight).
     updates::string preflight(const updates::string&) override {return {};}
     bool randomBytes(unsigned char* bytes,size_t size) override {XeCryptRandom(bytes,uint32_t(size));return true;}
     yt::Response postReport(const yt::Request& request) override {

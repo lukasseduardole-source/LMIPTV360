@@ -28,7 +28,7 @@ static void onprof(int s, siginfo_t* i, void* c) {
     (void)s; (void)i;
     if (sampling && npc < sizeof pcs / sizeof *pcs) pcs[npc++] = (void*)((ucontext_t*)c)->uc_mcontext.gregs[REG_RIP];
 }
-void ff_tube360_set_fast_nonref(int on);
+void ff_lmiptv360_set_fast_nonref(int on);
 static int cmp(const void* a, const void* b) { double x = *(const double*)a, y = *(const double*)b; return (x > y) - (x < y); }
 int main(int argc, char** argv) {
     if (argc < 2) return 2;
@@ -53,7 +53,7 @@ int main(int argc, char** argv) {
         AVCodecContext* c = avcodec_alloc_context3(codec);
         avcodec_parameters_to_context(c, st->codecpar);
         c->thread_count = 1; c->skip_loop_filter = skip;
-        ff_tube360_set_fast_nonref(getenv("PROF_FASTNR") != NULL);
+        ff_lmiptv360_set_fast_nonref(getenv("PROF_FASTNR") != NULL);
         avcodec_open2(c, codec, NULL);
         AVFrame* fr = av_frame_alloc();
         sampling = l > 0 || loops == 1;  /* o primeiro laço aquece */

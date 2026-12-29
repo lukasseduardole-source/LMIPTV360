@@ -10,7 +10,7 @@ const root = process.env.SITE_URL || 'http://127.0.0.1:8279';
    const context = await browser.newContext({ viewport: { width, height }, locale: lang, reducedMotion: 'reduce', hasTouch: width === 390 });
    const page = await context.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
    await page.route('https://api.github.com/**', r => r.fulfill({ status: 403, json: {} }));
-   await page.goto(root + (lang === 'pt-BR' ? '/pt-br/' : '/')); await page.waitForFunction(() => document.documentElement.dataset.tube360Ready === 'true');
+   await page.goto(root + (lang === 'pt-BR' ? '/pt-br/' : '/')); await page.waitForFunction(() => document.documentElement.dataset.lmiptv360Ready === 'true');
    await page.locator('.sidebar-icon[data-page=settings]').click();
    const labels = await page.locator('#browse-content .settings-row > span:first-child').allTextContents();
    assert.equal(labels.length, 16);

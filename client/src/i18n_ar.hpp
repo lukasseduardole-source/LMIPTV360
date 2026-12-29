@@ -29,9 +29,9 @@ inline const char* arabic(Key key) {
     case Key::KeyboardLayoutAbc: return "ABC (أبجدي)";
     case Key::KeyboardLayoutQwerty: return "QWERTY";
     case Key::KeyboardLayoutHelp: return "ترتيب حروف لوحة المفاتيح على الشاشة في البحث. يمكن الكتابة أيضاً بلوحة Chatpad أو بلوحة مفاتيح USB.";
-    case Key::ArabicFontMissing: return "خطوط العربية مفقودة. انسخ ملفات noto-sans-arabic بجانب default.xex وtube360.xex.";
+    case Key::ArabicFontMissing: return "خطوط العربية مفقودة. انسخ ملفات noto-sans-arabic بجانب default.xex وlmiptv360.xex.";
     case Key::None: return "";
-    case Key::LauncherOpening: return "Tube360 – جارٍ الفتح…";
+    case Key::LauncherOpening: return "LMIPTV360 – جارٍ الفتح…";
     case Key::UpdateAvailable: return "تحديث · ";
     case Key::Updates: return "تحديثات التطبيق";
     case Key::UpdateInstalled: return "المثبت · ";
@@ -40,8 +40,8 @@ inline const char* arabic(Key key) {
     case Key::UpdateCheckFailed: return "تعذّر فحص التحديثات. اضغط Menu للمحاولة.";
     case Key::UpdateDownload: return "تحديث";
     case Key::UpdateDownloading: return "جارٍ التنزيل والتحقق…";
-    case Key::UpdateNextStart: return "سيُثبّت التحديث عند فتح Tube360 مجددًا.";
-    case Key::UpdateReady: return "التحديث جاهز · أعد فتح Tube360";
+    case Key::UpdateNextStart: return "سيُثبّت التحديث عند فتح LMIPTV360 مجددًا.";
+    case Key::UpdateReady: return "التحديث جاهز · أعد فتح LMIPTV360";
     case Key::UpdateFailed: return "تعذّر التحقق أو الحفظ. حاول مجددًا.";
     case Key::UpdateSetup: return "ثبّت حزمة التطبيق كاملة لتفعيل التحديثات.";
     case Key::ConsoleVideoError: return "تعذّر فتح بث YouTube على هذا الجهاز.";
@@ -351,15 +351,15 @@ inline const char* arabic(Key key) {
     case Key::DNSFailed: return "فشل DNS. تحقق من إعدادات DNS للشبكة.";
     case Key::NetworkFailed: return "لا يوجد اتصال. تحقق من الكابل أو شبكة Wi-Fi.";
     case Key::YouTubeRefused: return "رفض YouTube الطلب. حاول لاحقًا.";
-    case Key::StartupTitle: return "تعذّر بدء Tube360";
+    case Key::StartupTitle: return "تعذّر بدء LMIPTV360";
     case Key::StartupSDL: return "فشلت تهيئة وحدة التحكم أو الصوت.";
     case Key::StartupVideo: return "فشلت تهيئة الفيديو أو معالج الرسومات.";
     case Key::StartupFonts: return "خطوط مفقودة أو غير صالحة:";
-    case Key::StartupCopy: return "استخرج مجلد التطبيق كاملًا مجددًا. ضع ملفات الخطوط الثمانية بجانب default.xex وtube360.xex.";
+    case Key::StartupCopy: return "استخرج مجلد التطبيق كاملًا مجددًا. ضع ملفات الخطوط الثمانية بجانب default.xex وlmiptv360.xex.";
     case Key::StartupRetry: return "أعد تشغيل الجهاز وحاول مجددًا. إن استمرت المشكلة، انسخ مجلد التطبيق كاملًا.";
     case Key::StartupFolder: return "لا يمكن الكتابة في مجلد التطبيق.";
     case Key::StartupStorage: return "أفرغ مساحة تخزين وتحقق من أذونات مجلد التطبيق.";
-    case Key::StartupLaunch: return "تعذّر فتح tube360.xex.";
+    case Key::StartupLaunch: return "تعذّر فتح lmiptv360.xex.";
     case Key::StartupTimeout: return "لم يبدأ التطبيق خلال 20 ثانية.";
     case Key::StartupExit: return "خروج";
     case Key::SeekTarget: return "الانتقال إلى ";
@@ -500,7 +500,7 @@ inline const char* arabic(Key key) {
     case Key::ButtonIcons360: return "Xbox 360";
     case Key::ButtonIconsHelp: return "أيقونات ذراع One/Series أو 360. مع 360 يتحول View وMenu إلى Back وStart.";
 
-    case Key::QuitTitle: return "الخروج من Tube360؟";
+    case Key::QuitTitle: return "الخروج من LMIPTV360؟";
     case Key::AnswerYes: return "نعم";
     case Key::AnswerNo: return "لا";
     case Key::TryAgain: return "إعادة المحاولة";

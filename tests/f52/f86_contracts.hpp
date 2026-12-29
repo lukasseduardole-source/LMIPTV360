@@ -83,7 +83,7 @@ static void f86TextContract() {
       require(s.find("· console")==s.npos && s.find("· consola")==s.npos && s.find("· الجهاز")==s.npos,"texts: no '· console' suffix is left");
     }
     for (Key k:{Key::QuitTitle,Key::AnswerYes,Key::AnswerNo,Key::TryAgain,Key::ListLoadFailed,Key::NoLocalHistory,Key::NoLocalLater}) require(*i18n::get(l,k),"texts: new keys exist in every language");
-    require(std::string(i18n::get(l,Key::QuitTitle)).find("Tube360")!=std::string::npos,"texts: the exit question names the app");
+    require(std::string(i18n::get(l,Key::QuitTitle)).find("LMIPTV360")!=std::string::npos,"texts: the exit question names the app");
     require(std::string(i18n::get(l,Key::AnswerYes))!=i18n::get(l,Key::AnswerNo),"texts: yes differs from no");
     require(std::string(i18n::get(l,Key::ListLoadFailed))!=i18n::get(l,Key::ActionFailed),"texts: a list that did not load no longer says 'could not save'");
     std::set<std::string> messages{i18n::get(l,i18n::playerError("offline")),i18n::get(l,i18n::playerError("gone")),i18n::get(l,i18n::playerError("console")),i18n::get(l,i18n::playerError("clock"))};

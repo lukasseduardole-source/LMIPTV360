@@ -20,7 +20,7 @@ if not stage.is_relative_to(ROOT):
 if stage.exists() and any(stage.iterdir()):
     cli.error('choose a NEW empty stage; do not overwrite a Nest STOP journal')
 cache = (args.build_dir/'CMakeCache.txt').read_text()
-if 'TUBE360_F40_BENCH:BOOL=ON' not in cache:
+if 'LMIPTV360_F40_BENCH:BOOL=ON' not in cache:
     cli.error('Xbox build must enable F40 probe')
 files = {}
 
@@ -45,7 +45,7 @@ for case, video, start, nest, full, output in (
     ('motion137', '83OlZMzqQJc', 480, False, False, 720),
     ('full137', '4p_9OPKgcDE', 31, False, True, 720),
 ):
-    copy(args.build_dir/'tube360.xex', f'{case}/tube360.xex')
+    copy(args.build_dir/'lmiptv360.xex', f'{case}/lmiptv360.xex')
     fonts = sorted((ROOT/'client/assets').glob('inter-*.ttf'))
     if len(fonts) != 4:
         cli.error('exactly four fonts required')
@@ -66,7 +66,7 @@ copy(ROOT/'docs/CONSOLE-032-RC1.md', 'CONSOLE-032-RC1.md')
 copy(ROOT/'bench/1080p-app/README.md', 'F40-README.md')
 manifest = dict(stage=str(stage), files=files, executed_on_console=False, console_gate='pending_console',
                 source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-                ffmpeg_recipe=(ROOT/'.work/ffmpeg-xbox/.tube360-source-id').read_text().strip())
+                ffmpeg_recipe=(ROOT/'.work/ffmpeg-xbox/.lmiptv360-source-id').read_text().strip())
 (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 args.artifact_report.write_text(json.dumps(manifest,indent=2)+'\n')
 print(f'Prepared {len(files)} files in {stage}; no console access')

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "kind": "tube360-rules",
+  "kind": "lmiptv360-rules",
   "version": 2,
   "strings": {
     "webOrigin": "https://www.youtube.com",

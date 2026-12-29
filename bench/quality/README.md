@@ -1,12 +1,12 @@
 # Prova da qualidade do modo console
 
-Os executáveis são opcionais e não entram no `.xex`. O `tube360-quality-fixture` compila o mesmo `main.cpp`,
+Os executáveis são opcionais e não entram no `.xex`. O `lmiptv360-quality-fixture` compila o mesmo `main.cpp`,
 player e shaders do app; só substitui `yt::https` por um transporte local. Não conecta ao YouTube nem usa cookies.
 `prepare.py` produz MP4/HLS sintéticos e o JSON do player. Não mede a complexidade de um vídeo real do YouTube.
 
 ```bash
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j3 --target tube360-quality-fixture video-quality-test h264-cadence-test yt-contract-test yt-media-test
+cmake --build client/build -j3 --target lmiptv360-quality-fixture video-quality-test h264-cadence-test yt-contract-test yt-media-test
 client/build/yt-contract-test client/src/yt/fixtures/bench-standalone
 client/build/yt-media-test
 client/build/h264-cadence-test
@@ -21,7 +21,7 @@ python3 bench/quality/prepare.py .work/quality/media --mode both --audio-tracks
 HOME="$PWD/.work/quality/home" SDL_VIDEO_DRIVER=offscreen SDL_AUDIO_DRIVER=dummy XT_CAST_DISABLE=1 \
   XT_ASSETS="$PWD/.work/quality/assets" XT_QUALITY_FIXTURES="$PWD/.work/quality/media" \
   XT_PLAY=4p_9OPKgcDE XT_SHOT="$PWD/.work/quality/proofs/player.ppm" XT_SHOT_MS=8000 \
-  XT_KEYS_MS=1000 XT_KEYS=......R client/build/tube360-quality-fixture
+  XT_KEYS_MS=1000 XT_KEYS=......R client/build/lmiptv360-quality-fixture
 ```
 
 `python3 bench/quality/console_e2e.py .work/quality`

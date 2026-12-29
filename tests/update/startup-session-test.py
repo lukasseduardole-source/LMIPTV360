@@ -7,7 +7,7 @@ from pathlib import Path
 import importlib.util, json, os, shlex, shutil, socket, subprocess, tempfile
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'client/build'
-temporary=tempfile.TemporaryDirectory(prefix='tube360-f56d-product-')
+temporary=tempfile.TemporaryDirectory(prefix='lmiptv360-f56d-product-')
 OUT=Path(temporary.name)
 SDK=ROOT/'.work/native-display/xsdk'
 def readmodule(name,path):
@@ -17,13 +17,13 @@ def replace_once(source, old, new):
  assert source.count(old)==1, ('fixture setup: expected one anchor',old)
  return source.replace(old,new)
 native=base.NATIVE.split('int main(int argc,char** argv)')[0]
-native=replace_once(native,'void tube360_video_policy_init(void){}','__attribute__((weak)) void tube360_video_policy_init(void){}')
-native=replace_once(native,'uint64_t tube360_boot_test_time_base(void){return UINT64_C(49875000)*100;}',
-    'static uint64_t ticks=UINT64_C(49875000)*100;\nuint64_t tube360_boot_test_time_base(void){return ticks;}')
+native=replace_once(native,'void lmiptv360_video_policy_init(void){}','__attribute__((weak)) void lmiptv360_video_policy_init(void){}')
+native=replace_once(native,'uint64_t lmiptv360_boot_test_time_base(void){return UINT64_C(49875000)*100;}',
+    'static uint64_t ticks=UINT64_C(49875000)*100;\nuint64_t lmiptv360_boot_test_time_base(void){return ticks;}')
 native+='''
 void review_prepare_image(void) {
- strcpy(image,"\\\\Device\\\\Mass0\\\\Apps\\\\Tube360\\\\tube360.xex");
- strcpy(expected,"\\\\Device\\\\Mass0\\\\Apps\\\\Tube360\\\\session.txt");
+ strcpy(image,"\\\\Device\\\\Mass0\\\\Apps\\\\LMIPTV360\\\\lmiptv360.xex");
+ strcpy(expected,"\\\\Device\\\\Mass0\\\\Apps\\\\LMIPTV360\\\\session.txt");
 }
 void review_system_exit(void) {
  assert(registration);in_callback=1;registration->notification_routine();in_callback=0;
@@ -35,11 +35,11 @@ void review_advance(unsigned seconds){ticks+=UINT64_C(49875000)*seconds;}
 inc=['-I'+str(ROOT/'client/src'),'-I'+str(ROOT/'client/third_party')]
 sdkinc=['-I'+str(SDK/'include')]
 def run(args,**kw):return subprocess.run([str(x) for x in args],check=True,**kw)
-for source,target,extra in [(OUT/'kernel.c','kernel.o',[]),(ROOT/'client/src/boot_log.c','boot.o',['-DTUBE360_BOOT_TEST_TIME_BASE']),(SDK/'src/terminate.c','terminate.o',[])]:
+for source,target,extra in [(OUT/'kernel.c','kernel.o',[]),(ROOT/'client/src/boot_log.c','boot.o',['-DLMIPTV360_BOOT_TEST_TIME_BASE']),(SDK/'src/terminate.c','terminate.o',[])]:
  run(['cc','-std=c11','-D_POSIX_C_SOURCE=200809L','-D__XSDK__',*extra,*inc,*sdkinc,'-c',source,'-o',OUT/target])
 objects=[str(OUT/name) for name in ['kernel.o','boot.o','terminate.o']]
 wrap=['-Wl,--wrap=fopen','-Wl,--wrap=malloc','-Wl,--wrap=pthread_mutex_lock']
-link=shlex.split((BUILD/'CMakeFiles/tube360.dir/link.txt').read_text())
+link=shlex.split((BUILD/'CMakeFiles/lmiptv360.dir/link.txt').read_text())
 libs=[str(BUILD/p) if not p.startswith('/') else p for p in link if p.endswith(('.a','.so')) or '.so.' in p]
 launcher_source=OUT/'launcher.cpp';launcher_source.write_text(base.LAUNCHER)
 run(['c++','-std=c++20','-O2',*inc,launcher_source,ROOT/'client/src/update/launcher.cpp','-Wl,--start-group',*libs,'-Wl,--end-group','-pthread','-o',OUT/'launcher'])
@@ -99,7 +99,7 @@ extern "C" std::unique_ptr<Transport> __wrap__ZN2yt5httpsEPKSt6atomicIbE(const s
 '''
 (OUT/'app.cpp').write_text(app_source)
 run(['c++','-std=c++20','-O1',*inc,'-c',OUT/'app.cpp','-o',OUT/'app.o'])
-run(['c++',BUILD/'CMakeFiles/tube360-main.dir/src/main.cpp.o',OUT/'app.o',*objects,*wrap,
+run(['c++',BUILD/'CMakeFiles/lmiptv360-main.dir/src/main.cpp.o',OUT/'app.o',*objects,*wrap,
  '-Wl,--wrap=boot_open','-Wl,--wrap=boot_event','-Wl,--wrap=boot_session_heartbeat','-Wl,--wrap=vkWaitForFences','-Wl,--wrap=_ZN2yt5httpsEPKSt6atomicIbE',
  '-Wl,--start-group',*libs,'-Wl,--end-group','-pthread','-lm','-o',OUT/'app'])
 env={k:v for k,v in os.environ.items() if not k.startswith(('XT_','EXIT_SESSION_','F56D_'))}

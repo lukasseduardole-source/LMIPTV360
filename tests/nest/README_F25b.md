@@ -37,7 +37,7 @@ Os testes de descoberta compartilham portas e devem rodar em sequência.
 
 ```bash
 PATH=<repo>/.work/src/usr/bin:$PATH cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j2 --target tube360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
+cmake --build client/build -j2 --target lmiptv360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
 python3 tests/nest/discovery_test.py
 python3 tests/nest/saved_ip_test.py
 LP_NUM_THREADS=2 python3 tests/nest/saved_player_test.py
@@ -78,7 +78,7 @@ import shutil
 root = Path.cwd()
 stage = root / '.work/f25b/console'
 stage.mkdir(parents=True, exist_ok=True)
-shutil.copy2(root / 'client/build-x360/tube360.xex', stage / 'tube360.xex')
+shutil.copy2(root / 'client/build-x360/lmiptv360.xex', stage / 'lmiptv360.xex')
 for font in (root / 'client/assets').glob('inter-*.ttf'):
     shutil.copy2(font, stage / font.name)
 (stage / 'nest.txt').write_text('192.168.1.60 8009\nTeste Eliot\n')
@@ -93,11 +93,11 @@ Os comandos abaixo **não são executados pela frente**:
 
 ```bash
 xbdm=<forcepush-360>/tools/xbdm.py
-python3 "$xbdm" 192.168.1.50 mkdir 'HDD:\Games\Tube360-F25b'
+python3 "$xbdm" 192.168.1.50 mkdir 'HDD:\Games\LMIPTV360-F25b'
 for file in .work/f25b/console/*; do
-  python3 "$xbdm" 192.168.1.50 put "$file" "HDD:\\Games\\Tube360-F25b\\${file##*/}"
+  python3 "$xbdm" 192.168.1.50 put "$file" "HDD:\\Games\\LMIPTV360-F25b\\${file##*/}"
 done
-python3 "$xbdm" 192.168.1.50 run 'HDD:\Games\Tube360-F25b\tube360.xex'
+python3 "$xbdm" 192.168.1.50 run 'HDD:\Games\LMIPTV360-F25b\lmiptv360.xex'
 ```
 
 Verificar som físico no Nest e `dono=console` → CONNECT/LAUNCH/LOAD → PLAYING;
@@ -106,8 +106,8 @@ pode aparecer `metadados em segundo plano`. Ao sair com B/View, aguardar STOP e
 silêncio confirmado antes de fechar o título. Depois baixar os arquivos:
 
 ```bash
-python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\Tube360-F25b\tube360.log' .work/f25b/console-healthy.log
-python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\Tube360-F25b\nest.txt' .work/f25b/console-nest-after.txt
+python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\LMIPTV360-F25b\lmiptv360.log' .work/f25b/console-healthy.log
+python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\LMIPTV360-F25b\nest.txt' .work/f25b/console-nest-after.txt
 ```
 
 Reabrir duas vezes, mantendo o Nest ligado: nenhum /24. UUID pode ser acrescentado

@@ -1,4 +1,4 @@
-# Tube360 0.3.2 — resultado do console em 25/11/2026
+# LMIPTV360 0.3.2 — resultado do console em 25/11/2026
 
 Resultados informados pelo dono após os testes no Xbox. A preparação da build final
 não acessa novamente o console, a conta nem o Nest.
@@ -23,7 +23,7 @@ Placas Fat continuam sem teste físico, e árabe continua sem revisão nativa.
 A paridade das recomendações de Música com o cliente da TV não foi estabelecida.
 
 A distribuição final identifica-se como **0.3.2 / build 7**, com lançador em
-`default.xex` e app em `tube360.xex`. Não substituir o lançador pelo payload.
+`default.xex` e app em `lmiptv360.xex`. Não substituir o lançador pelo payload.
 A validação acima é a informação física recebida; o teste de instalação dos bytes
 finais do pacote continua sendo uma etapa de publicação do mantenedor.
 

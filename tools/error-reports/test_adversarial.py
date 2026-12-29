@@ -54,16 +54,16 @@ class AdversarialTests(unittest.TestCase):
         self.assertTrue(all(ord(c) >= 32 for c in point), repr(point))
 
     def test_repository_variants_remain_closed(self):
-        for name in ('REVIVE360/TUBE360', ' revive360/tube360 ', 'revive360/tube360', '../tube360'):
+        for name in ('REVIVE360/LMIPTV360', ' revive360/lmiptv360 ', 'revive360/lmiptv360', '../lmiptv360'):
             with self.subTest(name=name):
                 gh = r.configured_github({'REPORT_TRIAGE_REPO': name, 'GITHUB_TOKEN': 'fake'})
                 with patch.object(gh, 'request', return_value={'private': False}) as request:
                     self.assertFalse(gh.is_private())
                     self.assertEqual(request.call_args.args[0], 'GET')
-        for name in ('https://github.com/revive360/tube360', 'revive360 /tube360', 'revive360/tube360\n/other'):
+        for name in ('https://github.com/revive360/lmiptv360', 'revive360 /lmiptv360', 'revive360/lmiptv360\n/other'):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 r.configured_github({'REPORT_TRIAGE_REPO': name, 'GITHUB_TOKEN': 'fake'})
-        for env in ({}, {'GITHUB_TOKEN': 'fake'}, {'GITHUB_REPO': 'revive360/tube360', 'GITHUB_TOKEN': 'fake'}):
+        for env in ({}, {'GITHUB_TOKEN': 'fake'}, {'GITHUB_REPO': 'revive360/lmiptv360', 'GITHUB_TOKEN': 'fake'}):
             self.assertIsNone(r.configured_github(env))
 
     def test_forged_installations_reach_threshold_from_one_ip(self):

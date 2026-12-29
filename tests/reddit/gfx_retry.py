@@ -21,7 +21,7 @@ p.add_argument('--gfx', type=Path, default=ROOT / 'client/src/gfx.hpp')
 p.add_argument('--expect-fail', action='store_true', help='sai com 0 só se o cenário shift reprovar')
 a = p.parse_args()
 source = a.gfx.read_text()
-with tempfile.TemporaryDirectory(prefix='tube360-gfx-retry-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-gfx-retry-') as tmp:
     work = Path(tmp)
     tree = v4x_tree.build(work, a.source_sdk, a.source_v4x, a.tools,
                           swapchain_extra=('VKAPI_ATTR VkResult VKAPI_CALL vkGetSwapchainImagesKHR(',))

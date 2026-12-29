@@ -21,7 +21,7 @@ class Handler(BaseHTTPRequestHandler):
         body=b'';target=None
         if '/'+OLD+'/' in self.path:target=url.replace('/'+OLD+'/', '/'+NEW+'/')
         elif '/releases/download/' in self.path:target=ASSET
-        elif self.headers['Host']=='api.github.com':body=json.dumps(dict(full_name=NEW+'/tube360',id=123)).encode()
+        elif self.headers['Host']=='api.github.com':body=json.dumps(dict(full_name=NEW+'/lmiptv360',id=123)).encode()
         else:body=b'preserved fixture bytes'
         self.send_response(self.server.code if target else 200)
         if target:self.send_header('Location',target)
@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     rows=[]
-    with tempfile.TemporaryDirectory(prefix='tube360-transfer-links-') as temp:
+    with tempfile.TemporaryDirectory(prefix='lmiptv360-transfer-links-') as temp:
         folder=Path(temp);cert=folder/'ca.pem';key=folder/'key.pem'
         subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-subj','/CN=local transfer test',
             '-addext','subjectAltName=DNS:github.com,DNS:api.github.com,DNS:raw.githubusercontent.com,DNS:release-assets.githubusercontent.com',
@@ -42,11 +42,11 @@ def main():
         try:
             for code in (301,302,307,308):
                 server.code=code
-                for name,url in [('web','https://github.com/'+OLD+'/tube360'),
-                    ('releases-web','https://github.com/'+OLD+'/tube360/releases'),
-                    ('api-latest','https://api.github.com/repos/'+OLD+'/tube360/releases/latest'),
-                    ('download','https://github.com/'+OLD+'/tube360/releases/download/v0.3.2/tube360.xex'),
-                    ('raw','https://raw.githubusercontent.com/'+OLD+'/tube360/rules/rules.json')]:
+                for name,url in [('web','https://github.com/'+OLD+'/lmiptv360'),
+                    ('releases-web','https://github.com/'+OLD+'/lmiptv360/releases'),
+                    ('api-latest','https://api.github.com/repos/'+OLD+'/lmiptv360/releases/latest'),
+                    ('download','https://github.com/'+OLD+'/lmiptv360/releases/download/v0.3.2/lmiptv360.xex'),
+                    ('raw','https://raw.githubusercontent.com/'+OLD+'/lmiptv360/rules/rules.json')]:
                     for follow in (False,True):
                         server.requests=[]
                         cmd=['curl','--noproxy','*','--cacert',str(cert),'--connect-to',f'::127.0.0.1:{server.server_port}',
@@ -57,7 +57,7 @@ def main():
                         status,final=response.split(' ',1)
                         assert int(status)==(200 if follow else code),response
                         assert len(server.requests)==(3 if follow and name=='download' else 2 if follow else 1)
-                        if follow and name=='api-latest':assert json.loads((folder/'body').read_bytes())['full_name']==NEW+'/tube360'
+                        if follow and name=='api-latest':assert json.loads((folder/'body').read_bytes())['full_name']==NEW+'/lmiptv360'
                         rows.append(dict(endpoint=name,redirect=code,follow=follow,status=int(status),final=final,requests=list(server.requests)))
         finally:server.shutdown();server.server_close();thread.join()
     output=Path('.work/f50/transfer-links.json');output.parent.mkdir(parents=True,exist_ok=True)

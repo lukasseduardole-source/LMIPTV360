@@ -47,7 +47,7 @@ int main(){
  local::Library l;ck(11,local_decode(&l,&raw),1);ck(12,l.sequence,INT64_C(0x180000001));if(l.later.size()==2){ck(13,l.later[0].order,INT64_C(0x180000001));ck(14,l.later[1].order,INT64_C(0x80000000));}
  const char* sizesText[]={"67108864","2147483648","3723217268","4294967295","6442450945","-1","9223372036854775807"};
  for(int i=0;i<7;i++){
-  std::string manifest=std::string(R"({"schema":1,"kind":"tube360-app","build":6,"version":"0.3.2-rc4","url":"https://github.com/PedroHenrique0713/tube360/releases/download/v0.3.2/tube360.xex","size":)")+sizesText[i]+R"(,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","notes":{"en":"fixture","pt":"fixture"}})";
+  std::string manifest=std::string(R"({"schema":1,"kind":"lmiptv360-app","build":6,"version":"0.3.2-rc4","url":"https://github.com/PedroHenrique0713/lmiptv360/releases/download/v0.3.2/lmiptv360.xex","size":)")+sizesText[i]+R"(,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","notes":{"en":"fixture","pt":"fixture"}})";
   updates::Manifest m;ck(20,updates::decodeManifest(manifest,m),i==0);
  }
  results[9]=0x463436;for(;;)__asm__ volatile("nop");

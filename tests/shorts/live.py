@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rolagem de Shorts no app de PC contra a REDE PÚBLICA, sem conta: abre um Short, aperta ↓ N vezes e confere pelo log que a fila cresce,
 que nenhum Short se repete e que o ↓ nunca fica sem andar. Offscreen, sem som, pasta de dados própria (nada do usuário).
-Uso: live.py <raiz do repo com client/build/tube360 pronto> <pasta de trabalho> [--presses 70] [--ms 900] [--seed ID] [--binary EXE]
+Uso: live.py <raiz do repo com client/build/lmiptv360 pronto> <pasta de trabalho> [--presses 70] [--ms 900] [--seed ID] [--binary EXE]
 Sai com 0 se rolou --min (60) Shorts distintos sem repetir nenhum."""
 from pathlib import Path
 import argparse, os, re, subprocess, sys, time
@@ -26,7 +26,7 @@ env = {k: v for k, v in os.environ.items() if not k.startswith(('XT_', 'F47_'))}
 env.update(HOME=str(assets / 'home'), XDG_CONFIG_HOME=str(assets / 'config'), XDG_CACHE_HOME=str(assets / 'cache'), SDL_VIDEO_DRIVER='offscreen',
            SDL_AUDIODRIVER='dummy', SDL_AUDIO_DRIVER='dummy', LP_NUM_THREADS='2', XT_CAST_DISABLE='1', XT_ASSETS=str(assets), XT_PLAY=args.seed, XT_PLAY_SHORT='1',
            XT_KEYS='D' * args.presses, XT_KEYS_MS=str(args.ms), XT_SHOT=str(assets / 'screen.ppm'), XT_SHOT_MS=str(total_ms), XT_SHOT_FRAME='2147483647')
-binary = Path(args.binary) if args.binary else root / 'client/build/tube360'
+binary = Path(args.binary) if args.binary else root / 'client/build/lmiptv360'
 t0 = time.time()
 with (work / 'log.txt').open('w') as log:
     subprocess.run([str(binary)], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=total_ms / 1000 + 120, check=True)

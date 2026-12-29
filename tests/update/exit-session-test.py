@@ -27,9 +27,9 @@ public:
 extern "C" std::unique_ptr<Transport> __wrap__ZN2yt5httpsEPKSt6atomicIbE(const std::atomic_bool*){return std::make_unique<ExitTransport>();}
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-exit-session-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-exit-session-') as temporary:
     base=Path(temporary);cpp=base/'transport.cpp';cpp.write_text(source);obj=base/'transport.o';binary=base/'app'
-    link=shlex.split((build/'CMakeFiles/tube360.dir/link.txt').read_text())
+    link=shlex.split((build/'CMakeFiles/lmiptv360.dir/link.txt').read_text())
     subprocess.run([link[0],'-std=c++20','-O1','-I'+str(ROOT/'client/src'),'-I'+str(ROOT/'client/third_party'),'-c',str(cpp),'-o',str(obj)],check=True)
     link[link.index('-o')+1]=str(binary)
     link.extend([str(obj),'-Wl,--wrap=_ZN2yt5httpsEPKSt6atomicIbE','-Wl,--wrap=SDL_Quit'])

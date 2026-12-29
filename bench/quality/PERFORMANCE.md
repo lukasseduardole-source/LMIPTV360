@@ -51,7 +51,7 @@ O scanner não substitui uma execução no Xenon.
 
 ```bash
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j3 --target tube360-quality-fixture video-memory-test h264-decode-bench h264-cadence-test player-state-test yt-contract-test yt-media-test
+cmake --build client/build -j3 --target lmiptv360-quality-fixture video-memory-test h264-decode-bench h264-cadence-test player-state-test yt-contract-test yt-media-test
 python3 bench/quality/prepare.py .work/f17/media --mode both
 python3 bench/quality/performance.py .work/f17
 SDL_VIDEO_DRIVER=offscreen client/build/video-memory-test .work/f17/media/1080.mp4 0 .work/f17/staging
@@ -95,7 +95,7 @@ podem substituir os MP4s antes do prepare, que conserva os arquivos existentes. 
 ## Roteiro no Xbox (somente coordenador)
 
 1. Fechar o app antes de instalar o XEX desta branch. No painel do Xbox selecionar **HDMI 1080p progressivo**.
-   No Tube360: servidor desligado, som TV, saída 1080, `video-metrics.txt` com `0`. Guardar XEX/log/config anteriores.
+   No LMIPTV360: servidor desligado, som TV, saída 1080, `video-metrics.txt` com `0`. Guardar XEX/log/config anteriores.
 2. Sem `decode-config.txt` (padrão `1 4 1 -1`), abrir o mesmo VOD de futebol em **1080p30 por 120 s** e um
    VOD **720p60 por 120 s**. Repetir com live 720p60. Cada teste inicia do mesmo ponto e com o mesmo perfil.
 3. Conferir `display: 1920x1080 shown 1:1`, `tela 1920x1080`, fonte correta, `buffers diretos`, HW dos workers,

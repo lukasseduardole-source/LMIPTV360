@@ -1,4 +1,4 @@
-// Tube360: YouTube nativo no Xbox 360 (BadUpdate); protocolos em docs/PROTOCOL.md.
+// LMIPTV360: YouTube nativo no Xbox 360 (BadUpdate); protocolos em docs/PROTOCOL.md.
 // Um código só: no Fedora (janela do SDL, teclado ou controle) e no 360 (vulkan4xenon + SDL-xenon).
 // Interface de TV: menu lateral, categorias, grade e configurações, com a cor do vídeo em foco no ambiente.
 #include <SDL3/SDL.h>
@@ -50,10 +50,10 @@
 #include "guide_watch.hpp"
 #include "icons.hpp"
 #include "cast/receiver.hpp"
-#ifdef TUBE360_F33_BENCH
+#ifdef LMIPTV360_F33_BENCH
 #include "../../bench/1080p/playback_probe.hpp"
 #endif
-#ifdef TUBE360_F40_BENCH
+#ifdef LMIPTV360_F40_BENCH
 #include "../../bench/1080p-app/playback_probe.hpp"
 #endif
 
@@ -61,7 +61,7 @@
 #include "xsdk/net.h"
 #include "xsdk/kernel.h"
 #include "xsdk/xam.h"
-extern "C" int tube360_display_kernel;
+extern "C" int lmiptv360_display_kernel;
 extern "C" void install_player_fault_handler();
 // XAM começa com recepção de 16 KB por socket; 63 KB segura o fluxo de vídeo com folga (xsdk/net.h).
 extern "C" const XsdkNetworkLimits xsdk_network_limits = {32, 8, 63, 16};
@@ -675,11 +675,11 @@ int run(int argc, char** argv) {
     char line[64] = {0};
     if (std::fgets(line, sizeof(line), f)) { brandName = line; while (!brandName.empty() && (brandName.back() == '\n' || brandName.back() == '\r')) brandName.pop_back(); }
     if (std::fgets(line, sizeof(line), f) && !std::strncmp(line, "retangulo", 9)) brandRect = true;
-    if (brandName.empty()) brandName = "Tube360";
+    if (brandName.empty()) brandName = "LMIPTV360";
     std::fclose(f);
   }
   LOG("%s iniciando", brandName.c_str());
-#if defined(TUBE360_F40_BENCH) || defined(TUBE360_F33_BENCH)
+#if defined(LMIPTV360_F40_BENCH) || defined(LMIPTV360_F33_BENCH)
   if (FILE* f = std::fopen((assets + "mudo.txt").c_str(), "r")) { player::benchMute = true; std::fclose(f); LOG("bancada: mudo.txt, volume zero"); }
 #endif
   static gfx::Gfx g{};
@@ -740,10 +740,10 @@ int run(int argc, char** argv) {
     if (!bootFonts.thread) boot_event("info","fonts.prepare","worker=0; synchronous fallback");
   };
   boot_event("begin","gpu.init","requested_output=%dp",settings.outputHeight);
-  if (!gfx::init(g, (settings.outputHeight==480 ? 640 : settings.outputHeight*16/9), settings.outputHeight, "Tube360", startFonts)) return startup::fail(K::StartupVideo,SDL_GetError()); // O-boot
+  if (!gfx::init(g, (settings.outputHeight==480 ? 640 : settings.outputHeight*16/9), settings.outputHeight, "LMIPTV360", startFonts)) return startup::fail(K::StartupVideo,SDL_GetError()); // O-boot
 #ifndef __XSDK__
   if(startupTest && !std::strcmp(startupTest,"video"))return startup::fail(K::StartupVideo,"GPU initialization (fixture)");
-  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"tube360.xex",K::StartupCopy);
+  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"lmiptv360.xex",K::StartupCopy);
   if(startupTest && !std::strcmp(startupTest,"timeout"))return startup::fail(K::StartupLaunch,tr(K::StartupTimeout));
 #endif
   boot_event("end","gpu.init","swapchain=%ux%u",g.extent.width,g.extent.height);
@@ -827,7 +827,7 @@ int run(int argc, char** argv) {
   auto cleanField = [](std::string v) { for (char& c : v) if (c == '\t' || c == '\n' || c == '\r') c = ' '; return v; };
   auto serializeHome = [&](const Feed& feed) {
     const std::string key = homeKey(); if (key.empty()) return std::string();
-    std::string out = "TUBE360-HOME\t1\t" + key + "\t" + i18n::code(settings.lang) + "\t" + std::to_string(feed.items.size()) + "\t" + (feed.more ? "1" : "0") + "\t" + cleanField(feed.title) + "\n";
+    std::string out = "LMIPTV360-HOME\t1\t" + key + "\t" + i18n::code(settings.lang) + "\t" + std::to_string(feed.items.size()) + "\t" + (feed.more ? "1" : "0") + "\t" + cleanField(feed.title) + "\n";
     for (const auto& v : feed.items)
       out += v.id + "\t" + std::to_string(v.live ? 0 : v.dur) + "\t" + cleanField(v.channel) + "\t" + cleanField(v.views) + "\t" + cleanField(v.title) + "\t" + std::to_string(v.pos) + "\t" + yt::membershipWire(v.members) + "\t" + (v.shortForm ? "short" : "") + "\t" + cleanField(v.section) + "\t" + cleanField(v.date) + "\n";
     return out;
@@ -836,7 +836,7 @@ int run(int argc, char** argv) {
     auto lines = net::split(raw, '\n');
     if (lines.empty()) return false;
     auto head = net::split(lines[0], '\t');
-    if (head.size() < 7 || head[0] != "TUBE360-HOME" || head[1] != "1" || head[2] != homeKey() || head[3] != i18n::code(settings.lang)) return false;
+    if (head.size() < 7 || head[0] != "LMIPTV360-HOME" || head[1] != "1" || head[2] != homeKey() || head[3] != i18n::code(settings.lang)) return false;
     const size_t count = (size_t)std::strtoul(head[4].c_str(), nullptr, 10);
     for (size_t i = 1; i < lines.size(); i++) {
       auto f = net::split(lines[i], '\t');
@@ -1324,10 +1324,10 @@ int run(int argc, char** argv) {
   }
 
   Screen loggedScreen = HOME;
-#ifdef TUBE360_F33_BENCH
+#ifdef LMIPTV360_F33_BENCH
   f33::PlaybackProbe f33Playback(assets,SDL_GetTicks());
 #endif
-#ifdef TUBE360_F40_BENCH
+#ifdef LMIPTV360_F40_BENCH
   f40::PlaybackProbe f40Playback(assets,SDL_GetTicks());
 #endif
   const char* screenNames[] = {"Home", "Busca", "Player", "Ajustes", "Navegacao"};
@@ -1545,7 +1545,7 @@ int run(int argc, char** argv) {
 #ifdef __XSDK__
   // No display do kernel (SD/entrelaçado) o Guide aparece pela troca de endereço da superfície do XAM (patch v10 do xsdk); a notificação XN_SYS_UI
   // ainda não foi vista no console neste modo, então o log "guide:" pode faltar mesmo com o Guide usado.
-  if (tube360_display_kernel) LOG("guide: display do kernel; superficie do XAM exibida por troca de endereco, XN_SYS_UI ainda nao confirmado neste modo");
+  if (lmiptv360_display_kernel) LOG("guide: display do kernel; superficie do XAM exibida por troca de endereco, XN_SYS_UI ainda nao confirmado neste modo");
 #endif
   while (!guideWatch.exitReady(quitGate, quit, SDL_GetTicks(), guideHoldsExit, guideGaveUp)) {
 #ifndef __XSDK__
@@ -2528,10 +2528,10 @@ int run(int argc, char** argv) {
 #ifndef __XSDK__
     { static const int delay = std::getenv("XT_FRAME_DELAY") ? std::atoi(std::getenv("XT_FRAME_DELAY")) : 0; if (delay > 0) SDL_Delay((uint32_t)delay); }  // bancada: modela um quadro mais lento (30 fps = 33)
 #endif
-#ifdef TUBE360_F33_BENCH
+#ifdef LMIPTV360_F33_BENCH
     if (f33Playback.update(pl,now)) quit=true;
 #endif
-#ifdef TUBE360_F40_BENCH
+#ifdef LMIPTV360_F40_BENCH
     if (f40Playback.update(pl,now)) quit=true;
 #endif
     if (frame % 600 == 0 && screen == PLAYER) LOG("player: %s pos %.1f quadros %lld perdidos %lld", playing.id.c_str(), pl.position(), (long long)pl.shownFrames, (long long)pl.droppedFrames);
@@ -2570,7 +2570,7 @@ int run(int argc, char** argv) {
 }
 
 #ifdef __XSDK__
-extern "C" void tube360_storage_write_failed(int error) { storage::writeFailed(error); }
+extern "C" void lmiptv360_storage_write_failed(int error) { storage::writeFailed(error); }
 #endif
 
 int main(int argc,char** argv) {

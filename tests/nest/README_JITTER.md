@@ -28,7 +28,7 @@ o player usa `observed` para esse prazo.
 ## Reprodução local
 
 ```bash
-cmake --build client/build -j2 --target tube360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
+cmake --build client/build -j2 --target lmiptv360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
 # Aguardar o build terminar antes de medir cadência; o controle acusa falta de CPU.
 LP_NUM_THREADS=2 python3 tests/nest/jitter_player_test.py
 XT_NEST_NETWORK=127.77.29.1/255.255.255.252 python3 bench/standalone/cast_test.py client/build/nest-test
@@ -85,11 +85,11 @@ Com o título fechado, o coordenador pode enviar/abrir a pasta nova:
 
 ```bash
 xbdm=<forcepush-360>/tools/xbdm.py
-python3 "$xbdm" 192.168.1.50 mkdir 'HDD:\Games\Tube360-F25b-Jitter'
+python3 "$xbdm" 192.168.1.50 mkdir 'HDD:\Games\LMIPTV360-F25b-Jitter'
 for file in .work/f25b-jitter/console/*; do
-  python3 "$xbdm" 192.168.1.50 put "$file" "HDD:\\Games\\Tube360-F25b-Jitter\\${file##*/}"
+  python3 "$xbdm" 192.168.1.50 put "$file" "HDD:\\Games\\LMIPTV360-F25b-Jitter\\${file##*/}"
 done
-python3 "$xbdm" 192.168.1.50 run 'HDD:\Games\Tube360-F25b-Jitter\tube360.xex'
+python3 "$xbdm" 192.168.1.50 run 'HDD:\Games\LMIPTV360-F25b-Jitter\lmiptv360.xex'
 ```
 
 Verificar som físico no Nest, sem busca unicast no receptor saudável. Depois da
@@ -100,7 +100,7 @@ mesma configuração da bancada. Pausar/retomar e buscar devem estabelecer uma
 nova âncora, sem carregar mídia duplicada. Voltar com B/View e esperar STOP.
 
 ```bash
-python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\Tube360-F25b-Jitter\tube360.log' .work/f25b-jitter/console-clock.log
+python3 "$xbdm" 192.168.1.50 get 'HDD:\Games\LMIPTV360-F25b-Jitter\lmiptv360.log' .work/f25b-jitter/console-clock.log
 ```
 
 Repetir a abertura com o Nest desligado: TV antes de 10 s desde `dono=console`.

@@ -9,14 +9,14 @@
 #include "gpu_private.h"
 #include "xsdk/display.h"
 #include "xsdk/kernel.h"
-#include "xsdk/tube360_video.h"
+#include "xsdk/lmiptv360_video.h"
 
 NTSTATUS reference_xsdk_display_open(XsdkDisplayMode,uint32_t*,uint32_t*);
 NTSTATUS reference_xsdk_display_show(uint32_t,uint32_t);
 void reference_xsdk_display_close(void);
 static int native,events,stopped;static uint64_t ticks;
 static VIDEO_MODE mode;
-int tube360_native_video(void){return native;}
+int lmiptv360_native_video(void){return native;}
 void boot_event(const char* phase,const char* step,const char* fmt,...){
     ++events;printf("%s %s ",phase,step);va_list a;va_start(a,fmt);vprintf(fmt,a);va_end(a);puts("");
 }
@@ -51,7 +51,7 @@ int main(int argc,char** argv){
     assert(NT_SUCCESS(xsdk_display_show(0x200000,width)));
     if(!native)assert(!memcmp(reference,(void*)gpu_registers,sizeof(reference)));
     else assert(height==(strstr(argv[1],"sd")?480:1080));
-    tube360_display_boot_done();int count=events;
+    lmiptv360_display_boot_done();int count=events;
     if(!mode.is_interlaced && mode.display_height>576){DisplaySize size;assert(xsdk_display_plan(width,height,width,&size));size.scaler[0]^=1;xsdk_display_flip_sized(0x300000,&size);}
     else xsdk_display_flip(0x300000);
     assert(events==count); // O caminho chamado na IRQ não grava arquivo.

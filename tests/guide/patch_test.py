@@ -25,14 +25,14 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
     sdk, v4x = make(tmp, orig)
     policy.finish_guide_kernel(sdk, v4x)
     patched = (sdk / 'src/present.c').read_text()
-    check((sdk / 'tube360-video-policy-v10').exists() and (v4x / 'tube360-video-policy-v10').exists(), 'stamps in both copies')
-    check(patched.count('tube360_kernel_can_show(') == 2, 'helper defined once and used once')
-    check(patched.index('tube360_kernel_can_show') < patched.index('static void on_interrupt'), 'helper declared before use')
+    check((sdk / 'lmiptv360-video-policy-v10').exists() and (v4x / 'lmiptv360-video-policy-v10').exists(), 'stamps in both copies')
+    check(patched.count('lmiptv360_kernel_can_show(') == 2, 'helper defined once and used once')
+    check(patched.index('lmiptv360_kernel_can_show') < patched.index('static void on_interrupt'), 'helper declared before use')
     check('if (present.sized) {\n\t\t\tshown->address = system.address;\n\t\t\tshown->system = true;\n\t\t\t(void)xsdk_display_plan' in patched, 'HD (sized) branch untouched')
     check("can't show on the kernel's display mode, so the Guide doesn't" in patched, 'old warning kept for other sizes')
     policy.finish_guide_kernel(sdk, v4x)
     check((sdk / 'src/present.c').read_text() == patched, 'second run is a no-op (idempotent)')
-    (v4x / 'tube360-video-policy-v10').unlink()
+    (v4x / 'lmiptv360-video-policy-v10').unlink()
     try: policy.finish_guide_kernel(sdk, v4x); check(False, 'mismatched copies must raise')
     except RuntimeError: check(True, 'mismatched copies raise')
 
@@ -40,21 +40,21 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
     sdk, v4x = make(tmp, orig.replace('unshown_logged', 'renamed_flag'))
     try: policy.finish_guide_kernel(sdk, v4x); check(False, 'incompatible source must raise')
     except RuntimeError as e: check('Incompatible Guide kernel hook' in str(e), 'incompatible source raises')
-    check(not (sdk / 'tube360-video-policy-v10').exists(), 'no stamp after failure')
+    check(not (sdk / 'lmiptv360-video-policy-v10').exists(), 'no stamp after failure')
 
 real = os.environ.get('XSDK_PREPARED')
 if real and Path(real).exists():
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
         sdk, v4x = make(tmp, Path(real).read_text())
         policy.finish_guide_kernel(sdk, v4x)
-        check('tube360_kernel_can_show(system.width' in (sdk / 'src/present.c').read_text(), 'applies to the real prepared present.c')
+        check('lmiptv360_kernel_can_show(system.width' in (sdk / 'src/present.c').read_text(), 'applies to the real prepared present.c')
         print('real present.c patched too:', real)
 
 # Harness: o xsdk_present_end gerado, com o resto do xsdk trocado por stubs.
 with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
     sdk, v4x = make(tmp, orig); policy.finish_guide_kernel(sdk, v4x)
     text = (sdk / 'src/present.c').read_text()
-    helper = text[text.index('static bool tube360_kernel_shown_logged'):text.index('// Runs in the kernel')]
+    helper = text[text.index('static bool lmiptv360_kernel_shown_logged'):text.index('// Runs in the kernel')]
     end = text[text.index('void xsdk_present_end(void)'):]
     end = '\n'.join(l for l in end.splitlines() if '__asm__' not in l)
     harness = textwrap.dedent('''
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
         ''') + helper + end + textwrap.dedent('''
         static void reset(bool sized, uint32_t w, uint32_t h) {
             memset(&present, 0, sizeof present); present.open = true; present.buffer_count = 2; present.width = w; present.height = h; present.sized = sized;
-            present.addresses[0] = 0x1000; present.addresses[1] = 0x2000; logs = plans = 0; swap_result = true; tube360_kernel_shown_logged = false;
+            present.addresses[0] = 0x1000; present.addresses[1] = 0x2000; logs = plans = 0; swap_result = true; lmiptv360_kernel_shown_logged = false;
         }
         int main(void) {
             // 640x480 em modo kernel, XAM entrega 640x480 (pitch 640): troca o endereço, sem scaler.

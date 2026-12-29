@@ -1,5 +1,5 @@
 /* B2 (revisão da frente P): o MC rápido NÃO pode mudar quadro de referência, em nenhum tipo de thread.
- * Decodifica o clipe com ff_tube360_set_fast_nonref(0) e (1) em dois contextos e compara os pixels de cada quadro entregue;
+ * Decodifica o clipe com ff_lmiptv360_set_fast_nonref(0) e (1) em dois contextos e compara os pixels de cada quadro entregue;
  * classifica pelo nal_ref_idc das fatias do pacote (sem B, entrega na ordem dos pacotes). Saída: REF_DIFF=<n> de <total>.
  * Uso: drift arquivo.mp4 frame|slice threads [skip_loop] */
 #include <libavcodec/avcodec.h>
@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-void ff_tube360_set_fast_nonref(int on);
+void ff_lmiptv360_set_fast_nonref(int on);
 static int packet_ref_idc(const AVPacket* p, int lensize) {
     int best = 0; size_t i = 0;
     while (i + lensize < (size_t)p->size) {
@@ -35,9 +35,9 @@ int main(int argc, char** argv) {
     while (av_read_frame(f, p) >= 0) {
         if (p->stream_index == vi && npk < (1 << 16)) {
             refs[npk++] = packet_ref_idc(p, lensize);
-            ff_tube360_set_fast_nonref(0); avcodec_send_packet(a, p);
-            ff_tube360_set_fast_nonref(1); avcodec_send_packet(b, p);
-            ff_tube360_set_fast_nonref(0);
+            ff_lmiptv360_set_fast_nonref(0); avcodec_send_packet(a, p);
+            ff_lmiptv360_set_fast_nonref(1); avcodec_send_packet(b, p);
+            ff_lmiptv360_set_fast_nonref(0);
             while (avcodec_receive_frame(a, fa) == 0) {
                 if (avcodec_receive_frame(b, fb) != 0) { fprintf(stderr, "dessincronizou\n"); return 3; }
                 int same = 1;

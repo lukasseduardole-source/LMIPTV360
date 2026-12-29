@@ -44,7 +44,7 @@ if not args.check_only:
                XT_ASSETS=str(work / "assets"), XT_QUALITY_FIXTURES=str(work / "media"), XT_PLAY="4p_9OPKgcDE",
                XT_SHOT=str(work / "proofs/ladder.ppm"), XT_SHOT_MS="50000", XT_QUALITY_MBIT="2.5")
     with (work / "proofs/player.log").open("w") as log:
-        subprocess.run([str(root / "client/build/tube360-quality-fixture")], env=env, stdout=log, stderr=subprocess.STDOUT,
+        subprocess.run([str(root / "client/build/lmiptv360-quality-fixture")], env=env, stdout=log, stderr=subprocess.STDOUT,
                        check=True, timeout=80)
 text = (work / "proofs/player.log").read_text()
 assert "falha H.264" not in text and "get_buffer() failed" not in text, "decoder failed after a source transition"

@@ -27,11 +27,11 @@ case "$target" in
         tar -C "$src" --strip-components=1 -xf "$archive"
         patch -s -d "$src" -p1 < "$root/tools/ffmpeg-x360/h264dsp.patch"
         if [[ $target == xbox ]]; then python3 "$root/tools/ffmpeg-x360/prepare-vmx.py" "$src"; fi
-        # P (1080p60): MC de luma bilinear para quadros não referenciados; desligado até alguém chamar ff_tube360_set_fast_nonref(1).
+        # P (1080p60): MC de luma bilinear para quadros não referenciados; desligado até alguém chamar ff_lmiptv360_set_fast_nonref(1).
         if [[ $target == xbox ]]; then python3 "$root/tools/ffmpeg-x360/prepare-fastmc.py" "$src"; fi
         # Só prepara a árvore (teste de idempotência, sem compilador).
-        [[ -z ${TUBE360_PREPARE_ONLY:-} ]] || { echo "árvore preparada em $src"; exit 0; }
-        env_file=${TUBE360_BUILD_ENV:-$HOME/.config/tube360/build.env}
+        [[ -z ${LMIPTV360_PREPARE_ONLY:-} ]] || { echo "árvore preparada em $src"; exit 0; }
+        env_file=${LMIPTV360_BUILD_ENV:-$HOME/.config/lmiptv360/build.env}
         [[ ! -f "$env_file" ]] || . "$env_file"
         prefix="${XSDK_TOOLCHAIN:-$HOME/xsdk-gcc}/bin/powerpc-xsdk-elf-"
         cflags="-O3 -mcpu=cell -mtune=cell -fno-pic -fno-tree-vectorize -I${XSDK_DIR:?}/include"
@@ -62,12 +62,12 @@ compiler=${prefix:-}gcc
 [[ $target != pc ]] || compiler=${CC:-cc}
 compiler_id=$(python3 "$root/tools/ffmpeg-x360/source-id.py" --cc "$compiler" --compiler-only)
 # Make não invalida objetos quando só CC muda (por exemplo, GCC do milestone 52).
-if [[ ! -f "$work/build-$target/.tube360-compiler-id" || $(cat "$work/build-$target/.tube360-compiler-id") != "$compiler_id" ]]; then
+if [[ ! -f "$work/build-$target/.lmiptv360-compiler-id" || $(cat "$work/build-$target/.lmiptv360-compiler-id") != "$compiler_id" ]]; then
     rm -rf -- "$work/build-$target"
     mkdir -p "$work/build-$target"
 fi
 cd "$work/build-$target"
-if [[ $target != pc && ! -f .tube360-avformat-int64-v1 ]]; then
+if [[ $target != pc && ! -f .lmiptv360-avformat-int64-v1 ]]; then
     # Make não invalida objetos quando só uma opção por unidade muda.
     rm -f -- libavformat/*.o
 fi
@@ -83,7 +83,7 @@ for feature in HAVE_PTHREADS CONFIG_H264_DECODER CONFIG_AAC_DECODER CONFIG_OPUS_
     grep -qx "#define $feature 1" config.h config_components.h
 done
 make "${make_args[@]}" -j"${JOBS:-3}" install
-if [[ $target != pc ]]; then touch .tube360-avformat-int64-v1; fi
+if [[ $target != pc ]]; then touch .lmiptv360-avformat-int64-v1; fi
 if [[ $target == xbox ]]; then python3 "$root/tools/ffmpeg-x360/check-vmx.py" "${prefix}objdump" "$PWD"; fi
-printf '%s\n' "$compiler_id" > "$work/build-$target/.tube360-compiler-id"
-python3 "$root/tools/ffmpeg-x360/source-id.py" --cc "$compiler" > "$work/ffmpeg-$target/.tube360-source-id"
+printf '%s\n' "$compiler_id" > "$work/build-$target/.lmiptv360-compiler-id"
+python3 "$root/tools/ffmpeg-x360/source-id.py" --cc "$compiler" > "$work/ffmpeg-$target/.lmiptv360-source-id"

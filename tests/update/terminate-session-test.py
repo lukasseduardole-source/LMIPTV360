@@ -53,12 +53,12 @@ int main(int argc,char** argv) {
     assert(host.posts==(clean?0:1) && host.launches==1);
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-f56-terminate-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-f56-terminate-') as temporary:
     base = Path(temporary)
     obj = base / 'boot_log.o'
     include = ['-I' + str(ROOT / 'client/src'), '-I' + str(ROOT / '.work/native-display/xsdk/include')]
     subprocess.run(['cc', '-std=c11', '-D_POSIX_C_SOURCE=200809L', '-D__XSDK__',
-                    '-DTUBE360_BOOT_TEST_TIME_BASE', *include,
+                    '-DLMIPTV360_BOOT_TEST_TIME_BASE', *include,
                     '-c', str(ROOT / 'client/src/boot_log.c'), '-o', str(obj)], check=True)
     native = base / 'native'
     subprocess.run(['cc', '-std=c11', '-D_POSIX_C_SOURCE=200809L', '-D__XSDK__', *include,
@@ -70,15 +70,15 @@ with tempfile.TemporaryDirectory(prefix='tube360-f56-terminate-') as temporary:
     cpp.write_text(probe)
     launcher = base / 'launcher'
     libraries = []
-    for name in ('libtube360-update-core.a', 'libtube360-boot.a', 'libmbedcrypto.a'):
+    for name in ('liblmiptv360-update-core.a', 'liblmiptv360-boot.a', 'libmbedcrypto.a'):
         matches = list(build.rglob(name))
         assert len(matches) == 1, (name, matches)
         libraries.append(str(matches[0]))
     subprocess.run(['c++', '-std=c++20', '-O2', '-I' + str(ROOT / 'client/src'),
                     '-I' + str(ROOT / 'client/third_party'), str(cpp), str(ROOT / 'client/src/update/launcher.cpp'),
                     '-Wl,--start-group', *libraries, '-Wl,--end-group', '-pthread', '-o', str(launcher)], check=True)
-    hdd = '\\Device\\Harddisk0\\Partition1\\Apps\\Tube360\\'
-    usb = '\\Device\\Mass0\\Apps with spaces\\Tube360\\'
+    hdd = '\\Device\\Harddisk0\\Partition1\\Apps\\LMIPTV360\\'
+    usb = '\\Device\\Mass0\\Apps with spaces\\LMIPTV360\\'
     cases = [(hdd, 'system', True), (usb, 'system', True),
              (hdd, 'at-limit', True), (usb, 'over-limit', False),
              (hdd, 'stale', False), (usb, 'long-hang', False),
@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-f56-terminate-') as temporary:
     for index, (root, mode, clean) in enumerate(cases):
         folder = base / str(index)
         folder.mkdir()
-        (folder / 'tube360.xex').write_bytes(b'XEX2fixture')
+        (folder / 'lmiptv360.xex').write_bytes(b'XEX2fixture')
         original = 'open\napp_started=1\nversion=0.3.3 build=33\n'
         if mode.endswith('-empty'):
             original = 'open\n\napp_started=1\nversion=0.3.3 build=33\n'

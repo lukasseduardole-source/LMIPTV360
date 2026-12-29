@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Música (0.4.5 M2, D4): os onze botões do Tocando agora não se encostam em nenhuma tela, e o painel de velocidade (3x3) cabe em 16:9, 4:3,
 texto Maior e árabe. App de PC de verdade (offscreen, replay fechado, conta fictícia), com faixas longas para o foco não zerar na troca de faixa.
-Uso: python3 tests/music/layout_e2e.py <pasta de trabalho> [pasta dos prints]   (precisa de client/build/CMakeFiles/tube360.dir/link.txt)"""
+Uso: python3 tests/music/layout_e2e.py <pasta de trabalho> [pasta dos prints]   (precisa de client/build/CMakeFiles/lmiptv360.dir/link.txt)"""
 import json
 import os
 import shutil
@@ -50,7 +50,7 @@ if len(sys.argv) > 2 and sys.argv[1] == '--analyze':   # só analisa um print qu
 ROOT = Path(__file__).resolve().parents[2]
 work = Path(sys.argv[1]).resolve(); work.mkdir(parents=True, exist_ok=True)
 prints = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else work / 'prints'; prints.mkdir(parents=True, exist_ok=True)
-if not (work / 'tube360-replay').exists():
+if not (work / 'lmiptv360-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search-account/prepare.py'), str(work)], check=True, stdout=subprocess.DEVNULL)
 # faixas de 3 minutos: nenhuma troca de faixa durante o teste (o foco do painel não zera)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=44100:duration=180', '-ac', '2', '-c:a', 'aac', '-b:a', '128k',
@@ -76,7 +76,7 @@ def run(name, settings, keys, ms):
                F47_AUDIT=str(case / 'audit.txt'), XT_SHOT=str(case / 'screen.ppm'), XT_SHOT_MS=str(ms), XT_KEYS=keys, XT_KEYS_MS='180', XT_SHOT_FRAME='2147483647',
                XT_NAV='radio', XT_NAV_ID='F12audio001', XT_MUSIC='1')
     with (case / 'app.log').open('w') as out:
-        subprocess.run([str(work / 'tube360-replay')], env=env, cwd=case, stdout=out, stderr=subprocess.STDOUT, timeout=120, check=True)
+        subprocess.run([str(work / 'lmiptv360-replay')], env=env, cwd=case, stdout=out, stderr=subprocess.STDOUT, timeout=120, check=True)
     log = (case / 'app.log').read_text(errors='replace')
     assert 'captura:' in log, log[-2000:]
     with Image.open(case / 'screen.ppm') as im:

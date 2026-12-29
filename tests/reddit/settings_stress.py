@@ -22,7 +22,7 @@ for lang in ('pt','en','es'):
         boot=assets/'boot-app.log';boot.unlink(missing_ok=True)
         env={k:v for k,v in os.environ.items() if not k.startswith('XT_')}
         env.update(HOME=str(work),XDG_CACHE_HOME=str(work/'cache'),SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_YT_REPLAY=str(work),XT_SCREEN='settings',XT_KEYS=keys,XT_KEYS_MS='100',XT_SHOT=str(shot),XT_SHOT_MS='6000',XT_TEST_FIXED_OUTPUT='1' if fixed else '0')
-        run=subprocess.run([str(ROOT/'client/build/tube360')],cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=20)
+        run=subprocess.run([str(ROOT/'client/build/lmiptv360')],cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=20)
         log=run.stdout.decode(errors='replace');(work/'stdout.log').write_text(log)
         assert run.returncode==0 and shot.exists(),(name,run.returncode,log[-2500:])
         events=boot.read_text();assert events.count('info settings.language')==4 and 'info settings.fit fill=1' in events,events[-2500:]

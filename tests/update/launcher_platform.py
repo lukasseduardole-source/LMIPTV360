@@ -54,7 +54,7 @@ namespace yt {
 struct ReportTransport:Transport {
     Response request(const string&,const string&,bool) override {return {};}
     Response send(const Request& r) override {
-        assert(r.url=="https://tube360.hypermind.space/api/report" && r.agent=="Tube360/1.0");
+        assert(r.url=="https://lmiptv360.hypermind.space/api/report" && r.agent=="LMIPTV360/1.0");
         assert(r.timeoutMs==1500 && r.connectTimeoutMs==1000 && r.maxBytes==1024);
         const char* mode=std::getenv("SDK_REPORT");
         if(mode && !std::strcmp(mode,"dns-hang")){timespec delay{10,0};nanosleep(&delay,nullptr);return {};}
@@ -99,14 +99,14 @@ NTSTATUS xsdk_thread_sleep(uint32_t ms){slept=ms;return 0;}
 void XamLoaderTerminateTitle(){assert(!gpu && !present && !text && slept==20000);mark("terminated.txt","deadline 20000");std::_Exit(124);}
 int xsdk_launch(const char* path,const void*,size_t){
     assert(!gpu && !present && !text && deadline);
-    assert(!std::strcmp(path,"game:\\tube360.xex"));
+    assert(!std::strcmp(path,"game:\\lmiptv360.xex"));
     mark("launched.txt",path);
     if(mode("hang"))deadline(deadlineData);
     errno=ENOEXEC;return -1;
 }
 '''
 
-with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-launcher-sdk-') as temp:
     base = Path(temp)
     include = base / 'xsdk'
     include.mkdir()
@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
     (include / 'sim.h').write_text(header)
     (base / 'fake.cpp').write_text(fake)
     link_file=build / 'CMakeFiles/yt-launcher-test.dir/link.txt'
-    if not link_file.exists():link_file=build / 'CMakeFiles/tube360.dir/link.txt'
+    if not link_file.exists():link_file=build / 'CMakeFiles/lmiptv360.dir/link.txt'
     link = shlex.split(link_file.read_text())
     libs = [str(build / x) for x in link if x.endswith('.a')]
     binary = base / 'launcher'
@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
         folder = base / str(index)
         folder.mkdir()
         (folder / 'settings.txt').write_text('lang=' + lang + '\n')
-        (folder / 'tube360.xex').write_bytes(b'XEX2simulated')
+        (folder / 'lmiptv360.xex').write_bytes(b'XEX2simulated')
         for weight in ('300','400','600','700'):
             (folder / f'inter-{weight}.ttf').write_bytes(b'\0\1\0\0')
         (folder / 'default.log').write_text('app sentinel')
@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
         assert (folder/'startup.log').exists(), 'failure remains visible and persists until B'
         assert (folder / 'default.log').read_text() == 'app sentinel'
         if not fail or fail == 'hang':
-            assert (folder / 'launched.txt').read_text().strip() == r'game:\tube360.xex'
+            assert (folder / 'launched.txt').read_text().strip() == r'game:\lmiptv360.xex'
         else:
             assert not (folder / 'launched.txt').exists(), fail
         if label:
@@ -156,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
     report_modes = ('receipt','dns-hang','slow','offline','garbage','huge-code','control-code','opt-out','settings-opt-out')
     for mode in report_modes:
         folder=base/('report-'+mode);folder.mkdir()
-        (folder/'tube360.xex').write_bytes(b'XEX2simulated')
+        (folder/'lmiptv360.xex').write_bytes(b'XEX2simulated')
         (folder/'session.txt').write_text('open\n')
         (folder/'boot-app.log').write_text('boot app error gpu.fence status=dead\n')
         if mode=='opt-out':(folder/'no-error-reports.txt').touch()

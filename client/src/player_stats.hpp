@@ -1,4 +1,4 @@
-// Estatísticas para nerds: as linhas do painel do player (Qualidade > Y) e as mesmas linhas para o tube360.log. Parte pura: recebe as medidas já
+// Estatísticas para nerds: as linhas do painel do player (Qualidade > Y) e as mesmas linhas para o lmiptv360.log. Parte pura: recebe as medidas já
 // lidas do player e devolve texto; o desenho e a coleta ficam em ui_player.hpp e main.cpp.
 #pragma once
 #include <cstdio>

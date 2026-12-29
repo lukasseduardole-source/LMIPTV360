@@ -14,7 +14,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
-with tempfile.TemporaryDirectory(prefix='tube360-reddit-tls-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-reddit-tls-') as tmp:
     base=Path(tmp)
     key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
     (base/'key.pem').write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))

@@ -7,11 +7,11 @@ const expected=[...source.join('\n').matchAll(/^## \[(\d+\.\d+\.\d+)\](?:\s*[—
 try{
  for(const lang of ['en','pt-BR'])for(const [width,height]of [[1366,650],[1920,1080],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},locale:lang,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('https://api.github.com/**',r=>r.fulfill({status:403,json:{}}));await page.goto((process.env.SITE_URL||'http://127.0.0.1:8279')+(lang==='en'?'/':'/pt-br/'));await page.waitForFunction(()=>document.documentElement.dataset.tube360Ready==='true');
+  await page.route('https://api.github.com/**',r=>r.fulfill({status:403,json:{}}));await page.goto((process.env.SITE_URL||'http://127.0.0.1:8279')+(lang==='en'?'/':'/pt-br/'));await page.waitForFunction(()=>document.documentElement.dataset.lmiptv360Ready==='true');
   assert.equal(await page.locator('#latest-news li').count(),3);
   const entries=await page.locator('.release-entry').evaluateAll(nodes=>nodes.map(n=>({version:n.dataset.version,date:n.querySelector('time')?.getAttribute('datetime')||null,link:n.querySelector('a').href,items:[...n.querySelectorAll('li')].map(li=>({text:li.textContent,line:Number(li.dataset.changelogLine)}))})));
   assert.deepEqual(entries.map(({version,date})=>({version,date})),expected);
-  for(const entry of entries){assert.ok(entry.items.length>=3&&entry.items.length<=7);for(const item of entry.items){assert.ok(source[item.line-1].startsWith('- '));assert.ok(item.text.length>20&&!/[<>]/.test(item.text))}assert.equal(entry.link,`https://github.com/revive360/tube360/releases${entry.date?'/tag/v'+entry.version:''}`)}
+  for(const entry of entries){assert.ok(entry.items.length>=3&&entry.items.length<=7);for(const item of entry.items){assert.ok(source[item.line-1].startsWith('- '));assert.ok(item.text.length>20&&!/[<>]/.test(item.text))}assert.equal(entry.link,`https://github.com/revive360/lmiptv360/releases${entry.date?'/tag/v'+entry.version:''}`)}
   await page.locator('#latest-news a').click();assert.equal(new URL(page.url()).hash,'#releases');assert.ok(await page.locator('#releases-title').isVisible());
   const playback=await page.locator('.console-node p').textContent();assert.ok(playback.includes('H.264')&&!playback.includes('{'));
   for(const [i,name]of ['v043/@/home-watched','v041/@/search','v041/@/phone','v043/@/lyrics'].entries()){

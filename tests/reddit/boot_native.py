@@ -9,7 +9,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('evidence',type=Path)
 parser.add_argument('--sdk',type=Path,default=ROOT/'.work/native-display/xsdk')
 a=parser.parse_args();a.evidence=a.evidence.resolve();a.evidence.mkdir(parents=True,exist_ok=True)
-with tempfile.TemporaryDirectory(prefix='tube360-boot-native-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-boot-native-') as tmp:
     work=Path(tmp);include=['-I'+str(ROOT/'client/src'),'-I'+str(a.sdk.resolve()/'include')]
     objects=[]
     for name in ('boot_log','boot_early','video_policy','board_sim'):

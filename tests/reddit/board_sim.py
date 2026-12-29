@@ -24,14 +24,14 @@ fixture=r'''
 const char* boot_log_path(void){return "boot-app.log";}
 void boot_event(const char* p,const char* s,const char* f,...){printf("%s %s ",p,s);va_list a;va_start(a,f);vprintf(f,a);va_end(a);puts("");}
 int main(int argc,char** argv){
- assert(argc==5);tube360_board_sim_init();tube360_board_sim_log();
- int driver=tube360_board_sim_driver(),w=0,h=0;
- assert(driver==atoi(argv[1]) && tube360_board_sim_active()==(driver>=0));
- int extent=tube360_board_sim_extent(1080,driver>0,&w,&h);
- assert(w==atoi(argv[2]) && h==atoi(argv[3]) && !strcmp(tube360_board_sim_name(),argv[4]));
- assert(extent==(driver>=0) && tube360_board_sim_display_ok(driver>0));
+ assert(argc==5);lmiptv360_board_sim_init();lmiptv360_board_sim_log();
+ int driver=lmiptv360_board_sim_driver(),w=0,h=0;
+ assert(driver==atoi(argv[1]) && lmiptv360_board_sim_active()==(driver>=0));
+ int extent=lmiptv360_board_sim_extent(1080,driver>0,&w,&h);
+ assert(w==atoi(argv[2]) && h==atoi(argv[3]) && !strcmp(lmiptv360_board_sim_name(),argv[4]));
+ assert(extent==(driver>=0) && lmiptv360_board_sim_display_ok(driver>0));
  FILE* changed=fopen("board-sim.txt","w");assert(changed);fputs("board=corona\ndriver=native\nmode=1080p\ncable=hdmi\n",changed);fclose(changed);
- tube360_board_sim_init();assert(tube360_board_sim_driver()==driver);
+ lmiptv360_board_sim_init();assert(lmiptv360_board_sim_driver()==driver);
  printf("PASS board-sim parser driver=%d extent=%dx%d immutable=1\n",driver,w,h);
 }
 '''
@@ -45,7 +45,7 @@ cases=[('absent',None,-1,0,0,'none'),
  ('duplicate','board=corona\ndriver=native\ndriver=safe\n',0,1280,720,'unknown'),
  ('nul','board=corona\x00\n',0,1280,720,'unknown'),
  ('oversize','board=corona\n'+' '*1100,0,1280,720,'unknown')]
-with tempfile.TemporaryDirectory(prefix='tube360-board-sim-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-board-sim-') as tmp:
     work=Path(tmp);(work/'test.c').write_text(fixture)
     subprocess.run(['cc','-std=c11','-D_POSIX_C_SOURCE=200809L','-I'+str(ROOT/'client/src'),str(work/'test.c'),str(ROOT/'client/src/board_sim.c'),'-o',str(work/'test')],check=True)
     for name,config,driver,w,h,board in cases:
@@ -65,7 +65,7 @@ for driver in ('native','safe'):
     (assets/'boot-app.log').unlink(missing_ok=True)
     env={k:v for k,v in os.environ.items() if not k.startswith('XT_')}
     env.update(HOME=str(folder),XDG_CACHE_HOME=str(folder/'cache'),SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_YT_REPLAY=str(folder),XT_SCREEN='settings',XT_KEYS=seq(9,'RRR'),XT_KEYS_MS='100',XT_SHOT=str(shot),XT_SHOT_MS='4000')
-    run=subprocess.run([str(ROOT/'client/build/tube360')],cwd=folder,env=env,capture_output=True,text=True,timeout=25)
+    run=subprocess.run([str(ROOT/'client/build/lmiptv360')],cwd=folder,env=env,capture_output=True,text=True,timeout=25)
     (folder/'player.log').write_text(run.stdout+run.stderr)
     assert run.returncode==0 and shot.exists(),(driver,run.stdout[-3000:])
     boot=(assets/'boot-app.log').read_text()

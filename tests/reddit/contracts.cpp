@@ -12,7 +12,7 @@
 #include <cmath>
 void check(bool ok,const char* why){if(!ok){std::fprintf(stderr,"FAIL %s\n",why);std::exit(1);}}
 int main(){
-  const std::string dir=(std::filesystem::temp_directory_path()/("tube360-legacy-server-"+std::to_string(getpid()))).string()+"/";
+  const std::string dir=(std::filesystem::temp_directory_path()/("lmiptv360-legacy-server-"+std::to_string(getpid()))).string()+"/";
   std::filesystem::create_directories(dir);
   for(const char* legacy:{"off","auto","on","1"}){
     { std::ofstream out(dir+"settings.txt"); out<<"lang=pt\nserver="<<legacy<<"\ncols=3\nquality=480\n"; }

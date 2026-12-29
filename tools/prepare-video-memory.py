@@ -4,10 +4,10 @@ from pathlib import Path
 import sys
 
 root = Path(sys.argv[1])
-stamp = root / "tube360-video-memory-v2"
+stamp = root / "lmiptv360-video-memory-v2"
 if stamp.exists():
     sys.exit(0)
-previous = root / "tube360-video-memory-v1"
+previous = root / "lmiptv360-video-memory-v1"
 if previous.exists():
     path = root / "src/memory.c"
     text = path.read_text()

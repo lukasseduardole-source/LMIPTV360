@@ -29,7 +29,7 @@ int main() {
   CHECK(display::layout(1280, 720, 9).textSize == 2 && display::layout(1280, 720, -3).textSize == 0);
 
   // settings.txt
-  auto root = std::filesystem::temp_directory_path() / ("tube360-textsize-" + std::to_string(::getpid()));
+  auto root = std::filesystem::temp_directory_path() / ("lmiptv360-textsize-" + std::to_string(::getpid()));
   std::filesystem::create_directory(root);
   const std::string dir = root.string() + "/";
   auto write = [&](const char* text) { std::ofstream(dir + "settings.txt") << text; };

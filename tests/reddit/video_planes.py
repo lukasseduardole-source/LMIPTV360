@@ -71,7 +71,7 @@ int main() {
     std::puts("PASS video planes: aligned pitches and offsets, exact pixels and intact padding for 12 source sizes (854x468 included)");
 }
 '''
-with tempfile.TemporaryDirectory(prefix='tube360-video-planes-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-video-planes-') as tmp:
     base = Path(tmp)
     (base / 'test.cpp').write_text(test)
     subprocess.run(['c++', '-std=c++17', '-Wall', '-Werror', str(base / 'test.cpp'), '-o', str(base / 'test')], check=True)

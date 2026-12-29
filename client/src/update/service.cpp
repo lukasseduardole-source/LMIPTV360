@@ -12,41 +12,41 @@
 
 namespace updates {
 static std::unique_ptr<yt::Transport> transport(const std::atomic_bool* cancel) {
-#ifdef TUBE360_UPDATE_TEST_CONFIG
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
     return std::make_unique<TestTransport>(cancel);
 #else
     return yt::https(cancel);
 #endif
 }
 Service::Service(string directory):dir(std::move(directory)) {
-    bases={"https://raw.githubusercontent.com/revive360/tube360/rules/",
-           "https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/"};
-#ifdef TUBE360_UPDATE_TEST_CONFIG
-    bases={TUBE360_UPDATE_TEST_BASE};
-    event("TUBE360-DISPOSABLE-UPDATE-TEST");
+    bases={"https://raw.githubusercontent.com/revive360/lmiptv360/rules/",
+           "https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/"};
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
+    bases={LMIPTV360_UPDATE_TEST_BASE};
+    event("LMIPTV360-DISPOSABLE-UPDATE-TEST");
     event("TEST app started build="+std::to_string(buildId)+" version="+appVersion);
     autoUpdate=exists(dir+"update-auto.txt");
     if(autoUpdate){refresh=true;event("TEST file auto-update enabled build="+std::to_string(buildId));}
 #endif
     // Regras só chegam cifradas (v2) e só o build oficial tem a chave; sem ela valem as regras embutidas.
-#ifdef TUBE360_UPDATE_TEST_CONFIG
-    rulesBase=string(TUBE360_UPDATE_TEST_BASE)+"rules/v2/";
-#ifdef TUBE360_UPDATE_TEST_RULES_KEY
-    const string keyHex=TUBE360_UPDATE_TEST_RULES_KEY;
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
+    rulesBase=string(LMIPTV360_UPDATE_TEST_BASE)+"rules/v2/";
+#ifdef LMIPTV360_UPDATE_TEST_RULES_KEY
+    const string keyHex=LMIPTV360_UPDATE_TEST_RULES_KEY;
 #else
     const string keyHex;
 #endif
 #else
-    rulesBase="https://tube360.hypermind.space/rules/v2/";
+    rulesBase="https://lmiptv360.hypermind.space/rules/v2/";
 #endif
     unsigned char key[32];
-#ifdef TUBE360_UPDATE_TEST_CONFIG
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
     const bool keyed=parseRulesKey(keyHex,key);
 #else
     const bool keyed=buildRulesKey(key);
 #endif
     if(keyed)rulesKey.assign(reinterpret_cast<const char*>(key),sizeof(key));
-    else {rulesBase.clear();event("rules remotas desligadas: build sem TUBE360_RULES_KEY_HEX, valem as regras embutidas");}
+    else {rulesBase.clear();event("rules remotas desligadas: build sem LMIPTV360_RULES_KEY_HEX, valem as regras embutidas");}
     auto configured=read(dir+"updates-url.txt",2048);
     while(!configured.empty() && (configured.back()=='\n' || configured.back()=='\r'))configured.pop_back();
     if(!configured.empty() && configured.back()=='/' && updateUrl(configured))bases={configured};
@@ -124,7 +124,7 @@ void Service::install() {
     AppUpdate app(dir,publicKeyHex);
     if(!exists(app.executable())){st.state=State::ERROR;st.error="setup";publish(st);return;}
     // Um candidato já rejeitado não precisa ocupar uma quarta cópia no próximo download.
-    std::remove((dir+"tube360.failed.xex").c_str());
+    std::remove((dir+"lmiptv360.failed.xex").c_str());
     string part=app.pending()+".part",url=m.url;
     // Flag independente: B interrompe também uma requisição em curso, sem cancelar as futuras checagens.
     auto transfer=transport(&abortDownload);
@@ -171,20 +171,20 @@ void Service::work() {
         // Confirma antes de qualquer espera de rede: um GitHub lento não deve rejeitar um boot saudável.
         if(!confirmed) {
             if(!healthy){SDL_Delay(100);continue;}
-#if defined(TUBE360_UPDATE_TEST_CONFIG) && defined(TUBE360_UPDATE_TEST_FAIL_BOOT)
+#if defined(LMIPTV360_UPDATE_TEST_CONFIG) && defined(LMIPTV360_UPDATE_TEST_FAIL_BOOT)
             event("TEST boot confirmation intentionally withheld build="+std::to_string(buildId));
 #else
             AppUpdate app(dir,publicKeyHex,[&](const string& s){event(s);});
             if(app.confirm(buildId))event("boot confirmed build="+std::to_string(buildId));
 #endif
-#ifdef TUBE360_UPDATE_TEST_CONFIG
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
             event("TEST boot healthy build="+std::to_string(buildId));
 #endif
             confirmed=true;
         }
         if(download.exchange(false))install();
         if(refresh.exchange(false) || (home && now>=next)){check();next=SDL_GetTicks()+uint64_t(store->snapshot()->n("checkHours"))*3600000;}
-#ifdef TUBE360_UPDATE_TEST_CONFIG
+#ifdef LMIPTV360_UPDATE_TEST_CONFIG
         if(autoUpdate) {
             bool available=false;{std::lock_guard<std::mutex> l(mu);available=state.state==State::AVAILABLE;}
             if(available) {

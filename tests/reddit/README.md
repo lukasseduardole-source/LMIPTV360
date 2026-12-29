@@ -6,7 +6,7 @@ cache de produção ou requisição ao YouTube é necessária.
 
 ```bash
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j2 --target tube360 tube360-quality-fixture reddit-contract-test reddit-tls-probe player-state-test h264-cadence-test
+cmake --build client/build -j2 --target lmiptv360 lmiptv360-quality-fixture reddit-contract-test reddit-tls-probe player-state-test h264-cadence-test
 client/build/reddit-contract-test
 python3 tests/reddit/tls.py client/build/reddit-tls-probe
 python3 tests/reddit/ui.py .work/f32/ui
@@ -15,7 +15,7 @@ python3 tests/reddit/ui.py .work/f32/ui
 ## Adendo 6 — qualidade manual e Corona 480i/componente
 
 ```bash
-cmake --build client/build -j2 --target tube360 tube360-quality-fixture manual-quality-test display-layout-test
+cmake --build client/build -j2 --target lmiptv360 lmiptv360-quality-fixture manual-quality-test display-layout-test
 client/build/manual-quality-test .work/f32/item14/contracts
 client/build/display-layout-test client/src/yt
 python3 tests/reddit/manual_quality.py .work/f32/item14/manual .work/f32/media sources
@@ -175,11 +175,11 @@ Da raiz deste worktree, com o app atual fechado:
 ```bash
 F32_XBDM=<forcepush-360>/tools/xbdm.py
 F32_IP=192.168.1.50
-F32_REMOTE='HDD:\Games\Tube360 F32'
+F32_REMOTE='HDD:\Games\LMIPTV360 F32'
 mkdir -p .work/f32/console
 python3 "$F32_XBDM" "$F32_IP" mkdir "$F32_REMOTE"
-python3 "$F32_XBDM" "$F32_IP" put client/build-x360/tube360-launcher.xex "$F32_REMOTE\\default.xex"
-python3 "$F32_XBDM" "$F32_IP" put client/build-x360/tube360.xex "$F32_REMOTE\\tube360.xex"
+python3 "$F32_XBDM" "$F32_IP" put client/build-x360/lmiptv360-launcher.xex "$F32_REMOTE\\default.xex"
+python3 "$F32_XBDM" "$F32_IP" put client/build-x360/lmiptv360.xex "$F32_REMOTE\\lmiptv360.xex"
 printf 'lang=pt\nsound=tv\nvideo_mode=1080p30\n' > .work/f32/console/settings.txt
 python3 "$F32_XBDM" "$F32_IP" put .work/f32/console/settings.txt "$F32_REMOTE\\settings.txt"
 python3 "$F32_XBDM" "$F32_IP" run "$F32_REMOTE\\default.xex"
@@ -189,10 +189,10 @@ python3 "$F32_XBDM" "$F32_IP" shot .work/f32/console/missing-fonts
 1. Sem fontes: exigir tela em português com os quatro arquivos, instrução de cópia
    e B. Esperar 30 s: não deve retornar ao Aurora pelo watchdog. B deve sair.
    Baixar `startup.log` e `launcher.log` com `get`.
-2. Abrir `tube360.xex` diretamente, ainda sem fontes: mesma tela, sem depender do
+2. Abrir `lmiptv360.xex` diretamente, ainda sem fontes: mesma tela, sem depender do
    lançador. Capturar, B para sair. Repetir pt/en/es trocando só `lang=` no arquivo.
 3. Voltar ao Aurora (`run 'Usb0:\Aurora\Aurora.xex'`), enviar as quatro fontes e
-   remover `tube360.xex` temporariamente. O lançador deve informar que não conseguiu
+   remover `lmiptv360.xex` temporariamente. O lançador deve informar que não conseguiu
    abrir o app, mantendo a tela até B. Restaurar o XEX.
 4. Completar a pasta e abrir normalmente. Não deve aparecer tela de erro. Escolher
    um VOD público de mais de 2 minutos, perfil 1080p30, som TV. Com rede limitada
@@ -209,7 +209,7 @@ python3 "$F32_XBDM" "$F32_IP" shot .work/f32/console/missing-fonts
    e os prints para `.work/f32/console`. Procurar `motivo=`, `folga estavel`,
    `busca: segurando`, `busca: soltou`, sem regressão de posição ou áudio duplicado.
 8. Voltar ao Aurora e apagar **só** a pasta temporária e seus arquivos. A exclusão
-   da pasta usa `delete name="HDD:\Games\Tube360 F32" dir` pelo cliente XBDM do
+   da pasta usa `delete name="HDD:\Games\LMIPTV360 F32" dir` pelo cliente XBDM do
    coordenador, após conferir/arquivar a listagem. Não reiniciar o console.
 
 Arquivos:

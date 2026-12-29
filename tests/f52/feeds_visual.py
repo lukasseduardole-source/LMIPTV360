@@ -134,7 +134,7 @@ def run(name, signed=False, hide=False, keys='....D', expected='portrait', sd=Fa
     if nav:
         env['XT_NAV'] = nav_kind
     with (assets/'app.log').open('w') as log:
-        subprocess.run([str(work/'tube360-search-replay')], env=env, stdout=log,
+        subprocess.run([str(work/'lmiptv360-search-replay')], env=env, stdout=log,
                        stderr=subprocess.STDOUT, timeout=40, check=True)
     text = (assets/'app.log').read_text()
     assert f'captura conta: conectada={int(signed)}' in text, text[-3000:]

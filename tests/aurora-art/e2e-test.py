@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capa do Aurora no app de PC de verdade (offscreen, sem rede): numa árvore falsa de Aurora o app troca só placeholders de 2048 bytes
 por arte igual à commitada, a segunda execução não toca em nada, a espera inicial e o no-aurora-art.txt seguram a gravação, e a
-saída do app não demora por causa da thread. Uso: tests/aurora-art/e2e-test.py   (precisa de client/build/tube360; pasta temporária pelo TMPDIR)"""
+saída do app não demora por causa da thread. Uso: tests/aurora-art/e2e-test.py   (precisa de client/build/lmiptv360; pasta temporária pelo TMPDIR)"""
 from pathlib import Path
 import os
 import shutil
@@ -11,7 +11,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-BINARY = ROOT / 'client/build/tube360'
+BINARY = ROOT / 'client/build/lmiptv360'
 ART = ROOT / 'art/aurora'
 KINDS = ['GC58545542.asset', 'BK58545542.asset', 'GL58545542.asset']
 PLACEHOLDER = b'RXEA\x00\x00\x00\x01' + bytes(2040)  # o placeholder do Aurora: os 27 medidos no console do Pedro (2026-12-06) são estes bytes

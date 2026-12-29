@@ -7,7 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <sys/socket.h>
-extern "C" int tube360_test_socket(int,int,int);
+extern "C" int lmiptv360_test_socket(int,int,int);
 extern "C" const XsdkNetworkLimits xsdk_network_limits={32,8,63,16};
 static const char* mode;
 static int starts,closes,lastError;
@@ -31,7 +31,7 @@ extern "C" int32_t NetDll_setsockopt(uint32_t,int32_t,int32_t,int32_t,const void
     return -1;
 }
 int main(int argc,char** argv){
-    assert(argc==2);mode=argv[1];int fd=tube360_test_socket(AF_INET,SOCK_STREAM,0);
+    assert(argc==2);mode=argv[1];int fd=lmiptv360_test_socket(AF_INET,SOCK_STREAM,0);
     bool deny=!std::strcmp(mode,"denied"),startup=!std::strcmp(mode,"startup-denied"),wsa=!std::strcmp(mode,"wsa-failed");
     assert((fd<0)==(deny||startup||wsa));
     if(deny)assert(errno==EACCES && closes==1);

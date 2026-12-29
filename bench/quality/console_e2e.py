@@ -133,7 +133,7 @@ def run(name, height, seconds=5.5, preference='original', speaker=False, **confi
     env.update(config)
     try:
         with (work/(name+'.log')).open('w') as log:
-            subprocess.run([str(work/'tube360-replay')], env=env, cwd=ROOT, stdout=log, stderr=log,
+            subprocess.run([str(work/'lmiptv360-replay')], env=env, cwd=ROOT, stdout=log, stderr=log,
                 check=True, timeout=seconds+30)
     finally:
         if nest:

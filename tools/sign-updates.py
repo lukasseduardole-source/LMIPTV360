@@ -25,8 +25,8 @@ def public_url(url):
             or parsed.fragment or any(c in url for c in ('%', '\\', '/./', '/../'))):
         return False
     return any(url.startswith(prefix) for owner in ('revive360', 'PedroHenrique0713')
-               for prefix in (f'https://raw.githubusercontent.com/{owner}/tube360/',
-                              f'https://github.com/{owner}/tube360/releases/'))
+               for prefix in (f'https://raw.githubusercontent.com/{owner}/lmiptv360/',
+                              f'https://github.com/{owner}/lmiptv360/releases/'))
 
 
 def test_url(url):
@@ -72,7 +72,7 @@ def rules_compat(data, min_app):
         doc = json.loads(data)
     except ValueError:
         return None
-    if not isinstance(doc, dict) or doc.get('kind') != 'tube360-rules':
+    if not isinstance(doc, dict) or doc.get('kind') != 'lmiptv360-rules':
         return None
     found = [(sec, key, ver) for (sec, key), ver in NEW_RULE_KEYS.items() if isinstance(doc.get(sec), dict) and key in doc[sec]]
     if not found:
@@ -87,7 +87,7 @@ def rules_compat(data, min_app):
     return None
 
 
-RULES_KEY_DEFAULT = Path.home() / '.config/tube360/rules-v2.key'
+RULES_KEY_DEFAULT = Path.home() / '.config/lmiptv360/rules-v2.key'
 RULES_MAGIC = b'T3R2'
 
 
@@ -163,7 +163,7 @@ def read_rules_key(path):
 
 def ed25519_sign(key, data):
     # pkeyutl exige arquivo regular para Ed25519.
-    with tempfile.TemporaryDirectory(prefix='tube360-sign-') as folder:
+    with tempfile.TemporaryDirectory(prefix='lmiptv360-sign-') as folder:
         input_file = Path(folder) / 'document'
         input_file.write_bytes(data)
         sig = run('openssl', 'pkeyutl', '-sign', '-rawin', '-inkey', str(key), '-in', str(input_file))
@@ -184,11 +184,11 @@ def main():
     v2 = sub.add_parser('rules-v2', formatter_class=argparse.RawDescriptionHelpFormatter,
         help='Assina o rules.json e grava rules.v2.bin (assinatura Ed25519 + cifra XChaCha20-Poly1305)',
         description="""Assina o rules.json como o subcomando sign (mesma trava --min-app) e grava <saida>/rules.v2.bin: o par
-rules.json + rules.json.sig cifrado com a chave simétrica das regras v2. Publique o arquivo em https://tube360.hypermind.space/rules/v2/rules.v2.bin.
+rules.json + rules.json.sig cifrado com a chave simétrica das regras v2. Publique o arquivo em https://lmiptv360.hypermind.space/rules/v2/rules.v2.bin.
 
-A chave (32 bytes, 64 dígitos hexadecimais) é lida de --rules-key (padrão ~/.config/tube360/rules-v2.key); sem ela o comando recusa rodar.
-Para criar a chave UMA vez (a mesma vai para o secret TUBE360_RULES_KEY_HEX do CI; trocá-la deixa de fora os apps já instalados):
-  mkdir -p ~/.config/tube360 && umask 077 && python3 -c "import os; print(os.urandom(32).hex())" > ~/.config/tube360/rules-v2.key""")
+A chave (32 bytes, 64 dígitos hexadecimais) é lida de --rules-key (padrão ~/.config/lmiptv360/rules-v2.key); sem ela o comando recusa rodar.
+Para criar a chave UMA vez (a mesma vai para o secret LMIPTV360_RULES_KEY_HEX do CI; trocá-la deixa de fora os apps já instalados):
+  mkdir -p ~/.config/lmiptv360 && umask 077 && python3 -c "import os; print(os.urandom(32).hex())" > ~/.config/lmiptv360/rules-v2.key""")
     v2.add_argument('file', type=Path)
     v2.add_argument('--min-app', help='Igual a sign: versão mais antiga do app que deve aceitar estas regras')
     v2.add_argument('--rules-key', type=Path, default=RULES_KEY_DEFAULT, help='Arquivo com a chave hexadecimal (padrão %(default)s)')
@@ -232,7 +232,7 @@ Para criar a chave UMA vez (a mesma vai para o secret TUBE360_RULES_KEY_HEX do C
         for note in (a.notes_en, a.notes_pt):
             if not 1 <= len(note.encode()) <= 1200 or any(ord(c) < 32 or ord(c) == 127 for c in note):
                 p.error('notas devem ter 1–1200 bytes sem controles')
-        data = (json.dumps(dict(schema=1, kind='tube360-app', build=a.build,
+        data = (json.dumps(dict(schema=1, kind='lmiptv360-app', build=a.build,
             version=a.version, url=a.url, size=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
             notes=dict(en=a.notes_en, pt=a.notes_pt)), ensure_ascii=False, indent=2)+'\n').encode()
         target = a.output

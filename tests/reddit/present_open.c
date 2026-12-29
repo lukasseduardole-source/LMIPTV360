@@ -11,13 +11,13 @@
 static int count,freed,installed,closed,trace_done,letterbox;
 static NTSTATUS shown;
 static int simulation_failure,simulation_interlaced;
-int tube360_board_sim_step(unsigned stage){assert(stage==0);return simulation_failure;}
-int tube360_board_sim_display_ok(int native){(void)native;return !simulation_interlaced;}
-int tube360_native_video(void){return 0;}
-XsdkDisplayMode tube360_display_mode(XsdkDisplayMode mode){(void)mode;return XSDK_DISPLAY_720P;}
+int lmiptv360_board_sim_step(unsigned stage){assert(stage==0);return simulation_failure;}
+int lmiptv360_board_sim_display_ok(int native){(void)native;return !simulation_interlaced;}
+int lmiptv360_native_video(void){return 0;}
+XsdkDisplayMode lmiptv360_display_mode(XsdkDisplayMode mode){(void)mode;return XSDK_DISPLAY_720P;}
 void boot_event(const char* phase,const char* step,const char* fmt,...){printf("%s %s ",phase,step);va_list a;va_start(a,fmt);vprintf(fmt,a);va_end(a);puts("");}
 void fixture_barrier(void){}
-void tube360_display_boot_done(void){trace_done=1;}
+void lmiptv360_display_boot_done(void){trace_done=1;}
 void xsdk_splash_end(void){}
 void xsdk_splash_free(void){}
 bool xsdk_splash_hand_over(uint32_t* w,uint32_t* h){(void)w;(void)h;return false;}

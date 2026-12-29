@@ -69,14 +69,14 @@ int main(int argc, char** argv) {
     int retries = 0;
     for (int i = 0; i < s->steps; ++i) {
         width = s->step[i].width; height = s->step[i].height;
-        int got = tube360_set_output(s->step[i].request);
+        int got = lmiptv360_set_output(s->step[i].request);
         // Com OUTPUT_SWITCH_RULES_ONLY o teste não confere a extensão esperada: só as regras do xsdk (largura do resolve) pegam a queda,
         // como no console, que não sabia que 848 estava "errado" até o resolve recusar.
-        if (getenv("OUTPUT_SWITCH_RULES_ONLY")) { width = tube360_display_width; height = tube360_display_height; }
-        assert(got == (int)height && tube360_display_width == width && tube360_display_height == height);
+        if (getenv("OUTPUT_SWITCH_RULES_ONLY")) { width = lmiptv360_display_width; height = lmiptv360_display_height; }
+        assert(got == (int)height && lmiptv360_display_width == width && lmiptv360_display_height == height);
         // Saída fixa: caminho safe, ou painel SD (kernel) — só tela HD no native deixa o app trocar a saída.
-        assert(tube360_output_fixed() == (!s->native || s->dashboard.display_height <= 576));
-        float aspect = tube360_output_aspect();
+        assert(lmiptv360_output_fixed() == (!s->native || s->dashboard.display_height <= 576));
+        float aspect = lmiptv360_output_aspect();
         assert(getenv("OUTPUT_SWITCH_RULES_ONLY") || aspect == s->step[i].aspect);
         VkSurfaceKHR surface = make_surface(&instance);
         VkSurfaceCapabilitiesKHR caps; assert(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(0, surface, &caps) == VK_SUCCESS);
@@ -90,7 +90,7 @@ int main(int argc, char** argv) {
             gpu_registers[0x1961] = s->shift_width << 16 | s->viewport_height; // o kernel muda o viewport antes de o display abrir
             VkResult first = vkCreateSwapchainKHR(0, &info, 0, &chain);
             assert(first == VK_ERROR_OUT_OF_DATE_KHR && "the swapchain must ask for a new surface instead of failing the start");
-            assert(tube360_display_width == s->retry_width && tube360_display_height == s->retry_height);
+            assert(lmiptv360_display_width == s->retry_width && lmiptv360_display_height == s->retry_height);
             // o display já foi fechado e os dois buffers devolvidos (no stub, a última devolução zera allocs: ver sd_swapchain.c)
             assert(interrupts == removed && live == 0 && allocs == 0);
             allocs = 0; trace_done = 0; retries++;

@@ -6,15 +6,15 @@ const out = 'site/.work/f51';
 fs.mkdirSync(out, { recursive: true });
 const snapshot = JSON.parse(fs.readFileSync('site/src/github.json'));
 const baseline = fs.existsSync(`${out}/baseline-browser.json`) ? JSON.parse(fs.readFileSync(`${out}/baseline-browser.json`)) : [];
-const ready = page => page.waitForFunction(() => document.documentElement.dataset.tube360Ready === 'true');
+const ready = page => page.waitForFunction(() => document.documentElement.dataset.lmiptv360Ready === 'true');
 const settled = page => page.waitForFunction(() => document.querySelector('#community').dataset.communityReady === 'true' && !document.querySelector('[data-community-downloads]').dataset.animating);
 const reveal = async page => {
   await page.locator('#community').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   await settled(page);
 };
 const expire = async page => page.evaluate(() => {
-  const cache = JSON.parse(sessionStorage.getItem('tube360.github.v2'));
-  cache.fetchedAt = 0; sessionStorage.setItem('tube360.github.v2', JSON.stringify(cache));
+  const cache = JSON.parse(sessionStorage.getItem('lmiptv360.github.v2'));
+  cache.fetchedAt = 0; sessionStorage.setItem('lmiptv360.github.v2', JSON.stringify(cache));
   document.dispatchEvent(new Event('visibilitychange'));
 });
 
@@ -43,7 +43,7 @@ const expire = async page => page.evaluate(() => {
       assert.equal(block.bars.length, snapshot.version_downloads.length);
       assert.deepEqual(block.bars.map(row => row.count), snapshot.version_downloads.map(row => row.downloads.toLocaleString(lang)));
       assert.ok(block.cta.x >= 0 && block.cta.right <= width && block.cta.height >= 44);
-      assert.equal(await page.locator('.community-cta').getAttribute('href'), 'https://github.com/revive360/tube360');
+      assert.equal(await page.locator('.community-cta').getAttribute('href'), 'https://github.com/revive360/lmiptv360');
       await page.screenshot({ path: `${out}/${lang}-${width}-community-viewport.png` });
       await page.locator('#community').screenshot({ path: `${out}/${lang}-${width}-community.png` });
       if (snapshot.version_downloads.length > 3) {
@@ -113,10 +113,10 @@ const expire = async page => page.evaluate(() => {
     assert.equal(await page.locator('[data-community-downloads]').textContent(), '1.234');
     assert.equal(await page.locator('[data-community-downloads]').getAttribute('aria-label'), '1.234 downloads');
     assert.equal(await page.locator('.odometer-reel').count(), 0);
-    const goodCache = await page.evaluate(() => JSON.parse(sessionStorage.getItem('tube360.github.v2')));
+    const goodCache = await page.evaluate(() => JSON.parse(sessionStorage.getItem('lmiptv360.github.v2')));
     blocked = true; await expire(page); await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('[data-community-downloads]').textContent(), '1.234');
-    assert.equal(await page.evaluate(() => JSON.parse(sessionStorage.getItem('tube360.github.v2')).verifiedAt), goodCache.verifiedAt);
+    assert.equal(await page.evaluate(() => JSON.parse(sessionStorage.getItem('lmiptv360.github.v2')).verifiedAt), goodCache.verifiedAt);
     const beforeLanguage = requests; await page.goto(root); await ready(page); await reveal(page);
     assert.equal(requests, beforeLanguage, 'EN/PT session cache caused another fetch');
     assert.equal(await page.locator('[data-community-downloads]').textContent(), '1,234');

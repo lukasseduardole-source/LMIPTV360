@@ -7,14 +7,14 @@
 [  1%] Linking C static library libeverest.a
 [  1%] Built target p256m
 [  1%] Built target everest
-[  1%] Building C object yt/CMakeFiles/tube360-boot.dir/__/boot_log.c.o
+[  1%] Building C object yt/CMakeFiles/lmiptv360-boot.dir/__/boot_log.c.o
 [  1%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aes.c.o
-[  1%] Building C object yt/CMakeFiles/tube360-boot.dir/__/boot_early.c.o
-[  1%] Building CXX object yt/CMakeFiles/tube360-boot.dir/__/boot_platform.cpp.o
-[  2%] Building C object yt/CMakeFiles/tube360-boot.dir/__/video_policy.c.o
-[  2%] Building C object yt/CMakeFiles/tube360-boot.dir/__/board_sim.c.o
-[  2%] Linking CXX static library libtube360-boot.a
-[  2%] Built target tube360-boot
+[  1%] Building C object yt/CMakeFiles/lmiptv360-boot.dir/__/boot_early.c.o
+[  1%] Building CXX object yt/CMakeFiles/lmiptv360-boot.dir/__/boot_platform.cpp.o
+[  2%] Building C object yt/CMakeFiles/lmiptv360-boot.dir/__/video_policy.c.o
+[  2%] Building C object yt/CMakeFiles/lmiptv360-boot.dir/__/board_sim.c.o
+[  2%] Linking CXX static library liblmiptv360-boot.a
+[  2%] Built target lmiptv360-boot
 [  2%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aesni.c.o
 [  3%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aesce.c.o
 [  3%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aria.c.o
@@ -98,7 +98,7 @@
 [ 26%] Linking C static library libmbedcrypto.a
 [ 26%] Built target mbedcrypto
 [ 26%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/pkcs7.c.o
-[ 28%] Building CXX object yt/CMakeFiles/tube360-update-core.dir/__/update/common.cpp.o
+[ 28%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir/__/update/common.cpp.o
 [ 29%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509.c.o
 [ 29%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509_create.c.o
 [ 29%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509_crl.c.o
@@ -109,7 +109,7 @@
 [ 30%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509write_csr.c.o
 [ 31%] Linking C static library libmbedx509.a
 [ 31%] Built target mbedx509
-[ 31%] Building CXX object yt/CMakeFiles/tube360-update-core.dir/__/update/app.cpp.o
+[ 31%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir/__/update/app.cpp.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/debug.c.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/mps_reader.c.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/mps_trace.c.o
@@ -120,16 +120,16 @@
 [ 34%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_cookie.c.o
 [ 34%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_debug_helpers_generated.c.o
 [ 34%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_msg.c.o
-[ 34%] Building C object yt/CMakeFiles/tube360-update-core.dir/__/__/third_party/monocypher/monocypher.c.o
+[ 34%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir/__/__/third_party/monocypher/monocypher.c.o
 [ 34%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_ticket.c.o
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls.c.o
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls12_client.c.o
-[ 35%] Building C object yt/CMakeFiles/tube360-update-core.dir/__/__/third_party/monocypher/monocypher-ed25519.c.o
+[ 35%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir/__/__/third_party/monocypher/monocypher-ed25519.c.o
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls12_server.c.o
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_keys.c.o
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_server.c.o
-[ 36%] Linking CXX static library libtube360-update-core.a
-[ 36%] Built target tube360-update-core
+[ 36%] Linking CXX static library liblmiptv360-update-core.a
+[ 36%] Built target lmiptv360-update-core
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_client.c.o
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_generic.c.o
 [ 37%] Linking C static library libmbedtls.a
@@ -331,16 +331,16 @@
 [ 95%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/curlx/winapi.c.o
 [ 95%] Linking C static library libcurl.a
 [ 95%] Built target libcurl_static
-[ 95%] Building CXX object yt/CMakeFiles/tube360-yt.dir/https.cpp.o
-[ 95%] Building CXX object yt/CMakeFiles/tube360-yt.dir/client.cpp.o
-[ 95%] Building CXX object yt/CMakeFiles/tube360-yt.dir/console_account.cpp.o
-[ 96%] Building CXX object yt/CMakeFiles/tube360-yt.dir/account_transport.cpp.o
-[ 96%] Building CXX object yt/CMakeFiles/tube360-yt.dir/cast.cpp.o
-[ 96%] Building CXX object yt/CMakeFiles/tube360-yt.dir/__/update/rules.cpp.o
-[ 96%] Linking CXX static library libtube360-yt.a
-[ 96%] Built target tube360-yt
+[ 95%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/https.cpp.o
+[ 95%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/client.cpp.o
+[ 95%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/console_account.cpp.o
+[ 96%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/account_transport.cpp.o
+[ 96%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/cast.cpp.o
+[ 96%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/__/update/rules.cpp.o
+[ 96%] Linking CXX static library liblmiptv360-yt.a
+[ 96%] Built target lmiptv360-yt
 [ 96%] Generating video.frag.h
-[ 96%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/discovery.cpp.o
+[ 96%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/discovery.cpp.o
 <repo>/client/shaders/video.frag
 [ 96%] Generating image.frag.h
 <repo>/client/shaders/image.frag
@@ -352,19 +352,19 @@
 <repo>/client/shaders/text.frag
 [ 97%] Generating ui.vert.h
 <repo>/client/shaders/ui.vert
-[ 97%] Building CXX object CMakeFiles/tube360-main.dir/src/main.cpp.o
-[ 98%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/lounge.cpp.o
-[ 98%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/receiver.cpp.o
-[ 98%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/stream.cpp.o
-[ 98%] Linking CXX static library libtube360-cast.a
-[ 98%] Built target tube360-cast
-[ 98%] Building CXX object CMakeFiles/tube360-update.dir/src/update/service.cpp.o
-[ 98%] Linking CXX static library libtube360-update.a
-[ 98%] Built target tube360-update
-[ 98%] Built target tube360-main
-[100%] Building CXX object CMakeFiles/tube360-quality-fixture.dir<repo>/bench/quality/fixture_transport.cpp.o
-[100%] Linking CXX executable tube360-quality-fixture
-[100%] Built target tube360-quality-fixture
+[ 97%] Building CXX object CMakeFiles/lmiptv360-main.dir/src/main.cpp.o
+[ 98%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/lounge.cpp.o
+[ 98%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/receiver.cpp.o
+[ 98%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/stream.cpp.o
+[ 98%] Linking CXX static library liblmiptv360-cast.a
+[ 98%] Built target lmiptv360-cast
+[ 98%] Building CXX object CMakeFiles/lmiptv360-update.dir/src/update/service.cpp.o
+[ 98%] Linking CXX static library liblmiptv360-update.a
+[ 98%] Built target lmiptv360-update
+[ 98%] Built target lmiptv360-main
+[100%] Building CXX object CMakeFiles/lmiptv360-quality-fixture.dir<repo>/bench/quality/fixture_transport.cpp.o
+[100%] Linking CXX executable lmiptv360-quality-fixture
+[100%] Built target lmiptv360-quality-fixture
 <repo>/.work/src/mbedtls-3.6.8.tar.bz2: OK
 <repo>/.work/src/curl-xenon.tar.gz: OK
 CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (cmake_minimum_required):
@@ -395,7 +395,7 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [  1%] Building C object yt/tls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.o
 [  2%] Linking C static library libeverest.a
 [  2%] Built target p256m
-[  3%] Built target tube360-boot
+[  3%] Built target lmiptv360-boot
 [  3%] Built target everest
 [  5%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aesni.c.o
 [  5%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/aes.c.o
@@ -480,7 +480,7 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 28%] Building C object yt/tls/library/CMakeFiles/mbedcrypto.dir/version_features.c.o
 [ 28%] Linking C static library libmbedcrypto.a
 [ 28%] Built target mbedcrypto
-[ 30%] Building CXX object yt/CMakeFiles/tube360-update-core.dir/__/update/common.cpp.o
+[ 30%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir/__/update/common.cpp.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/pkcs7.c.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509.c.o
 [ 31%] Building C object yt/tls/library/CMakeFiles/mbedx509.dir/x509_create.c.o
@@ -501,18 +501,18 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 35%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_client.c.o
 [ 36%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_cookie.c.o
 [ 36%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_debug_helpers_generated.c.o
-[ 36%] Building CXX object yt/CMakeFiles/tube360-update-core.dir/__/update/app.cpp.o
+[ 36%] Building CXX object yt/CMakeFiles/lmiptv360-update-core.dir/__/update/app.cpp.o
 [ 36%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_msg.c.o
 [ 36%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_ticket.c.o
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls.c.o
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls12_client.c.o
-[ 37%] Building C object yt/CMakeFiles/tube360-update-core.dir/__/__/third_party/monocypher/monocypher.c.o
+[ 37%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir/__/__/third_party/monocypher/monocypher.c.o
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls12_server.c.o
 [ 37%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_keys.c.o
 [ 38%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_server.c.o
 [ 38%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_client.c.o
 [ 38%] Building C object yt/tls/library/CMakeFiles/mbedtls.dir/ssl_tls13_generic.c.o
-[ 38%] Building C object yt/CMakeFiles/tube360-update-core.dir/__/__/third_party/monocypher/monocypher-ed25519.c.o
+[ 38%] Building C object yt/CMakeFiles/lmiptv360-update-core.dir/__/__/third_party/monocypher/monocypher-ed25519.c.o
 [ 38%] Linking C static library libmbedtls.a
 [ 38%] Built target mbedtls
 [ 38%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/altsvc.c.o
@@ -524,8 +524,8 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-h2-proxy.c.o
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-haproxy.c.o
 [ 41%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-https-connect.c.o
-[ 42%] Linking CXX static library libtube360-update-core.a
-[ 42%] Built target tube360-update-core
+[ 42%] Linking CXX static library liblmiptv360-update-core.a
+[ 42%] Built target lmiptv360-update-core
 [ 42%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-ip-happy.c.o
 [ 43%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-recvbuf.c.o
 [ 43%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/cf-setup.c.o
@@ -714,20 +714,20 @@ CMake Deprecation Warning at <repo>/.work/src/mbedtls-3.6.8/CMakeLists.txt:21 (c
 [ 97%] Building C object yt/curl/lib/CMakeFiles/libcurl_static.dir/curlx/winapi.c.o
 [ 98%] Linking C static library libcurl.a
 [ 98%] Built target libcurl_static
-[ 98%] Building CXX object yt/CMakeFiles/tube360-yt.dir/https.cpp.o
-[ 98%] Building CXX object yt/CMakeFiles/tube360-yt.dir/client.cpp.o
-[ 98%] Building CXX object yt/CMakeFiles/tube360-yt.dir/console_account.cpp.o
-[100%] Building CXX object yt/CMakeFiles/tube360-yt.dir/account_transport.cpp.o
-[100%] Building CXX object yt/CMakeFiles/tube360-yt.dir/cast.cpp.o
-[100%] Building CXX object yt/CMakeFiles/tube360-yt.dir/__/update/rules.cpp.o
-[100%] Linking CXX static library libtube360-yt.a
-[100%] Built target tube360-yt
-[100%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/discovery.cpp.o
-[101%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/lounge.cpp.o
-[101%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/receiver.cpp.o
-[101%] Building CXX object CMakeFiles/tube360-cast.dir/src/cast/stream.cpp.o
-[101%] Linking CXX static library libtube360-cast.a
-[101%] Built target tube360-cast
+[ 98%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/https.cpp.o
+[ 98%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/client.cpp.o
+[ 98%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/console_account.cpp.o
+[100%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/account_transport.cpp.o
+[100%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/cast.cpp.o
+[100%] Building CXX object yt/CMakeFiles/lmiptv360-yt.dir/__/update/rules.cpp.o
+[100%] Linking CXX static library liblmiptv360-yt.a
+[100%] Built target lmiptv360-yt
+[100%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/discovery.cpp.o
+[101%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/lounge.cpp.o
+[101%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/receiver.cpp.o
+[101%] Building CXX object CMakeFiles/lmiptv360-cast.dir/src/cast/stream.cpp.o
+[101%] Linking CXX static library liblmiptv360-cast.a
+[101%] Built target lmiptv360-cast
 [101%] Building CXX object CMakeFiles/player-state-test.dir<repo>/bench/quality/player_state.cpp.o
 [101%] Linking CXX executable player-state-test
 [101%] Built target player-state-test
@@ -736,13 +736,13 @@ Linking CXX executable h264-cadence-test
 Built target h264-cadence-test
 [  1%] Built target p256m
 [  2%] Built target everest
-[  3%] Built target tube360-boot
+[  3%] Built target lmiptv360-boot
 [ 28%] Built target mbedcrypto
-[ 31%] Built target tube360-update-core
+[ 31%] Built target lmiptv360-update-core
 [ 35%] Built target mbedx509
 [ 40%] Built target mbedtls
 [ 98%] Built target libcurl_static
-[100%] Built target tube360-yt
+[100%] Built target lmiptv360-yt
 [100%] Building CXX object CMakeFiles/manual-quality-test.dir<repo>/tests/reddit/manual_quality.cpp.o
 [100%] Linking CXX executable manual-quality-test
 [100%] Built target manual-quality-test

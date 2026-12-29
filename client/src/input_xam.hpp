@@ -46,7 +46,7 @@ constexpr bool isPadVk(uint16_t vk) { return (vk & 0xFF00) == 0x5800; }
 // Botões do mapa do app, na MESMA ordem do enum de Input em main.cpp (main.cpp confere com static_assert).
 enum Btn { UP, DOWN, LEFT, RIGHT, A, B, X, Y, START, BACK, LB, RB, LT, RT, NONE = -1 };
 
-// Teclas do Media Remote que não são botão do controle. Os códigos vêm do tube360.log anexado à issue #13 (arek0041-debug, 0.4.5 num console com o remote): Play
+// Teclas do Media Remote que não são botão do controle. Os códigos vêm do lmiptv360.log anexado à issue #13 (arek0041-debug, 0.4.5 num console com o remote): Play
 // e Pause chegam como tecla de teclado (VK_PLAY, VK_PAUSE), o volume como VK_VOLUME_*, os dígitos como 0x30 a 0x39; Stop, avançar, voltar, próximo, anterior,
 // Info, Title e Display chegam na faixa 0x58xx dos botões do controle, mas com códigos que nenhum controle manda (por isso valem como remote mesmo com o SDL
 // vendo o controle). Todas mandam KEYDOWN, REPEAT (se segurar) e KEYUP.

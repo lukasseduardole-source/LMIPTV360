@@ -10,8 +10,8 @@
 static int native,gpu_allocs,physical_allocs,cache_ops,sync_ops;
 void fixture_cache(uintptr_t address){(void)address;++cache_ops;}
 void fixture_sync(void){++sync_ops;}
-uint32_t tube360_display_width=1280,tube360_display_height=720;
-int tube360_native_video(void){return native;}
+uint32_t lmiptv360_display_width=1280,lmiptv360_display_height=720;
+int lmiptv360_native_video(void){return native;}
 void xsdk_log_write(const char* fmt,...){(void)fmt;}
 void* v4x_host_alloc(const VkAllocationCallbacks* a,size_t size,VkSystemAllocationScope scope){(void)a;(void)scope;return calloc(1,size);}
 void v4x_host_free(const VkAllocationCallbacks* a,void* p){(void)a;free(p);}

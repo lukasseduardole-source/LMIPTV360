@@ -24,7 +24,7 @@ folder = a.directory.resolve()
 spec = importlib.util.spec_from_file_location('console_kit', ROOT / 'tests/update/console-kit.py')
 kit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kit)
-base = re.search(r'TUBE360_UPDATE_TEST_BASE "([^"]+)"', (folder / 'test-config.hpp').read_text())[1]
+base = re.search(r'LMIPTV360_UPDATE_TEST_BASE "([^"]+)"', (folder / 'test-config.hpp').read_text())[1]
 server = ThreadingHTTPServer(('127.0.0.1', urlsplit(base).port), partial(kit.Handler, root=folder, delay=0.02))
 server.daemon_threads = True
 thread = threading.Thread(target=server.serve_forever)
@@ -57,7 +57,7 @@ try:
         if lang == 'ar':  # sem a fonte Noto o texto árabe não desenha e a captura não prova nada
             for font in (ROOT / 'client/assets').glob('noto-sans-arabic-*.ttf'):
                 shutil.copyfile(font, assets / font.name)
-        for filename in ('update-app-state.json', 'tube360.next.xex', 'tube360.next.xex.part'):
+        for filename in ('update-app-state.json', 'lmiptv360.next.xex', 'lmiptv360.next.xex.part'):
             (assets / filename).unlink(missing_ok=True)
         (assets / 'update-auto.txt').unlink(missing_ok=True)
         if name == 'auto-file-pt':
@@ -69,7 +69,7 @@ try:
                'XT_SHOT': str(folder / (name + '.ppm')), 'XT_SHOT_MS': str(shot_ms),
                'XT_SHOT_FRAME': '100000000', 'XT_KEYS': keys, 'XT_KEYS_MS': '100'}
         with (folder / (name + '.log')).open('w') as log:
-            subprocess.run([str(folder / 'tube360-ui')], env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=25)
+            subprocess.run([str(folder / 'lmiptv360-ui')], env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=25)
         # O 2º A só baixa se o painel já estiver em "disponível": confere no log do serviço, não só na imagem.
         expected = {'downloading-pt': ['download inicio'], 'ready-pt': ['download inicio', 'staged build='],
                     'cancelled-pt': ['download inicio', 'download cancelado'], 'error-pt': ['download inicio', 'download fim erro=']}

@@ -6,8 +6,8 @@
 #include <iterator>
 #include <string>
 static CURLcode migrationPerform(CURL* handle) {
-    const char* port=std::getenv("TUBE360_MIGRATION_PORT");
-    const char* file=std::getenv("TUBE360_MIGRATION_CA");
+    const char* port=std::getenv("LMIPTV360_MIGRATION_PORT");
+    const char* file=std::getenv("LMIPTV360_MIGRATION_CA");
     if(!port || !file)return CURLE_FAILED_INIT;
     std::ifstream input(file);
     std::string ca((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());

@@ -1,5 +1,5 @@
 log: game:\cpu-floor.log
-log: named after \Device\Harddisk0\Partition1\Apps\Tube360-F30-CPU\cpu-floor.xex
+log: named after \Device\Harddisk0\Partition1\Apps\LMIPTV360-F30-CPU\cpu-floor.xex
 log: no net_log.txt beside the .xex, so not over the network
 F30 START schema=1 platform=xbox ffmpeg=7.1.5 threads=6 repeats=3 audit=1
 F30 CONFIG --prefix=<repo>/bench/cpu-floor/.work/app-build/.work/ffmpeg-xbox --disable-autodetect --disable-everything --enable-static --disable-shared --disable-gpl --disable-version3 --disable-nonfree --disable-network --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-swscale --disable-postproc --enable-pthreads --enable-decoder='h264,aac,opus' --enable-parser='h264,aac,opus' --enable-demuxer='mov,m

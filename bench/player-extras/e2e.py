@@ -45,7 +45,7 @@ def run(name, keys='', seconds=6, lang='pt', at=0, speaker=False, height=720, la
     start=time.monotonic()
     try:
         with (WORK/(name+'.log')).open('w') as log:
-            subprocess.run([str(ROOT/'client/build/tube360-extras-fixture')], cwd=ROOT, env=env,
+            subprocess.run([str(ROOT/'client/build/lmiptv360-extras-fixture')], cwd=ROOT, env=env,
                            stdout=log, stderr=log, timeout=seconds+30, check=True)
     finally:
         if nest:

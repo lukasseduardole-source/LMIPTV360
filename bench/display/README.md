@@ -25,7 +25,7 @@ O PC usa janela 640×480 ao selecionar 480.
 
 ```sh
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j3 --target tube360 display-layout-test yt-contract-test
+cmake --build client/build -j3 --target lmiptv360 display-layout-test yt-contract-test
 client/build/display-layout-test client/src/yt
 client/build/yt-contract-test client/src/yt/fixtures/bench-standalone
 python3 client/src/yt/bench/catalog/prepare-replay.py .work/f22/replay

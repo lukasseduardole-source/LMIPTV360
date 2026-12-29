@@ -13,7 +13,7 @@ const output = process.env.REVIEW_OUT || 'site/.work/adendo-1/after';
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.route('https://api.github.com/**',r=>r.fulfill({status:403,json:{}}));
    await page.goto(root+(lang==='en'?'/':'/pt-br/'));
-   await page.waitForFunction(()=>document.documentElement.dataset.tube360Ready==='true');await page.evaluate(()=>document.fonts.ready);
+   await page.waitForFunction(()=>document.documentElement.dataset.lmiptv360Ready==='true');await page.evaluate(()=>document.fonts.ready);
    const prefix=path.join(output,`${lang}-${width}`);
    await page.screenshot({path:prefix+'-top.png'});
    for (const section of await page.locator('main > section').all()) {

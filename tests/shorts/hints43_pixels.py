@@ -2,7 +2,7 @@
 """Dicas do Short em 640x480 (4:3) medidas no PIXEL, não no log: o Short de barras coloridas (testsrc2 9:16) da bancada f22 de tests/aspect,
 e a borda do Short perto das dicas não pode escurecer (o fundo das dicas cobria 4 px dela enquanto o log dizia "fundo 230 de 254 livres").
 Também confere que as dicas aparecem (texto claro do lado de fora). Sem rede nem conta: transporte gravado, offscreen, sem som.
-Uso: hints43_pixels.py <tube360-replay> <pasta f22 com replay-916 (rode client/src/yt/tests/aspect/run.py antes)> <pasta das PNG> [--langs pt,en,es,ar] [--sizes 0,1,2]
+Uso: hints43_pixels.py <lmiptv360-replay> <pasta f22 com replay-916 (rode client/src/yt/tests/aspect/run.py antes)> <pasta das PNG> [--langs pt,en,es,ar] [--sizes 0,1,2]
 Sai com 1 se alguma combinação cobre o Short ou esconde as dicas."""
 from pathlib import Path
 import argparse, os, shutil, subprocess, sys

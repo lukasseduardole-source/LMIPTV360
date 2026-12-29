@@ -122,9 +122,9 @@ def migration_response(request,timeout):
 try:
     build.github=real_github;build.urlopen=migration_response;build.API_REPO=build.REPO
     assert real_github('')['stargazers_count']==11
-    assert requests==['https://api.github.com/repos/revive360/tube360','https://api.github.com/repos/PedroHenrique0713/tube360']
+    assert requests==['https://api.github.com/repos/revive360/lmiptv360','https://api.github.com/repos/PedroHenrique0713/lmiptv360']
     requests.clear();real_github('/releases/latest')
-    assert requests==['https://api.github.com/repos/PedroHenrique0713/tube360/releases/latest']
+    assert requests==['https://api.github.com/repos/PedroHenrique0713/lmiptv360/releases/latest']
 finally:build.urlopen=real_urlopen;build.API_REPO=build.REPO
 print('PASS: new organization first, legacy API on 404 only, selected origin reused during the build.')
 for lang in ['en','pt-BR']:

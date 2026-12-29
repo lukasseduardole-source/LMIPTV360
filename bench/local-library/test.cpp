@@ -31,7 +31,7 @@ int main(int argc,char** argv){
   check(b.load(path)==local::Library::Loaded && b.contains(id(1)) && b.position(id(1))==30,"roundtrip");
   storage::Toast notice(true);
   check(notice.update(0)==storage::None,"no warning on a healthy USB launch");
-  check(storage::usbPath("\\Device\\Mass2\\Tube360\\default.xex") && storage::usbPath("Usb:\\Tube360\\default.xex"),"USB device and alias");
+  check(storage::usbPath("\\Device\\Mass2\\LMIPTV360\\default.xex") && storage::usbPath("Usb:\\LMIPTV360\\default.xex"),"USB device and alias");
   check(!storage::usbPath("\\Device\\Harddisk0\\Partition1\\USB0\\default.xex") && !storage::usbPath("game:\\default.xex"),"HDD folder name and unresolved alias do not signal USB");
   a.toggle(video(2));failWrite=40;check(!a.save(path),"partial write then ENOSPC");failWrite=-1;
   check(notice.update(100)==storage::Full,"disk full warning appears first");

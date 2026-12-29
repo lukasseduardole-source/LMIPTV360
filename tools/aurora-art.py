@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera e confere os .asset (RXEA) que o Aurora mostra para o Tube360: capa (GC), fundo (BK) e ícone + faixa (GL).
+"""Gera e confere os .asset (RXEA) que o Aurora mostra para o LMIPTV360: capa (GC), fundo (BK) e ícone + faixa (GL).
 
   aurora-art.py build [PASTA]   PNG -> .asset; precisa do ImageMagick (`magick`), só aqui: o build do app não usa
   aurora-art.py check [PASTA]   confere tamanho, cabeçalho e o conteúdo contra os PNG, só com Python + Pillow

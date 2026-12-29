@@ -56,7 +56,7 @@ The account is a fictional "Demo" one, driven through recorded fixtures: no real
 | `library.jpg` | Library with Your videos |
 | `text-size.jpg` | Text size: Larger |
 | `settings.jpg` | Settings in sections |
-| `exit.jpg` | "Exit Tube360?" confirmation |
+| `exit.jpg` | "Exit LMIPTV360?" confirmation |
 | `phone-remote.jpg` | Phone remote: a real phone browser screenshot of the remote page placed beside the TV capture |
 | `hero.jpg` | The Home capture cropped to 1600×820 |
 

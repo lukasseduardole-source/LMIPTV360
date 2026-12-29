@@ -34,7 +34,7 @@ FILE* __wrap_fopen(const char* path,const char* mode) {
 void* __wrap_malloc(size_t size){assert(!callback);return __real_malloc(size);}
 int __wrap_pthread_mutex_lock(pthread_mutex_t* lock){assert(!callback);return __real_pthread_mutex_lock(lock);}
 int __wrap_clock_gettime(clockid_t clock,struct timespec* value){assert(!callback);return __real_clock_gettime(clock,value);}
-uint64_t tube360_boot_test_time_base(void) {
+uint64_t lmiptv360_boot_test_time_base(void) {
     ++clock_reads;
     if(interrupt_heartbeat) {
         interrupt_heartbeat=0;
@@ -43,8 +43,8 @@ uint64_t tube360_boot_test_time_base(void) {
     }
     return ticks;
 }
-void tube360_boot_raw_close(void){}
-void tube360_video_policy_init(void){}
+void lmiptv360_boot_raw_close(void){}
+void lmiptv360_video_policy_init(void){}
 void ExRegisterTitleTerminateNotification(EX_TITLE_TERMINATE_REGISTRATION* value,uint32_t create) {
     if(create){assert(!registration);registration=value;++registrations;}
     else {assert(registration==value);registration=NULL;++removals;}
@@ -87,7 +87,7 @@ static void* worker_checkpoint(void* unused) {
 int main(int argc,char** argv) {
     assert(argc==3);
     const char* mode=argv[2];
-    snprintf(image,sizeof(image),"%stube360.xex",argv[1]);
+    snprintf(image,sizeof(image),"%slmiptv360.xex",argv[1]);
     snprintf(expected,sizeof(expected),"%ssession.txt",argv[1]);
     boot_open("","app");boot_session_version(33,"0.3.3");
     xsdk_on_terminate(boot_session_terminated);

@@ -63,7 +63,7 @@ struct UiContext {
   bool& accountKnown;
   bool& accountFailed;
   bool& logoutPanel;
-  bool& quitPanel;  // "Sair do Tube360?": o ícone de energia do trilho abre; A sai, B volta (ui_shell.hpp)
+  bool& quitPanel;  // "Sair do LMIPTV360?": o ícone de energia do trilho abre; A sai, B volta (ui_shell.hpp)
   std::function<void()> applySleep;
   std::function<void()> beginLogin;
   std::function<std::string(int)> sleepLabel;

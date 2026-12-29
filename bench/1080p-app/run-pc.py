@@ -39,7 +39,7 @@ env.update(HOME=str(work/'home'),XDG_CACHE_HOME=str(work/'cache'),SDL_VIDEO_DRIV
 args.results_dir.mkdir(parents=True,exist_ok=True)
 result=args.results_dir/f'app-pc-{args.case}.txt'
 with result.open('w') as output:
-    subprocess.run([str(ROOT/'client/build/tube360-quality-fixture')],cwd=work,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=seconds+warmup+95,check=True)
+    subprocess.run([str(ROOT/'client/build/lmiptv360-quality-fixture')],cwd=work,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=seconds+warmup+95,check=True)
 subprocess.run(['python3',str(ROOT/'bench/1080p-app/summarize.py'),str(result),str(result.with_suffix('.json'))],check=True)
 summary=json.loads(result.with_suffix('.json').read_text())
 expected='FAIL' if args.case=='lower-source' else 'PASS'

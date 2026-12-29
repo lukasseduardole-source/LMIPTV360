@@ -27,7 +27,7 @@ struct Net:yt::Transport {
 }
 int main(int argc,char** argv) {
     if(argc==2 && string(argv[1])=="--github") {
-        auto net=yt::https();yt::Request r;r.url="https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/rules.json";r.update=true;
+        auto net=yt::https();yt::Request r;r.url="https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/rules.json";r.update=true;
         auto reply=net->send(r);check(reply.error.empty() && (reply.status==200 || reply.status==404),"GitHub HTTPS validates with embedded CA roots");
         std::cout<<"GitHub TLS verified, HTTP "<<reply.status<<"\n";return 0;
     }
@@ -50,8 +50,8 @@ int main(int argc,char** argv) {
     for(auto name:{"limit.json","domain.json","script.json"})check(!store->accept(read(dir+name),read(dir+name+".sig"),error) && error=="schema","signed invalid schema rejected");
     for(auto u:{"https://youtube.com.evil.example/","https://youtube.com@evil.example/","https://www.youtube.com:443/","http://www.youtube.com/","https://127.0.0.1/","https://www.youtube.com\\@evil.example/"})check(!youtubeUrl(u),"domain boundary, scheme and userinfo rejected");
     check(youtubeUrl("https://r1.googlevideo.com/videoplayback?x=1"),"media subdomain permitted");
-    check(updateUrl("https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/app.json"),"configured public repository permitted");
-    check(!updateUrl("https://raw.githubusercontent.com/attacker/tube360/rules/app.json"),"different repository rejected");
+    check(updateUrl("https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/app.json"),"configured public repository permitted");
+    check(!updateUrl("https://raw.githubusercontent.com/attacker/lmiptv360/rules/app.json"),"different repository rejected");
     Net net;yt::Client client(net);
     auto video=client.player("4p_9OPKgcDE");
     check(video.status=="OK" && video.muxed,"real player uses remote rules");
@@ -74,10 +74,10 @@ int main(int argc,char** argv) {
     auto appBytes=read(dir+"app.json"),appSig=read(dir+"app.json.sig"),payload=read(dir+"download.xex",64*1024*1024);
     Manifest org;
     check(verify(read(dir+"org.json"),read(dir+"org.json.sig"),key) && decodeManifest(read(dir+"org.json"),org) &&
-        org.url=="https://github.com/revive360/tube360/releases/download/v0.3.2/tube360.xex","real signed organization manifest");
+        org.url=="https://github.com/revive360/lmiptv360/releases/download/v0.3.2/lmiptv360.xex","real signed organization manifest");
     for(const auto* owner:{"revive360","PedroHenrique0713"}) {
         for(const auto* origin:{"https://github.com/","https://raw.githubusercontent.com/"}) {
-            string url=string(origin)+owner+"/tube360/"+(string(origin)=="https://github.com/"?"releases/download/v0.3.2/tube360.xex":"rules/app.json");
+            string url=string(origin)+owner+"/lmiptv360/"+(string(origin)=="https://github.com/"?"releases/download/v0.3.2/lmiptv360.xex":"rules/app.json");
             check(updateUrl(url),"both repository owners allowed at exact HTTPS hosts");
             J manifest;Manifest decoded;parse(appBytes,manifest);manifest.get<O>()["url"]=J(url);
             check(decodeManifest(manifest.serialize(),decoded),"manifest accepts org and legacy owner");
@@ -85,12 +85,12 @@ int main(int argc,char** argv) {
                 check(!updateUrl(bad),"owner migration does not loosen path checks");
         }
     }
-    for(const auto* url:{"http://github.com/revive360/tube360/releases/x", "https://github.com/revive360/tube360-evil/releases/x",
-        "https://github.com/revive360/other/releases/x", "https://github.com/revive360/tube360/x", "https://api.github.com/repos/revive360/tube360/releases",
-        "https://github.com.evil.example/revive360/tube360/releases/x", "https://github.com@evil.example/revive360/tube360/releases/x",
-        "https://raw.githubusercontent.com/attacker/tube360/rules/x", "https://raw.githubusercontent.com:443/revive360/tube360/rules/x"})
+    for(const auto* url:{"http://github.com/revive360/lmiptv360/releases/x", "https://github.com/revive360/lmiptv360-evil/releases/x",
+        "https://github.com/revive360/other/releases/x", "https://github.com/revive360/lmiptv360/x", "https://api.github.com/repos/revive360/lmiptv360/releases",
+        "https://github.com.evil.example/revive360/lmiptv360/releases/x", "https://github.com@evil.example/revive360/lmiptv360/releases/x",
+        "https://raw.githubusercontent.com/attacker/lmiptv360/rules/x", "https://raw.githubusercontent.com:443/revive360/lmiptv360/rules/x"})
         check(!updateUrl(url),"foreign owner, authority tricks, HTTP and API remain rejected");
-    auto scenario=[&](const string& name){string p=dir+name+"/";::mkdir(p.c_str(),0700);write(p+"tube360.xex","XEX2old-good");return p;};
+    auto scenario=[&](const string& name){string p=dir+name+"/";::mkdir(p.c_str(),0700);write(p+"lmiptv360.xex","XEX2old-good");return p;};
     auto p=scenario("boot");
     AppUpdate app(p,key);write(app.pending(),payload+"corrupt");
     check(!app.stage(appBytes,appSig,error) && error=="hash","hash mismatch cannot stage executable");
@@ -98,7 +98,7 @@ int main(int argc,char** argv) {
     check(!app.stage(appBytes,string(128,'0'),error) && error=="signature","manifest signature required");
     check(app.stage(appBytes,appSig,error),"signed hash stages candidate");
     check(app.prepare(error)==app.executable() && read(app.executable(),64*1024*1024)==payload,"next boot swaps executable");
-    check(read(p+"tube360.previous.xex")=="XEX2old-good","previous executable backed up");
+    check(read(p+"lmiptv360.previous.xex")=="XEX2old-good","previous executable backed up");
     AppUpdate crash(p,key);
     check(crash.prepare(error)==app.executable() && read(app.executable())=="XEX2old-good","missing boot confirmation restores old executable on next launcher run");
     check(crash.highWater()==2 && !crash.stage(appBytes,appSig,error),"failed app build is not retried");
@@ -107,22 +107,22 @@ int main(int argc,char** argv) {
     AppUpdate next(p,key);check(next.prepare(error)==next.executable() && read(next.executable(),64*1024*1024)==payload,"confirmed update survives restart");
     p=scenario("interrupted");AppUpdate partial(p,key);write(partial.pending(),payload);partial.stage(appBytes,appSig,error);
     J state;parse(read(p+"update-app-state.json",maxDocument*3),state);state.get<O>()["phase"]=J(string("swapping"));write(p+"update-app-state.json",state.serialize());
-    std::rename(partial.executable().c_str(),(p+"tube360.previous.xex").c_str());
+    std::rename(partial.executable().c_str(),(p+"lmiptv360.previous.xex").c_str());
     AppUpdate recovery(p,key);check(recovery.prepare(error)==recovery.executable() && read(recovery.executable(),64*1024*1024)==payload,"power loss between renames resumes transaction");
     check(recovery.failed(error) && read(recovery.executable())=="XEX2old-good","launcher load failure restores backup immediately");
     p=scenario("tampered");AppUpdate tampered(p,key);write(tampered.pending(),payload);tampered.stage(appBytes,appSig,error);write(tampered.pending(),"XEX2tampered");
     check(tampered.prepare(error)==tampered.executable() && read(tampered.executable())=="XEX2old-good","pending rechecked at boot before replacing old app");
-    p=scenario("bad-journal");write(p+"tube360.previous.xex","XEX2old-good");
-    write(p+"tube360.xex",payload);write(p+"tube360.next.xex",payload);
+    p=scenario("bad-journal");write(p+"lmiptv360.previous.xex","XEX2old-good");
+    write(p+"lmiptv360.xex",payload);write(p+"lmiptv360.next.xex",payload);
     write(p+"update-app-state.json","truncated journal");
     AppUpdate badJournal(p,key);
-    check(badJournal.prepare(error)==p+"tube360.previous.xex" && read(p+"tube360.next.xex",64*1024*1024)==payload,"corrupt journal boots installed backup without promoting pending payload");
+    check(badJournal.prepare(error)==p+"lmiptv360.previous.xex" && read(p+"lmiptv360.next.xex",64*1024*1024)==payload,"corrupt journal boots installed backup without promoting pending payload");
     check(!badJournal.stage(appBytes,appSig,error),"corrupt journal cannot stage an update");
     p=scenario("initial-bad-journal");write(p+"update-app-state.json","invalid");AppUpdate initialBad(p,key);
     check(initialBad.prepare(error)==initialBad.executable(),"initial installation remains bootable with corrupt journal");
     p=scenario("repeated-rollback");AppUpdate repeated(p,key);write(repeated.pending(),payload);repeated.stage(appBytes,appSig,error);repeated.prepare(error);
-    write(p+"tube360.failed.xex","older failure");
-    check(repeated.failed(error) && read(repeated.executable())=="XEX2old-good" && read(p+"tube360.failed.xex",64*1024*1024)==payload,"rollback replaces older failed executable on FATX");
+    write(p+"lmiptv360.failed.xex","older failure");
+    check(repeated.failed(error) && read(repeated.executable())=="XEX2old-good" && read(p+"lmiptv360.failed.xex",64*1024*1024)==payload,"rollback replaces older failed executable on FATX");
     p=dir+"late-rules/";::mkdir(p.c_str(),0700);RuleStore late(p,key);late.accept(bytes,sig,error);
     for(int i=0;i<3;i++)late.observe(2,true,false);
     late.observe(2,false,true);late.observe(2,false,true);
@@ -163,7 +163,7 @@ int main(int argc,char** argv) {
         }
         for(size_t n:{size_t(0),size_t(3),size_t(4),size_t(27),size_t(43),size_t(44),size_t(47),blob2.size()-1})check(!openRules(blob2.substr(0,n),k,ob,os),"v2: truncated envelope rejected");
         check(!openRules(blob2+"x",k,ob,os) && !openRules(blob2+string(rulesEnvelopeMax,'x'),k,ob,os),"v2: trailing bytes and oversize rejected");
-        check(!openRules("{\"kind\":\"tube360-rules\"}",k,ob,os) && !openRules(read(dir+"rules2.json"),k,ob,os),"v2: plain rules.json is not an envelope");
+        check(!openRules("{\"kind\":\"lmiptv360-rules\"}",k,ob,os) && !openRules(read(dir+"rules2.json"),k,ob,os),"v2: plain rules.json is not an envelope");
         auto pending=std::make_shared<RuleStore>(dir+"v2/",key);
         check(openRules(blob2,k,ob,os) && pending->accept(ob,os,error) && pending->snapshot()->version==2 && pending->snapshot()->s("webOrigin")=="https://www.youtube.com","v2: opened rules pass the usual signature, schema and version gate");
         check(openRules(blob3,k,ob,os) && pending->accept(ob,os,error) && pending->snapshot()->version==3,"v2: newer envelope activates");
@@ -174,11 +174,11 @@ int main(int argc,char** argv) {
         {   // Regras sem texto claro em repouso: a regra embutida e o cache local usam o mesmo envelope.
             string plain,defaults=read(argv[2]);
             check(openBytes(read(dir+"v2/default.sealed",rulesEnvelopeMax),k,plain,rulesEnvelopeMax) && plain==defaults,"sealed embedded rules (Python, the CMake step) open to the exact default rules.json");
-            check(read(dir+"v2/default.sealed",rulesEnvelopeMax).find("tube360-rules")==string::npos,"sealed embedded rules hold no readable text");
+            check(read(dir+"v2/default.sealed",rulesEnvelopeMax).find("lmiptv360-rules")==string::npos,"sealed embedded rules hold no readable text");
             string hex=hexKey("rules-v2.key");auto sealedDir=dir+"sealed-cache/";::mkdir(sealedDir.c_str(),0700);
             { RuleStore s(sealedDir,key,hex);check(s.accept(bytes,sig,error) && s.snapshot()->version==2,"sealed cache: rules activate"); }
             auto raw=read(sealedDir+"update-rules-state.json",maxDocument*6);
-            check(raw.compare(0,4,"T3R2")==0 && raw.find("REMOTE_PLAYER")==string::npos && raw.find("activeBytes")==string::npos && raw.find("tube360-rules")==string::npos,"sealed cache: nothing readable on disk");
+            check(raw.compare(0,4,"T3R2")==0 && raw.find("REMOTE_PLAYER")==string::npos && raw.find("activeBytes")==string::npos && raw.find("lmiptv360-rules")==string::npos,"sealed cache: nothing readable on disk");
             { RuleStore again(sealedDir,key,hex);check(again.snapshot()->version==2 && again.highWater()==2 && again.snapshot()->strings.count("lyricsName"),"sealed cache: reload keeps the active rules and high water"); }
             { RuleStore wrongKey(sealedDir,key,hexKey("rules-v2-wrong.key"));check(wrongKey.snapshot()->version==1 && wrongKey.highWater()==1,"sealed cache: other key cannot read it, embedded rules apply"); }
             auto oldDir=dir+"plain-cache/";::mkdir(oldDir.c_str(),0700);
@@ -188,10 +188,10 @@ int main(int argc,char** argv) {
               check(up.accept(read(dir+"rules3.json"),read(dir+"rules3.json.sig"),error),"newer rules after the upgrade");
               check(read(oldDir+"update-rules-state.json",maxDocument*6).compare(0,4,"T3R2")==0,"the next save seals the cache"); }
         }
-        for(auto u:{"https://tube360.hypermind.space/rules/v2/rules.v2.bin"})check(updateUrl(u),"v2 origin permitted");
-        for(auto u:{"http://tube360.hypermind.space/rules/v2/rules.v2.bin","https://tube360.hypermind.space/rules/v1/rules.json","https://tube360.hypermind.space/api/report",
-            "https://tube360.hypermind.space/rules/v2/../app.json","https://tube360.hypermind.space/rules/v2/%2e%2e/x","https://tube360.hypermind.space.evil.example/rules/v2/rules.v2.bin",
-            "https://tube360.hypermind.space@evil.example/rules/v2/rules.v2.bin","https://hypermind.space/rules/v2/rules.v2.bin","https://tube360.hypermind.space:8443/rules/v2/rules.v2.bin"})
+        for(auto u:{"https://lmiptv360.hypermind.space/rules/v2/rules.v2.bin"})check(updateUrl(u),"v2 origin permitted");
+        for(auto u:{"http://lmiptv360.hypermind.space/rules/v2/rules.v2.bin","https://lmiptv360.hypermind.space/rules/v1/rules.json","https://lmiptv360.hypermind.space/api/report",
+            "https://lmiptv360.hypermind.space/rules/v2/../app.json","https://lmiptv360.hypermind.space/rules/v2/%2e%2e/x","https://lmiptv360.hypermind.space.evil.example/rules/v2/rules.v2.bin",
+            "https://lmiptv360.hypermind.space@evil.example/rules/v2/rules.v2.bin","https://hypermind.space/rules/v2/rules.v2.bin","https://lmiptv360.hypermind.space:8443/rules/v2/rules.v2.bin"})
             check(!updateUrl(u),"v2 origin boundaries, scheme and path tricks rejected");
     }
     setRuleStore(nullptr);

@@ -5,7 +5,7 @@ Prova nos pixels: no estilo 360 as esferas A/X/Y (cor e tamanho) e os bumpers ap
 Prova de comportamento: a linha do Configurações liga e desliga, grava `button_icons=` no settings.txt e a próxima abertura usa o estilo salvo;
 instalação antiga (sem a linha) e valor desconhecido ficam no padrão.
 uso: run.py <raiz da árvore com client/build pronto> [pasta das PNG] [nomes dos casos...]
-env: BASE_REPLAY=<tube360-replay de antes da mudança> compara o estilo padrão pixel a pixel com o que o app fazia antes."""
+env: BASE_REPLAY=<lmiptv360-replay de antes da mudança> compara o estilo padrão pixel a pixel com o que o app fazia antes."""
 import json
 import os
 import re
@@ -24,7 +24,7 @@ from settings_nav import seq
 PNG = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else ROOT.parent / 'rodada-042/prints-i'
 WANTED = set(sys.argv[3:])
 BASE = Path(os.environ['BASE_REPLAY']).resolve() if os.environ.get('BASE_REPLAY') else None
-WORK = Path(os.environ.get('TUBE360_TEST_WORK') or tempfile.mkdtemp(prefix='tube360-button-icons-'))
+WORK = Path(os.environ.get('LMIPTV360_TEST_WORK') or tempfile.mkdtemp(prefix='lmiptv360-button-icons-'))
 PNG.mkdir(parents=True, exist_ok=True)
 B = offscreen.prepare(ROOT, WORK, long_video=True)
 
@@ -171,5 +171,5 @@ if __name__ == '__main__':
         print('ok persistencia', flush=True)
 
     print('PASS button-icons', len(results), 'telas ->', PNG)
-    if not os.environ.get('TUBE360_TEST_WORK'):
+    if not os.environ.get('LMIPTV360_TEST_WORK'):
         shutil.rmtree(WORK, ignore_errors=True)

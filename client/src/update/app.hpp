@@ -1,14 +1,14 @@
 #pragma once
 #include "common.hpp"
-#ifndef TUBE360_BUILD_ID
-#define TUBE360_BUILD_ID 1
+#ifndef LMIPTV360_BUILD_ID
+#define LMIPTV360_BUILD_ID 1
 #endif
-#ifndef TUBE360_VERSION
-#define TUBE360_VERSION "0.3.0-dev"
+#ifndef LMIPTV360_VERSION
+#define LMIPTV360_VERSION "0.3.0-dev"
 #endif
 namespace updates {
-inline constexpr int buildId=TUBE360_BUILD_ID;
-inline constexpr const char* appVersion=TUBE360_VERSION;
+inline constexpr int buildId=LMIPTV360_BUILD_ID;
+inline constexpr const char* appVersion=LMIPTV360_VERSION;
 struct Manifest {
     int build=0, size=0;
     string version,url,hash,notesEn,notesPt;
@@ -24,8 +24,8 @@ class AppUpdate {
     bool restore(string&);
 public:
     AppUpdate(string directory,string publicKey,Trace observer = {});
-    string pending() const {return dir+"tube360.next.xex";}
-    string executable() const {return dir+"tube360.xex";}
+    string pending() const {return dir+"lmiptv360.next.xex";}
+    string executable() const {return dir+"lmiptv360.xex";}
     int highWater() const {return highest;}
     bool stagedManifest(Manifest& m) const {return valid && phase=="staged" && decodeManifest(bytes,m);}
     bool stage(const string& manifest,const string& signature,string& error);

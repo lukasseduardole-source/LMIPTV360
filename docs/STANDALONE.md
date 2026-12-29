@@ -63,7 +63,7 @@ Discovery uses the configured host; the speaker fetches the signed audio URL its
 Brief Wi-Fi interruptions preserve the speaker route/clock. TV sound waits for confirmed speaker silence;
 a control-channel failure can leave a silent interval. Pending STOP survives video exit and is journaled for
 recovery on restart. Exit waits up to five seconds but cannot revoke a YouTube URL or stop an unreachable
-speaker. Leave playback with B before closing Tube360. Direct live uses TV sound: independent HLS playback
+speaker. Leave playback with B before closing LMIPTV360. Direct live uses TV sound: independent HLS playback
 on the speaker needs a verified common clock.
 
 The native phone receiver works in console-only and automatic modes. Phone play replaces Music/navigation

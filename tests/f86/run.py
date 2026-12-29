@@ -20,7 +20,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 work = Path(sys.argv[1]).resolve(); work.mkdir(parents=True, exist_ok=True)
 wanted = set(sys.argv[2:])
-if not (work / 'tube360-replay').exists():
+if not (work / 'lmiptv360-replay').exists():
     subprocess.run([sys.executable, str(ROOT / 'client/src/yt/bench/search-account/prepare.py'), str(work)], check=True, stdout=subprocess.DEVNULL)
 shots = work / 'shots'; shots.mkdir(exist_ok=True)
 fails = []
@@ -138,7 +138,7 @@ def snap(name, lang='pt', mode='720', signed=True, keys='', ms=3200, fixture=Non
                XT_SHOT=str(case_dir / 'screen.ppm'), XT_SHOT_MS=str(ms), XT_KEYS=keys, XT_KEYS_MS='180', XT_SHOT_FRAME='2147483647')
     env.update(extra)
     with (case_dir / 'app.log').open('w') as out:
-        subprocess.run([str(work / 'tube360-replay')], env=env, cwd=case_dir, stdout=out, stderr=subprocess.STDOUT, timeout=90, check=False)
+        subprocess.run([str(work / 'lmiptv360-replay')], env=env, cwd=case_dir, stdout=out, stderr=subprocess.STDOUT, timeout=90, check=False)
     log = (case_dir / 'app.log').read_text(errors='replace')
     image = None
     if (case_dir / 'screen.ppm').exists():
@@ -152,7 +152,7 @@ RAIL = dict(XT_SCREEN='rail')
 if case('quit'):
     down7 = 'D' * 7  # trilho: 7 passos para baixo chegam à energia
     log, im = snap('quit-open', signed=False, keys=down7 + 'A', ms=3600, **RAIL)
-    check('captura:' in log and 'captura painel sair: 1' in log, 'A no ícone de energia abre "Sair do Tube360?" e o app continua aberto até a captura')
+    check('captura:' in log and 'captura painel sair: 1' in log, 'A no ícone de energia abre "Sair do LMIPTV360?" e o app continua aberto até a captura')
     log, _ = snap('quit-no', signed=False, keys=down7 + 'AB', ms=3800, **RAIL)
     check('captura:' in log and 'captura painel sair: 0' in log, 'B na confirmação volta ao trilho sem sair')
     log, _ = snap('quit-keys', signed=False, keys=down7 + 'ADURL', ms=4200, **RAIL)
@@ -162,7 +162,7 @@ if case('quit'):
     check('captura painel sair: 1' in log and re.search(r'captura: frame \d+, tempo \d+ ms, tela 0,', log) is not None and 'captura busca: painel=0' in log,
           'View, Menu, X e Y por cima da confirmação não a fecham nem abrem opções ou a busca')
     log, _ = snap('quit-yes', signed=False, keys=down7 + 'AA', ms=6000, **RAIL)
-    check('captura:' not in log and 'Tube360 saindo' in log, 'A na confirmação sai do app antes da captura (o comportamento de antes, depois do sim)')
+    check('captura:' not in log and 'LMIPTV360 saindo' in log, 'A na confirmação sai do app antes da captura (o comportamento de antes, depois do sim)')
     for lang, mode in (('en', '720'), ('es', '43'), ('ar', '720'), ('pt', '43')):
         snap(f'quit-{lang}-{mode}', lang=lang, mode=mode, signed=False, keys=down7 + 'A', ms=3600, **RAIL)
     # a Home sem conta tem o fundo em movimento; o painel é sempre a mesma caixa no centro (SURFACE 18181d)

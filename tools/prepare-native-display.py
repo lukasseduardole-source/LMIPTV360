@@ -45,24 +45,24 @@ if not (root / "patched-v4").exists():
     replace(present, '#include "xsdk/present.h"', '#include "xsdk/present.h"\n#include "xsdk/splash.h"')
     replace(present, "const bool splash_held = mode == XSDK_DISPLAY_720P", "if (mode != XSDK_DISPLAY_720P) xsdk_splash_end();\n\tconst bool splash_held = mode == XSDK_DISPLAY_720P")
     objects = v4x / "src/objects.h"
-    replace(objects, "enum {\n\tV4X_MIN_SWAPCHAIN_IMAGES", "extern uint32_t tube360_display_width, tube360_display_height;\n#define V4X_DISPLAY_WIDTH tube360_display_width\n#define V4X_DISPLAY_HEIGHT tube360_display_height\n\nenum {\n\tV4X_MIN_SWAPCHAIN_IMAGES")
+    replace(objects, "enum {\n\tV4X_MIN_SWAPCHAIN_IMAGES", "extern uint32_t lmiptv360_display_width, lmiptv360_display_height;\n#define V4X_DISPLAY_WIDTH lmiptv360_display_width\n#define V4X_DISPLAY_HEIGHT lmiptv360_display_height\n\nenum {\n\tV4X_MIN_SWAPCHAIN_IMAGES")
     replace(objects, "\tV4X_DISPLAY_WIDTH = 1280,\n\tV4X_DISPLAY_HEIGHT = 720,\n", "")
     display = v4x / "src/display.c"
     replace(display, '#include "xsdk/kernel.h"', '#include "xsdk/kernel.h"\n#include "xsdk/log.h"')
-    replace(display, "static const VkExtent2D display_extent = { V4X_DISPLAY_WIDTH, V4X_DISPLAY_HEIGHT };", """uint32_t tube360_display_width = 1280, tube360_display_height = 720;
+    replace(display, "static const VkExtent2D display_extent = { V4X_DISPLAY_WIDTH, V4X_DISPLAY_HEIGHT };", """uint32_t lmiptv360_display_width = 1280, lmiptv360_display_height = 720;
 #define display_extent ((VkExtent2D){ V4X_DISPLAY_WIDTH, V4X_DISPLAY_HEIGHT })
-int tube360_set_output(int height)
+int lmiptv360_set_output(int height)
 {
     VIDEO_MODE video;
     VdQueryVideoMode(&video);
     bool native = height == 1080 && !video.is_interlaced && video.display_width == 1920 && video.display_height == 1080;
     bool sd = height == 480 || video.display_height <= 576 || !video.is_widescreen;
-    tube360_display_width = sd ? (video.is_widescreen ? 848 : 640) : native ? 1920 : 1280;
-    tube360_display_height = sd ? 480 : native ? 1080 : 720;
+    lmiptv360_display_width = sd ? (video.is_widescreen ? 848 : 640) : native ? 1920 : 1280;
+    lmiptv360_display_height = sd ? 480 : native ? 1080 : 720;
     xsdk_log_write("display: dashboard %ux%u %s %s; framebuffer %ux%u", video.display_width, video.display_height,
         video.is_interlaced ? "interlaced" : "progressive", video.is_widescreen ? "16:9" : "4:3",
-        tube360_display_width, tube360_display_height);
-    return (int)tube360_display_height;
+        lmiptv360_display_width, lmiptv360_display_height);
+    return (int)lmiptv360_display_height;
 }""")
     replace(v4x / "src/swapchain.c", "xsdk_present_open(XSDK_DISPLAY_720P,", "xsdk_present_open(V4X_DISPLAY_HEIGHT == 480 ? (V4X_DISPLAY_WIDTH == 640 ? XSDK_DISPLAY_480P : XSDK_DISPLAY_480W) : V4X_DISPLAY_HEIGHT == 1080 ? XSDK_DISPLAY_1080P : XSDK_DISPLAY_720P,")
     (root / "patched-v4").write_text("native SD/HD framebuffer; signal timings remain selected by the dashboard\n")

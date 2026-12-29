@@ -3,11 +3,11 @@
 #include <cstddef>
 #include <cstring>
 #include <cstdio>
-#ifndef TUBE360_PLAYER_HEADER
-#define TUBE360_PLAYER_HEADER "player.hpp"
+#ifndef LMIPTV360_PLAYER_HEADER
+#define LMIPTV360_PLAYER_HEADER "player.hpp"
 #endif
 #define LOG(...) SDL_Log(__VA_ARGS__)
-#include TUBE360_PLAYER_HEADER
+#include LMIPTV360_PLAYER_HEADER
 #include <cstdio>
 
 bool castSetupKeepsPicture(bool playPending) {

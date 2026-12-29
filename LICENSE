@@ -1,4 +1,4 @@
-Tube360 licensing
+LMIPTV360 licensing
 
 Copyright (c) 2026 Pedro Henrique Quadro
 
@@ -10,7 +10,7 @@ Copyright (c) 2026 Pedro Henrique Quadro
    works on it.
 
    Required Notice: Copyright (c) 2026 Pedro Henrique Quadro
-   (https://github.com/revive360/tube360)
+   (https://github.com/revive360/lmiptv360)
 
 2. Earlier MIT releases
 
@@ -22,18 +22,18 @@ Copyright (c) 2026 Pedro Henrique Quadro
 
    The code that talks to YouTube (client/src/yt) lives in a private
    repository. Official builds come only from the releases of
-   https://github.com/revive360/tube360 and from https://tube360.hypermind.space.
+   https://github.com/revive360/lmiptv360 and from https://lmiptv360.hypermind.space.
 
 4. Sharing the official packages
 
    You may share the unmodified release packages exactly as published on
-   https://github.com/revive360/tube360/releases, as long as you credit Tube360
+   https://github.com/revive360/lmiptv360/releases, as long as you credit LMIPTV360
    and link to that page. This permission does not cover modified builds.
 
 5. The name
 
-   "Tube360" and its logo identify the official app. Modified versions, forks
-   and copies must not use the Tube360 name or logo.
+   "LMIPTV360" and its logo identify the official app. Modified versions, forks
+   and copies must not use the LMIPTV360 name or logo.
 
 6. Third-party components
 
@@ -46,7 +46,7 @@ Copyright (c) 2026 Pedro Henrique Quadro
    official app: you may modify it for your own use by relinking it against
    modified versions of those libraries, and reverse engineer it to debug such
    modifications. This exception covers only that use; it does not allow
-   distributing the result under the Tube360 name or logo.
+   distributing the result under the LMIPTV360 name or logo.
 
 ----------------------------------------------------------------------------
 

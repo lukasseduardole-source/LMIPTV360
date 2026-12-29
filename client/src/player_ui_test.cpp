@@ -1,4 +1,4 @@
-// g++ client/src/player_ui_test.cpp -o /tmp/tube360-f4-test $(pkg-config --cflags --libs sdl3)
+// g++ client/src/player_ui_test.cpp -o /tmp/lmiptv360-f4-test $(pkg-config --cflags --libs sdl3)
 #include "player_ui.hpp"
 #include "captions.hpp"
 #include "settings.hpp"
@@ -66,7 +66,7 @@ int main() {
   assert(data.title == "Title" && data.tracks.size() == 1);
   std::cout << "captions: clock boundaries, gaps, reverse seek, pause, metadata OK\n";
 
-  auto root = std::filesystem::temp_directory_path() / ("tube360-f4-" + std::to_string(getpid()));
+  auto root = std::filesystem::temp_directory_path() / ("lmiptv360-f4-" + std::to_string(getpid()));
   std::filesystem::create_directory(root);
   Settings settings; settings.captions = true; settings.captionLang = "pt-BR";
   assert(settings.save(root.string() + "/"));

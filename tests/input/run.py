@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 SRC = ROOT / 'client/src'
-WORK = Path(tempfile.mkdtemp(prefix='tube360-input-'))
+WORK = Path(tempfile.mkdtemp(prefix='lmiptv360-input-'))
 
 
 def build_run(src_dir, out):

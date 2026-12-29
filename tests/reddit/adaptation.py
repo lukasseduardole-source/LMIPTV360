@@ -34,7 +34,7 @@ for name,ms,extra in (
     shot=work/'screen.ppm';shot.unlink(missing_ok=True)
     env={k:v for k,v in os.environ.items() if not k.startswith('XT_')}
     env.update(HOME=str(work),XDG_CACHE_HOME=str(work/'cache'),SDL_VIDEO_DRIVER='offscreen',SDL_AUDIO_DRIVER='dummy',XT_CAST_DISABLE='1',XT_ASSETS=str(assets),XT_QUALITY_FIXTURES=str(media),XT_PLAY='wWC8wVI4E3E' if name=='cadence' else '4p_9OPKgcDE',XT_SHOT=str(shot),XT_SHOT_MS=str(ms),**extra)
-    run=subprocess.run([str(ROOT/'client/build/tube360-quality-fixture')],cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
+    run=subprocess.run([str(ROOT/'client/build/lmiptv360-quality-fixture')],cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
     log=run.stdout.decode(errors='replace');(work/'player.log').write_text(log)
     assert run.returncode==0 and shot.exists(),(name,run.returncode,log[-3000:])
     assert 'decod: falha' not in log and 'get_buffer() failed' not in log,(name,log[-3000:])

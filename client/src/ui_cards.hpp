@@ -222,10 +222,10 @@ static float ctlHintWidth(gfx::Gfx& g, ctl::Ctx c, ctl::Act a, i18n::Lang lang, 
 }
 
 // Marca: o logo "Órbita" (anel fino em degradê em volta do play) com o nome ao lado; o "360" no fim sai em peso leve.
-// Padrão: "Tube360" com play em círculo. marca.txt ao lado do .xex troca: 1ª linha o nome, 2ª linha "retangulo" para o
+// Padrão: "LMIPTV360" com play em círculo. marca.txt ao lado do .xex troca: 1ª linha o nome, 2ª linha "retangulo" para o
 // play num retângulo arredondado.
 static bool brandRect = false;
-static std::string brandName = "Tube360";
+static std::string brandName = "LMIPTV360";
 static float wordmark(gfx::Gfx& g, float x, float y, float a, Color bg) {
   const float d = 40;
   gfx::rectGrad(g, x, y, d, d, ui::alpha(rgb(0xffffff), 0.9f * a), ui::alpha(rgb(0xffffff), 0.12f * a), ui::alpha(rgb(0xff0033), 0.95f * a),

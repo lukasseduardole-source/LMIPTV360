@@ -1,10 +1,10 @@
 # Atualizações assinadas
 
-A partir da 0.4.3, as regras de acesso ao YouTube vêm lacradas: o app embute um padrão lacrado e, após o início saudável e a cada 4 horas na Home/Configurações, um worker busca `rules.v2.bin` em `https://tube360.hypermind.space/rules/v2/`. O pacote é assinado (Ed25519) e lacrado com uma chave que só os builds oficiais têm; sem ela, o app fica no padrão embutido e não busca regras remotas. O cache local também fica lacrado. O manifesto do app (`app.json` + `app.json.sig`) continua no ramo `rules` do repositório público, e é por ele que versões antigas recebem a atualização:
+A partir da 0.4.3, as regras de acesso ao YouTube vêm lacradas: o app embute um padrão lacrado e, após o início saudável e a cada 4 horas na Home/Configurações, um worker busca `rules.v2.bin` em `https://lmiptv360.hypermind.space/rules/v2/`. O pacote é assinado (Ed25519) e lacrado com uma chave que só os builds oficiais têm; sem ela, o app fica no padrão embutido e não busca regras remotas. O cache local também fica lacrado. O manifesto do app (`app.json` + `app.json.sig`) continua no ramo `rules` do repositório público, e é por ele que versões antigas recebem a atualização:
 
 ```
-https://raw.githubusercontent.com/revive360/tube360/rules/
-https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/  (reserva)
+https://raw.githubusercontent.com/revive360/lmiptv360/rules/
+https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/  (reserva)
 ```
 
 Até a 0.4.1, as regras (`rules.json` + `rules.json.sig`) também vinham desse ramo; elas saem de lá depois que a 0.4.3 chegar pela atualização automática. O resto desta página descreve o manifesto do app e as regras antigas.
@@ -30,7 +30,7 @@ Os limites de bytes/retries/cards são ajustáveis dentro de tetos compilados. L
 A chave inicial desta implementação foi criada **fora do Git** em:
 
 ```
-~/.config/tube360/update-ed25519.pem
+~/.config/lmiptv360/update-ed25519.pem
 ```
 
 Guardar backup privado dessa chave: a pública já embutida só confia nela. Nunca publicar o PEM, nem usar a chave descartável dos testes. A ferramenta exige o caminho explícito da chave; ela não procura nem lê a chave por
@@ -43,10 +43,10 @@ python3 tools/sign-updates.py --key /caminho/privado/update-ed25519.pem rules-v2
 O `--min-app` é a versão mais antiga do app que ainda deve aceitar as regras. Um app recusa regras com chave que ele não conhece (e fica na regra anterior até atualizar), então a ferramenta se recusa a assinar se o arquivo trouxer chave mais nova que essa versão (`NEW_RULE_KEYS` em `tools/sign-updates.py`, espelho de `addedStrings`/`addedLimits` no núcleo). O padrão embutido da versão atual fica no núcleo privado e não é um modelo para assinar como está.
 
 `keygen --header` só serve para iniciar outro projeto com outra identidade de
-confiança; não regenere a chave do Tube360. A bancada usa sua própria chave e
+confiança; não regenere a chave do LMIPTV360. A bancada usa sua própria chave e
 configuração de compilação, sem alterar `public_key.hpp`.
 
-Publique o `rules.v2.bin` gerado em `https://tube360.hypermind.space/rules/v2/` (a ferramenta lê a chave de lacre de `~/.config/tube360/rules-v2.key`). Não altere o arquivo depois de gerado. Uma versão recusada/retirada não deve ser reutilizada. O app não tem chave privada e não confia só no TLS do GitHub.
+Publique o `rules.v2.bin` gerado em `https://lmiptv360.hypermind.space/rules/v2/` (a ferramenta lê a chave de lacre de `~/.config/lmiptv360/rules-v2.key`). Não altere o arquivo depois de gerado. Uma versão recusada/retirada não deve ser reutilizada. O app não tem chave privada e não confia só no TLS do GitHub.
 
 ## App: instalação e migração da v0.3.0/v0.3.1
 
@@ -60,7 +60,7 @@ O pacote não sobrescreve configurações, pois leva apenas arquivos `.example.t
 O formato novo mantém juntos:
 
 - `default.xex`: lançador estável, entrada do Aurora.
-- `tube360.xex`: aplicativo, único executável substituído por atualização.
+- `lmiptv360.xex`: aplicativo, único executável substituído por atualização.
 - As quatro fontes `inter-*.ttf` e as licenças do pacote.
 
 Abra sempre **default.xex**. Não renomeie o payload para `default.xex` e não
@@ -70,32 +70,32 @@ o candidato e a reserva (aproximadamente três vezes o tamanho do payload).
 
 ## Publicar uma versão nova (somente o mantenedor)
 
-Escolha `TUBE360_BUILD_ID` inteiro maior que TODOS os já oferecidos, inclusive
-candidatos retirados ou que sofreram rollback, e uma `TUBE360_VERSION` de até
+Escolha `LMIPTV360_BUILD_ID` inteiro maior que TODOS os já oferecidos, inclusive
+candidatos retirados ou que sofreram rollback, e uma `LMIPTV360_VERSION` de até
 40 caracteres. O ID e a versão devem ser os mesmos no build e no manifesto.
 Os números abaixo são exemplos; confira o maior ID publicado antes de escolhê-los.
-Uma build pública precisa estar sem `TUBE360_UPDATE_TEST_CONFIG` nas flags:
+Uma build pública precisa estar sem `LMIPTV360_UPDATE_TEST_CONFIG` nas flags:
 
 ```bash
 # Em cache já configurado, limpa a configuração descartável da bancada, se houve.
 cmake -S client/x360 -B client/build-x360 '-DCMAKE_CXX_FLAGS=-mcpu=cell -fno-pic' \
-  -DTUBE360_BUILD_ID=7 -DTUBE360_VERSION=0.3.2
-TUBE360_BUILD_ID=7 TUBE360_VERSION=0.3.2 tools/build-xbox.sh
+  -DLMIPTV360_BUILD_ID=7 -DLMIPTV360_VERSION=0.3.2
+LMIPTV360_BUILD_ID=7 LMIPTV360_VERSION=0.3.2 tools/build-xbox.sh
 python3 tools/package-xbox.py --version 0.3.2
 python3 tools/sign-updates.py --key /caminho/privado/update-ed25519.pem manifest \
-  .work/releases/tube360.xex --build 7 --version 0.3.2 \
-  --url https://github.com/revive360/tube360/releases/download/v0.3.2/tube360.xex \
+  .work/releases/lmiptv360.xex --build 7 --version 0.3.2 \
+  --url https://github.com/revive360/lmiptv360/releases/download/v0.3.2/lmiptv360.xex \
   --notes-en 'Playback fixes.' --notes-pt 'Correções de reprodução.' --output app.json
 ```
 
-Assine **o payload do empacotador** `.work/releases/tube360.xex`: ele remove caminhos
+Assine **o payload do empacotador** `.work/releases/lmiptv360.xex`: ele remove caminhos
 do host do ELF e reconverte, portanto seu hash pode diferir do build bruto. O ZIP/7z
 contém exatamente esse payload, além do lançador. O manifesto do pacote registra
 os dois hashes, o layout e `test_only=false`. O empacotador recusa uma build de teste
 sem a opção explícita `--test-package`; pacotes com essa opção nunca são públicos.
 O script de assinatura valida schema/URL/notas e produz `app.json.sig`; não publica.
 
-Anexe `.work/releases/tube360.xex` e os pacotes à release. Publique **app.json e
+Anexe `.work/releases/lmiptv360.xex` e os pacotes à release. Publique **app.json e
 app.json.sig juntos**, sem reformatação, no ramo **rules** do repositório público.
 A chave privada não sai do computador do mantenedor. A bancada F26 não lê nem usa
 essa chave. O manifesto assinado contém tamanho, SHA-256, URL, ID, versão e notas
@@ -117,8 +117,8 @@ manifesto Ed25519 válido é preparado. Erros/cancelamentos removem o arquivo
 parcial; o aplicativo instalado permanece intacto. Uma oferta válida já conhecida
 é preservada se a próxima checagem falhar.
 
-A troca ocorre na próxima abertura pelo lançador. `tube360.previous.xex` guarda o
-anterior, `tube360.next.xex` o candidato, `update-app-state.json` o journal. O
+A troca ocorre na próxima abertura pelo lançador. `lmiptv360.previous.xex` guarda o
+anterior, `lmiptv360.next.xex` o candidato, `update-app-state.json` o journal. O
 lançador revalida assinatura e hash, grava o estado antes dos renames e marca
 `trial`. O app confirma `good` só depois de renderizar por pelo menos três segundos,
 com fontes carregadas, ID de build e hash correspondentes. Essa confirmação
@@ -134,7 +134,7 @@ O ID rejeitado permanece no high water e não é oferecido novamente: publique I
 maior para corrigir. Journal ilegível abre a reserva instalada, se existir, ou o
 app já instalado; nunca promove `.next`. Atualizar permanece bloqueado até reparar
 o journal local. Guarde os arquivos antes de uma intervenção manual. O arquivo
-`tube360.failed.xex` conserva o rejeitado até o próximo download. O SDK implementa
+`lmiptv360.failed.xex` conserva o rejeitado até o próximo download. O SDK implementa
 rename com substituição, mas o FATX não tem as garantias de fsync/ACL POSIX.
 
 Logs: `launcher.log` é exclusivo do lançador e recebe flush por linha; `update.log`
@@ -160,11 +160,11 @@ execução contra o Xbox real é exclusiva do coordenador. Veja o roteiro acima.
 
 ## Lançador instrumentado e limite da prova em console
 
-`launcher.log` é exclusivo do lançador, acrescenta uma sessão a cada abertura e recebe `fflush` por linha. Os mesmos eventos passam por `xsdk_log_write` e pelo UDP configurado em `net_log.txt` (sequência de 4 bytes em ordem de rede, seguida de UTF-8). O log do SDK usa o nome do XEX: `default.log` para o lançador e `tube360.log` para o app no pacote de teste. Eles não substituem `launcher.log`.
+`launcher.log` é exclusivo do lançador, acrescenta uma sessão a cada abertura e recebe `fflush` por linha. Os mesmos eventos passam por `xsdk_log_write` e pelo UDP configurado em `net_log.txt` (sequência de 4 bytes em ordem de rede, seguida de UTF-8). O log do SDK usa o nome do XEX: `default.log` para o lançador e `lmiptv360.log` para o app no pacote de teste. Eles não substituem `launcher.log`.
 
 Em 2026-11-24 o lançador instrumentado de `374f246` abriu o app no console real em cerca de 0,2 s, sem journal. Isso valida o primeiro handoff; troca, confirmação e rollback ainda dependem da bancada F26. A causa do travamento antigo não foi isolada.
 
-O lançador desenha um quadro com “Tube360 – abrindo…” (pt/en/es, conforme `settings.txt`) usando o texto embutido do xsdk, registra journal, prepare, progresso de SHA-256 por MiB, renames e cada chamada/retorno de launch. A primeira execução sem journal abre o app instalado sem calcular hash. GPU e apresentação são fechadas antes de lançar `game:\tube360.xex`. Caminhos relativos também são resolvidos pelo xsdk: não há prova de que fossem a causa do travamento.
+O lançador desenha um quadro com “LMIPTV360 – abrindo…” (pt/en/es, conforme `settings.txt`) usando o texto embutido do xsdk, registra journal, prepare, progresso de SHA-256 por MiB, renames e cada chamada/retorno de launch. A primeira execução sem journal abre o app instalado sem calcular hash. GPU e apresentação são fechadas antes de lançar `game:\lmiptv360.xex`. Caminhos relativos também são resolvidos pelo xsdk: não há prova de que fossem a causa do travamento.
 
 Um erro que retorna tenta a reserva uma vez quando existe um trial e encerra o título ao falhar. Após devolver a GPU ao XAM, o handoff arma um worker de 20 s para pedir `XamLoaderTerminateTitle` se o título continuar vivo. Esse pedido não recupera um travamento do kernel/XAM nem garante qual dashboard será retomado; tela, watchdog e transição real continuam pendentes de teste no console. Não há espera por rede ou entrada do usuário no lançador.
 
@@ -176,7 +176,7 @@ tools/build-standalone.sh pc
 .work/standalone-pc/yt-update-test --github  # uma leitura pública: valida a cadeia TLS real do GitHub
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
 cmake --build client/build -j3
-flock ~/.cache/tube360-xbox.lock systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G tools/build-xbox.sh
+flock ~/.cache/lmiptv360-xbox.lock systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G tools/build-xbox.sh
 ```
 
 Para QA em PC: `python3 tests/update/service-test.py` exercita oito cenários HTTP, gera chave descartável e um binário visual separado. `tests/update/ui-fixture.py <diretório> --key <chave descartável>` prepara respostas assinadas locais (payload falso, nunca enviar ao console). Use `XT_YT_REPLAY=<diretório>`, `XT_ASSETS=<diretório>` e `server=off`; a rede do YouTube não é usada. A chave de assinatura não é copiada para o fixture.

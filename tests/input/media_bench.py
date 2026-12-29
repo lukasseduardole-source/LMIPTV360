@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
-WORK = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(os.environ.get('TUBE360_TEST_WORK') or tempfile.mkdtemp(prefix='tube360-media-'))
+WORK = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(os.environ.get('LMIPTV360_TEST_WORK') or tempfile.mkdtemp(prefix='lmiptv360-media-'))
 WORK.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / 'tests'))
 import offscreen

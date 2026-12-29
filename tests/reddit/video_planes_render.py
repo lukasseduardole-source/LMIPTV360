@@ -17,7 +17,7 @@ expected = [max(0, min(255, round(v))) for v in (
     1.164383 * (Y - 16) + 1.792741 * (CR - 128),
     1.164383 * (Y - 16) - 0.213249 * (CB - 128) - 0.532909 * (CR - 128),
     1.164383 * (Y - 16) + 2.112402 * (CB - 128))]
-with tempfile.TemporaryDirectory(prefix='tube360-planes-render-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-planes-render-') as tmp:
     base = Path(tmp)
     for w, h in cases:
         (base / 'frame.yuv').write_bytes(bytes([Y]) * (w * h) + bytes([CB]) * (w // 2 * h // 2) + bytes([CR]) * (w // 2 * h // 2))

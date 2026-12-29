@@ -1,7 +1,7 @@
 """Exercita a seleção de framebuffer gerada para Xbox, com o painel substituído por dados.
 
-Compila o código real de `tube360_display_mode`/`tube360_display_kernel_extent` (xsdk) e `tube360_set_output`
-(vulkan4xenon) das cópias preparadas por tools/build-xbox.sh. TUBE360_NATIVE_DISPLAY aponta outra pasta com
+Compila o código real de `lmiptv360_display_mode`/`lmiptv360_display_kernel_extent` (xsdk) e `lmiptv360_set_output`
+(vulkan4xenon) das cópias preparadas por tools/build-xbox.sh. LMIPTV360_NATIVE_DISPLAY aponta outra pasta com
 `xsdk` e `vulkan4xenon` já preparados (padrão: .work/native-display)."""
 from pathlib import Path
 import os
@@ -9,13 +9,13 @@ import subprocess
 import tempfile
 
 root=Path(__file__).resolve().parents[2]
-base=Path(os.environ.get('TUBE360_NATIVE_DISPLAY',root/'.work/native-display'))
+base=Path(os.environ.get('LMIPTV360_NATIVE_DISPLAY',root/'.work/native-display'))
 sdk=(base/'xsdk/src/display.c').read_text()
-a=sdk.index('XsdkDisplayMode tube360_display_mode(XsdkDisplayMode requested)')
+a=sdk.index('XsdkDisplayMode lmiptv360_display_mode(XsdkDisplayMode requested)')
 b=sdk.index('NTSTATUS xsdk_display_open',a)
 mode_source=sdk[a:b]
 v4x=(base/'vulkan4xenon/src/display.c').read_text()
-start=v4x.index('uint32_t tube360_display_width =')
+start=v4x.index('uint32_t lmiptv360_display_width =')
 end=v4x.index('VKAPI',start)
 header='''#include <stdint.h>
 #include <stdbool.h>
@@ -29,25 +29,25 @@ static uint32_t registers[0x20000/4];
 static volatile uint32_t* gpu_registers=registers;
 #define AVIVO_D1MODE_VIEWPORT_SIZE 0x1961
 static bool native_path=true;
-static bool tube360_native_path(void){return native_path;}
+static bool lmiptv360_native_path(void){return native_path;}
 #define VIDEO_BOOT(phase,...) ((void)(phase))
-int (*tube360_board_sim_sd)(void);
-float (*tube360_board_sim_aspect)(void);
-int (*tube360_board_sim_extent)(int,int,int*,int*);
+int (*lmiptv360_board_sim_sd)(void);
+float (*lmiptv360_board_sim_aspect)(void);
+int (*lmiptv360_board_sim_extent)(int,int,int*,int*);
 void VdQueryVideoMode(VIDEO_MODE* out) { *out=panel; }
 void xsdk_log_write(const char* format,...) { (void)format; }
 '''
 tests='''
 static void verifyvp(const char* name,VIDEO_MODE mode,unsigned viewport_width,int wanted,unsigned w,unsigned h,float aspect) {
     panel=mode; registers[AVIVO_D1MODE_VIEWPORT_SIZE]=viewport_width<<16|480;
-    int got=tube360_set_output(wanted);
-    float a=tube360_output_aspect();
-    if(got!=(int)h || tube360_display_width!=w || tube360_display_height!=h || fabsf(a-aspect)>.001f) {
-        printf("FAIL %s: got %ux%u aspect %.3f, wanted %ux%u aspect %.3f\\n",name,tube360_display_width,tube360_display_height,a,w,h,aspect);
+    int got=lmiptv360_set_output(wanted);
+    float a=lmiptv360_output_aspect();
+    if(got!=(int)h || lmiptv360_display_width!=w || lmiptv360_display_height!=h || fabsf(a-aspect)>.001f) {
+        printf("FAIL %s: got %ux%u aspect %.3f, wanted %ux%u aspect %.3f\\n",name,lmiptv360_display_width,lmiptv360_display_height,a,w,h,aspect);
         failed=1;
     }
     // O resolve do Xenos exige largura múltipla de 32 em qualquer caminho, inclusive o do kernel.
-    if(tube360_display_width%32) { printf("FAIL %s: width %u is not a multiple of 32\\n",name,tube360_display_width); failed=1; }
+    if(lmiptv360_display_width%32) { printf("FAIL %s: width %u is not a multiple of 32\\n",name,lmiptv360_display_width); failed=1; }
 }
 static void verify(const char* name,VIDEO_MODE mode,int wanted,unsigned w,unsigned h,float aspect) { verifyvp(name,mode,640,wanted,w,h,aspect); }
 int main(void) {
@@ -80,7 +80,7 @@ int main(void) {
 }
 '''
 mode_decl='static int failed;\n'
-with tempfile.TemporaryDirectory(prefix='tube360-native-output-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-native-output-') as tmp:
     c=Path(tmp)/'test.c'
     c.write_text(header.replace('#include <math.h>','#include <math.h>\n#include <stdio.h>')+mode_decl+mode_source
                  +v4x[start:end]+tests)

@@ -187,7 +187,7 @@ Build Xbox executado com trava compartilhada e limite de memória:
 ```bash
 XSDK_DIR=<forcepush-360>/vendor/xsdk \
 XSDK_TOOLCHAIN=~/xsdk-gcc JOBS=3 \
-flock ~/.cache/tube360-frota-xbox.lock \
+flock ~/.cache/lmiptv360-frota-xbox.lock \
 systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=512M \
 bench/cpu-floor/build.sh xbox
 ```

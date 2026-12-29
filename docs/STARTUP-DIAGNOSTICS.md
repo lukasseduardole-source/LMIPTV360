@@ -115,7 +115,7 @@ payload name/version and launch method separately. The log always says `exploit=
 | Fixed addresses | Hardware GPU/display MMIO and PPC cache operations remain in xsdk/vulkan4xenon. They are device-specific, not BadUpdate scratch addresses. Pool addresses come from allocation/physical-address APIs. This audit does not validate every board's scaler/GPU behavior. |
 | Thread affinity | Existing SDK/SDL worker placement uses kernel APIs and reports creation/placement errors; the application does not write kernel thread tables. |
 
-The board policy below disables Tube360's display/mapped-memory extensions on an unvalidated board.
+The board policy below disables LMIPTV360's display/mapped-memory extensions on an unvalidated board.
 This includes Jasper, and does not claim that the upstream GPU driver has been tested on that board.
 See the [board and exploit audit](HARDWARE-COMPATIBILITY.md) for chip revisions, family-detection limits,
 the upstream register paths and a qualification plan. In particular, Falcon flags also cover Opus;
@@ -132,7 +132,7 @@ Place **`video-driver.txt` beside both XEX files**, with exactly one of these wo
 | Content | Effect on the next title startup |
 | --- | --- |
 | `safe` | Conservative SDK framebuffer/scaler and staging video. HD progressive retains the original 1280×720 preference; SD/interlaced uses the current kernel viewport in all Vulkan layers. No custom SD/1080 scaler, sampled linear R8, physical cached memory type, or added cache flush/invalidate instructions. |
-| `native` | Force Tube360 framebuffer/mapped-video extensions, including on an unknown board; SD/interlaced output still preserves the kernel viewport/scaler. Logs that compatibility is unverified. Existing `decode-config.txt` may still disable mapped video. |
+| `native` | Force LMIPTV360 framebuffer/mapped-video extensions, including on an unknown board; SD/interlaced output still preserves the kernel viewport/scaler. Logs that compatibility is unverified. Existing `decode-config.txt` may still disable mapped video. |
 | `auto`, or no file | Corona/Winchester use native to preserve the coordinator's 360 E baseline; other/unknown families use safe. This family policy does not claim physical testing on both families or every subrevision. |
 
 An unreadable, empty, oversized, embedded-NUL or unrecognized file fails safe. Selection is read once before
@@ -147,7 +147,7 @@ native
 To force the conservative path, replace that word with `safe`; removing the file restores the family default. A requested output
 of 480/1080 in settings is ignored by the safe driver; the log records the request and the actual extent.
 Source decoding quality remains governed by the existing playback profile. Staging adds CPU copies, so
-console playback performance requires measurement. This is a fallback from the Tube360 extensions,
+console playback performance requires measurement. This is a fallback from the LMIPTV360 extensions,
 **not a claim of safe operation on every physical console**.
 
 The coordinator explicitly requires the owner's **360 E baseline to keep native by default** (Adendo 4).

@@ -1,5 +1,5 @@
 """Terceira volta: layout da Home guardada (B4), sem rede com conta salva (B5), miniatura corrompida/velha no disco (B6).
-Uso: home_cache2.py <pasta de trabalho> <tube360-replay> <_B do prepare.py>  (rode antes home_cache.py na mesma pasta de trabalho: ele cria a fixture de miniaturas)"""
+Uso: home_cache2.py <pasta de trabalho> <lmiptv360-replay> <_B do prepare.py>  (rode antes home_cache.py na mesma pasta de trabalho: ele cria a fixture de miniaturas)"""
 import json
 import os
 import re

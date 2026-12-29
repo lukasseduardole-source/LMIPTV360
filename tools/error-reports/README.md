@@ -1,12 +1,12 @@
-# Tube360 error receiver
+# LMIPTV360 error receiver
 
 Python 3.10+, standard library only. Run one process/replica so the in-memory IP
 limiter and serialized GitHub delivery have one owner. No VPS deploy is performed.
 
 ```
-export REPORT_DATA=/var/lib/tube360-reports
+export REPORT_DATA=/var/lib/lmiptv360-reports
 # Optional: without BOTH settings, receive/count locally and do not contact GitHub.
-export REPORT_TRIAGE_REPO=revive360/tube360-reports
+export REPORT_TRIAGE_REPO=revive360/lmiptv360-reports
 export GITHUB_TOKEN=...  # fine-grained: Metadata read, Issues read/write, only this private repo
 python3 tools/error-reports/receiver.py
 ```
@@ -17,7 +17,7 @@ missing token, or a repo that GitHub reports as public prevents all issue writes
 including summaries. Create the `crash-report` label in the private repo first.
 
 The listener defaults to 127.0.0.1:8080. Terminate HTTPS at your reverse proxy for
-`https://tube360.hypermind.space/api/report`. Forward only POST `/api/report`;
+`https://lmiptv360.hypermind.space/api/report`. Forward only POST `/api/report`;
 limit bodies to 64 KiB, disable access/error logs containing IPs, and do not cache.
 Do not expose the HTTP listener to the internet. For one local reverse proxy, set
 `REPORT_TRUSTED_PROXIES=127.0.0.1` and **overwrite** `X-Real-IP` with the proxy's peer

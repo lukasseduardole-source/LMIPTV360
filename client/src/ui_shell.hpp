@@ -202,7 +202,7 @@ inline void UiContext::logoutInput() {
   if (in.hit(Input::A) && !accountBusy) requestAccount("/api/account/logout");
 }
 
-// A sai do app; B volta ao trilho. Nada além do A fecha o Tube360 (um toque sem querer no ícone de energia não perde a sessão).
+// A sai do app; B volta ao trilho. Nada além do A fecha o LMIPTV360 (um toque sem querer no ícone de energia não perde a sessão).
 inline void UiContext::quitInput() {
   if (in.hit(Input::B)) quitPanel = false;
   else if (in.hit(Input::A)) { quitPanel = false; quit = true; }

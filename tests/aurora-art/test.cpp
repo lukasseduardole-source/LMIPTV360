@@ -242,10 +242,10 @@ static void testTree(const fs::path& where) {
   // 5: um item com o nome de arquivo é uma pasta: não é arquivo
   fs::create_directories(t.folder("58545542_00000005") / "GC58545542.asset");
   t.placeholders("58545542_00000005", false, true, true);
-  // 6: outro título, com placeholders (inclusive com o nome de arquivo do Tube360): intocado
+  // 6: outro título, com placeholders (inclusive com o nome de arquivo do LMIPTV360): intocado
   t.placeholders("4D530919_00000001");
   put(t.folder("4D530919_00000001") / "GC4D530919.asset", placeholder);
-  // 7: nomes parecidos que não são pasta do Tube360, e um ARQUIVO com nome de pasta
+  // 7: nomes parecidos que não são pasta do LMIPTV360, e um ARQUIVO com nome de pasta
   t.placeholders("58545542_0000001");
   t.placeholders("58545542_000000001");
   t.placeholders("58545542_0000000Z");
@@ -561,7 +561,7 @@ static void testEmbedded(const fs::path& where) {
   static Bytes packed; static uint32_t hash; static size_t size;
   {
     size_t pk = 0; uint32_t h = 0; size_t sz = 0;
-    const unsigned char* p = tube360_aurora_art("GL58545542.asset", &pk, &sz, &h);
+    const unsigned char* p = lmiptv360_aurora_art("GL58545542.asset", &pk, &sz, &h);
     packed.assign(p, p + pk); hash = h; size = sz;
   }
   static int mode;

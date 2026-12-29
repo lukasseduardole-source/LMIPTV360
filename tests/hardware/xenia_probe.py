@@ -32,7 +32,7 @@ try:
             assert ready.select(5), 'Xvfb did not return a display'
             display = ':' + xserver.stdout.readline().decode().strip()
         assert display[1:].isdigit(), display
-        for title in ('tube360', 'tube360-launcher'):
+        for title in ('lmiptv360', 'lmiptv360-launcher'):
             folder = base / title
             folder.mkdir(exist_ok=True)
             for font in (ROOT / 'client/assets').glob('inter-*.ttf'):

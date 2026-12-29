@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Avatar redondo e metadados da página de canal, no app de PC de verdade (offscreen, rede fechada, conta de mentira).
 
-Uso: avatar.py <pasta de trabalho> [--prints PASTA] [--label NOME] [--binary tube360-replay] [--only cena ...]
-  --binary  o `tube360-replay` a usar (padrão: o de <trabalho>/_B, ligado com o client/build desta árvore). Para o "antes", passe o da base
+Uso: avatar.py <pasta de trabalho> [--prints PASTA] [--label NOME] [--binary lmiptv360-replay] [--only cena ...]
+  --binary  o `lmiptv360-replay` a usar (padrão: o de <trabalho>/_B, ligado com o client/build desta árvore). Para o "antes", passe o da base
             (release-043) e `--label antes`.
 Cenas: search (cartão do canal em destaque, 76 px lógicos) e channel/channel-videos (avatar do cabeçalho de 72 px e os cartões), em
 1280x720, 1920x1080 e 640x480 (SD 4:3). O avatar de teste é quadrado, de borda magenta lisa: a cobertura de cada pixel sai do canal vermelho.
@@ -86,7 +86,7 @@ def disc_metrics(image):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('work'); ap.add_argument('--prints', default=None); ap.add_argument('--label', default='depois')
-    ap.add_argument('--binary', default=None, help='tube360-replay da base (para o "antes"); o replay da árvore em teste serve de rede fechada')
+    ap.add_argument('--binary', default=None, help='lmiptv360-replay da base (para o "antes"); o replay da árvore em teste serve de rede fechada')
     ap.add_argument('--only', nargs='*', default=[])
     a = ap.parse_args()
     work = Path(a.work).resolve(); work.mkdir(parents=True, exist_ok=True)

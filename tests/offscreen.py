@@ -1,6 +1,6 @@
 """Roda o app de PC de verdade (offscreen, rede fechada, sem conta real) e devolve a imagem e o log: o que client/src/yt/tests/comments-ui e
 tests/player/ui-test.py fazem, num helper só para os testes de ícones de botão e de teclado.
-O executável é o `tube360-replay` de client/src/yt/bench/search-account/prepare.py: os objetos do produto, com o transporte HTTPS trocado por gravações."""
+O executável é o `lmiptv360-replay` de client/src/yt/bench/search-account/prepare.py: os objetos do produto, com o transporte HTTPS trocado por gravações."""
 import json
 import os
 import shutil
@@ -16,7 +16,7 @@ def prepare(root, work, long_video=False):
     """Liga o replay com o código desta árvore (precisa de client/build pronto). `long_video`: vídeo de 120 s, para a captura não pegar o fim dele.
     As barras SMPTE são estáticas: o quadro é o mesmo em qualquer instante, então duas capturas só diferem no que a interface desenhou."""
     b = Path(work) / '_B'
-    if not (b / 'tube360-replay').exists():
+    if not (b / 'lmiptv360-replay').exists():
         subprocess.run([sys.executable, str(root / 'client/src/yt/bench/search-account/prepare.py'), str(b)], check=True, stdout=subprocess.DEVNULL)
     if long_video and not (b / 'replay/.long-video').exists():
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'smptebars=size=1920x800:rate=24:duration=120', '-an', '-c:v', 'libx264', '-threads', '2',
@@ -52,7 +52,7 @@ def shoot(root, b, folder, name, *, lang='en', size=0, height=720, sd=False, sty
                XT_SHOT_FRAME='2147483647', F47_REPLAY=str(b / 'replay'), XT_ACCOUNT_FIXTURES=str(b / 'accounts'), F47_AUDIT=str(assets / 'audit.txt'))
     env.update({k: str(v) for k, v in env_extra.items()})
     with (assets / 'log.txt').open('w') as log:
-        subprocess.run([str(binary or b / 'tube360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=int(os.environ.get('OFFSCREEN_TIMEOUT', '90')), check=True)
+        subprocess.run([str(binary or b / 'lmiptv360-replay')], env=env, cwd=assets, stdout=log, stderr=subprocess.STDOUT, timeout=int(os.environ.get('OFFSCREEN_TIMEOUT', '90')), check=True)
     image = Image.open(assets / 'screen.ppm').convert('RGB')
     return dict(image=image, log=(assets / 'log.txt').read_text(), audit=(assets / 'audit.txt').read_text() if (assets / 'audit.txt').exists() else '',
                 assets=assets, settings=(assets / 'settings.txt').read_text())

@@ -34,7 +34,7 @@ const char* const ExLoadedImageName=image;
 static EX_TITLE_TERMINATE_REGISTRATION* registration;
 static _Thread_local int in_callback;
 static int raw=-1, write_fail, registrations, removals;
-uint64_t tube360_boot_test_time_base(void){return UINT64_C(49875000)*100;}
+uint64_t lmiptv360_boot_test_time_base(void){return UINT64_C(49875000)*100;}
 FILE* __real_fopen(const char*,const char*);
 FILE* __wrap_fopen(const char* path,const char* mode) {
     assert(!in_callback);
@@ -45,8 +45,8 @@ void* __real_malloc(size_t);
 void* __wrap_malloc(size_t n){assert(!in_callback);return __real_malloc(n);}
 int __real_pthread_mutex_lock(pthread_mutex_t*);
 int __wrap_pthread_mutex_lock(pthread_mutex_t* m){assert(!in_callback);return __real_pthread_mutex_lock(m);}
-void tube360_boot_raw_close(void){}
-void tube360_video_policy_init(void){}
+void lmiptv360_boot_raw_close(void){}
+void lmiptv360_video_policy_init(void){}
 void ExRegisterTitleTerminateNotification(EX_TITLE_TERMINATE_REGISTRATION* value,uint32_t create) {
     if(create){assert(!registration);registration=value;++registrations;}
     else {assert(registration==value);registration=NULL;++removals;}
@@ -73,7 +73,7 @@ NTSTATUS NtFlushBuffersFile(HANDLE h,IO_STATUS_BLOCK* io){assert(in_callback && 
 NTSTATUS NtClose(HANDLE h){assert(in_callback && h==77);assert(!close(raw));raw=-1;return 0;}
 int main(int argc,char** argv) {
     assert(argc==3);
-    snprintf(image,sizeof(image),"%stube360.xex",argv[1]);
+    snprintf(image,sizeof(image),"%slmiptv360.xex",argv[1]);
     snprintf(expected,sizeof(expected),"%ssession.txt",argv[1]);
     boot_open("","app");boot_session_version(33,"0.3.3");
     // Same registration as main.cpp; exercise xsdk's real dispatch/unregister too.
@@ -168,7 +168,7 @@ void xsdk_log_close(void){assert(!registration);++closes;}
 NTSTATUS xsdk_thread_sleep(uint32_t ms){(void)ms;assert(0);return 0;}
 void XamLoaderLaunchTitle(const char* path,uint32_t flags) {
     assert(!registration && !callbacks && closes==4 && !flags);
-    assert(!strcmp(path,"game:\\tube360.xex"));longjmp(finished,1);
+    assert(!strcmp(path,"game:\\lmiptv360.xex"));longjmp(finished,1);
 }
 void XamLoaderTerminateTitle(void) {
     // Model the kernel notification; xsdk's registration and removal code is real.
@@ -182,7 +182,7 @@ int main(int argc,char** argv) {
     if(!setjmp(finished)) {
         xsdk_on_terminate(callback);
         if(!strcmp(mode,"system") || !strcmp(mode,"direct-xam"))XamLoaderTerminateTitle();
-        if(!strcmp(mode,"launch"))xsdk_exit_launching("game:\\tube360.xex");
+        if(!strcmp(mode,"launch"))xsdk_exit_launching("game:\\lmiptv360.xex");
         if(!strcmp(mode,"abort"))reviewed_sdk_kill(1,6);
         reviewed_newlib_exit(0);
     }
@@ -198,13 +198,13 @@ int main(int argc,char** argv) {
 class Adversarial(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temporary = tempfile.TemporaryDirectory(prefix='tube360-f56-adversarial-')
+        cls.temporary = tempfile.TemporaryDirectory(prefix='lmiptv360-f56-adversarial-')
         cls.base = Path(cls.temporary.name)
         native = cls.base / 'native.c'
         native.write_text(NATIVE)
         cls.native = cls.base / 'native'
         subprocess.run(['cc', '-std=c11', '-D_POSIX_C_SOURCE=200809L', '-D__XSDK__',
-                        '-DTUBE360_BOOT_TEST_TIME_BASE',
+                        '-DLMIPTV360_BOOT_TEST_TIME_BASE',
                         '-I' + str(ROOT / 'client/src'), '-I' + str(SDK / 'include'),
                         str(native), str(ROOT / 'client/src/boot_log.c'), str(SDK / 'src/terminate.c'),
                         '-pthread', '-Wl,--wrap=fopen', '-Wl,--wrap=malloc',
@@ -213,7 +213,7 @@ class Adversarial(unittest.TestCase):
         cpp.write_text(LAUNCHER)
         cls.launcher = cls.base / 'launcher'
         libraries = []
-        for name in ('libtube360-update-core.a', 'libtube360-boot.a', 'libmbedcrypto.a'):
+        for name in ('liblmiptv360-update-core.a', 'liblmiptv360-boot.a', 'libmbedcrypto.a'):
             matches = list(BUILD.rglob(name))
             assert len(matches) == 1, (name, matches)
             libraries.append(str(matches[0]))
@@ -237,9 +237,9 @@ class Adversarial(unittest.TestCase):
         result = subprocess.run([str(self.launcher)], input=json.dumps(request), capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
 
-    def terminate(self, mode, root='\\Device\\Mass0\\Apps with spaces\\Tube360\\'):
+    def terminate(self, mode, root='\\Device\\Mass0\\Apps with spaces\\LMIPTV360\\'):
         folder = Path(tempfile.mkdtemp(dir=self.base, prefix=mode + '-'))
-        (folder / 'tube360.xex').write_bytes(b'XEX2fixture')
+        (folder / 'lmiptv360.xex').write_bytes(b'XEX2fixture')
         subprocess.run([str(self.native), root, mode], cwd=folder, check=True)
         marker = (folder / 'session.txt').read_text()
         result = self.query(op='launch', dir=str(folder) + '/')
@@ -267,9 +267,9 @@ class Adversarial(unittest.TestCase):
         self.assertEqual(result['posts'], 1)
 
     def test_system_exit_hdd_usb_and_in_progress_writer(self):
-        for mode, root in [('system', '\\Device\\Harddisk0\\Partition1\\Apps\\Tube360\\'),
-                           ('already-clean', '\\Device\\Mass0\\Apps with spaces\\Tube360\\'),
-                           ('during-write', '\\Device\\Mass0\\Apps with spaces\\Tube360\\')]:
+        for mode, root in [('system', '\\Device\\Harddisk0\\Partition1\\Apps\\LMIPTV360\\'),
+                           ('already-clean', '\\Device\\Mass0\\Apps with spaces\\LMIPTV360\\'),
+                           ('during-write', '\\Device\\Mass0\\Apps with spaces\\LMIPTV360\\')]:
             with self.subTest(mode=mode):
                 marker, result = self.terminate(mode, root)
                 if mode == 'already-clean':

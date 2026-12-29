@@ -1,4 +1,4 @@
-/* Tube360 static build configuration; upstream sources are unmodified. */
+/* LMIPTV360 static build configuration; upstream sources are unmodified. */
 #ifndef FRIBIDI_CONFIG_H
 #define FRIBIDI_CONFIG_H
 #define FRIBIDI "fribidi"

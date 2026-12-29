@@ -16,7 +16,7 @@ def call(*args, success=True):
     return result
 
 
-with tempfile.TemporaryDirectory(prefix='tube360-publisher-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-publisher-') as temporary:
     folder = Path(temporary)
     key = folder / 'key.pem'
     call('--key', key, 'keygen')
@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-publisher-') as temporary:
     payload.write_bytes(b'XEX2test publisher payload')
     output = folder / 'app.json'
     args = ['--key', key, 'manifest', payload, '--build', '42', '--version', '0.3.2',
-            '--url', 'https://github.com/PedroHenrique0713/tube360/releases/download/v0.3.2/tube360.xex',
+            '--url', 'https://github.com/PedroHenrique0713/lmiptv360/releases/download/v0.3.2/lmiptv360.xex',
             '--notes-en', 'Exact packaged payload.', '--notes-pt', 'Payload exato do pacote.', '--output', output]
     call(*args)
     data = json.loads(output.read_bytes())
@@ -43,22 +43,22 @@ with tempfile.TemporaryDirectory(prefix='tube360-publisher-') as temporary:
                     '-in', str(output), '-sigfile', str(binary_signature)], check=True, capture_output=True)
     saved = output.read_bytes()
     for owner in ('revive360', 'PedroHenrique0713'):
-        for origin, path in (('github.com', 'releases/download/v0.3.2/tube360.xex'),
-                             ('raw.githubusercontent.com', 'rules/tube360.xex')):
+        for origin, path in (('github.com', 'releases/download/v0.3.2/lmiptv360.xex'),
+                             ('raw.githubusercontent.com', 'rules/lmiptv360.xex')):
             changed = args.copy()
-            changed[changed.index('--url') + 1] = f'https://{origin}/{owner}/tube360/{path}'
+            changed[changed.index('--url') + 1] = f'https://{origin}/{owner}/lmiptv360/{path}'
             call(*changed)
             assert json.loads(output.read_bytes())['url'] == changed[changed.index('--url') + 1]
     call(*args)
     for flag, value in [('--build', '0'), ('--version', 'has spaces'), ('--notes-en', 'line\nbreak'),
                         ('--url', 'http://127.0.0.1:8266/good.xex'),
-                        ('--url', 'https://github.com/attacker/tube360/releases/app.xex'),
-                        ('--url', 'https://github.com/revive360/tube360-evil/releases/app.xex'),
-                        ('--url', 'https://github.com.evil.example/revive360/tube360/releases/x'),
-                        ('--url', 'https://raw.githubusercontent.com/revive360/tube360/%2e%2e/x'),
-                        ('--url', 'https://github.com:443/revive360/tube360/releases/x'),
-                        ('--url', 'https://github.com/revive360/tube360/releases/x#fragment'),
-                        ('--url', 'https://github.com@evil.example/PedroHenrique0713/tube360/releases/x')]:
+                        ('--url', 'https://github.com/attacker/lmiptv360/releases/app.xex'),
+                        ('--url', 'https://github.com/revive360/lmiptv360-evil/releases/app.xex'),
+                        ('--url', 'https://github.com.evil.example/revive360/lmiptv360/releases/x'),
+                        ('--url', 'https://raw.githubusercontent.com/revive360/lmiptv360/%2e%2e/x'),
+                        ('--url', 'https://github.com:443/revive360/lmiptv360/releases/x'),
+                        ('--url', 'https://github.com/revive360/lmiptv360/releases/x#fragment'),
+                        ('--url', 'https://github.com@evil.example/PedroHenrique0713/lmiptv360/releases/x')]:
         changed = args.copy()
         changed[changed.index(flag) + 1] = value
         call(*changed, success=False)

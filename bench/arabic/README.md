@@ -6,7 +6,7 @@ Do repositório, com SDL3/Vulkan e FFmpeg de desenvolvimento (ou `FFMPEG_PREFIX`
 
 ```sh
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j2 --target tube360 arabic-text-test arabic-render-test display-layout-test
+cmake --build client/build -j2 --target lmiptv360 arabic-text-test arabic-render-test display-layout-test
 client/build/arabic-text-test
 SDL_VIDEO_DRIVER=offscreen client/build/arabic-render-test "$PWD/client/assets"
 client/build/display-layout-test client/src/yt
@@ -17,7 +17,7 @@ python3 bench/arabic/e2e.py .work/arabic
 
 A máquina da frota reutilizou o FFmpeg já compilado de `f5-h264` em `FFMPEG_PREFIX` para poupar compilação;
 nenhum arquivo desse outro worktree foi alterado. Todas as demais dependências/builds ficam neste worktree.
-Os testes não leem `~/.config/tube360`, cache real, contas nem console. O executável de replay religa os objetos
+Os testes não leem `~/.config/lmiptv360`, cache real, contas nem console. O executável de replay religa os objetos
 do **produto** e substitui somente HTTPS. Pedidos sem gravação falham fechados. HOME e XDG são isolados.
 
 - `arabic-text-test`: formas contextuais/isoladas, quatro lam-alef, quebra de junção, harakat, bidi misto,
@@ -46,11 +46,11 @@ medições/ajustes de título sem nova preparação do texto.
 A compilação do console usa o lock compartilhado (não executa nem instala no Xbox):
 
 ```sh
-TUBE360_BUILD_ENV="$PWD/.work/arabic/build.env" \
-  flock ~/.cache/tube360-frota-xbox.lock \
+LMIPTV360_BUILD_ENV="$PWD/.work/arabic/build.env" \
+  flock ~/.cache/lmiptv360-frota-xbox.lock \
   systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=1G tools/build-xbox.sh
 python3 tools/package-xbox.py --version 0.3.2-f36 --output-dir .work/arabic/package
-python3 tests/update/package-test.py .work/arabic/package/tube360-v0.3.2-f36-xbox360.zip
+python3 tests/update/package-test.py .work/arabic/package/lmiptv360-v0.3.2-f36-xbox360.zip
 ```
 
 O arquivo de ambiente local contém somente caminhos de toolchain/SDK, nunca a chave privada do usuário.

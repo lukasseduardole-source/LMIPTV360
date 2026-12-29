@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Receptor Tube360; biblioteca padrão, sem logs de acesso ou IP persistente."""
+"""Receptor LMIPTV360; biblioteca padrão, sem logs de acesso ou IP persistente."""
 import collections
 import hashlib
 import hmac
@@ -22,7 +22,7 @@ QUOTA = 200 * 1024 * 1024
 LEGACY_FIELDS = {'version', 'build', 'hardware', 'screen', 'error', 'log'}
 FIELDS = LEGACY_FIELDS | {'category', 'installation_id'}
 CATEGORIES = {'crash', 'startup', 'network', 'youtube', 'other'}
-# Só builds do Tube360 (0.x.y, com ou sem sufixo de teste); cópias renomeadas não entram na triagem.
+# Só builds do LMIPTV360 (0.x.y, com ou sem sufixo de teste); cópias renomeadas não entram na triagem.
 OFFICIAL_VERSION = re.compile(r'0\.\d+\.\d+(?:-[A-Za-z0-9._\[\]-]+)?')
 FOREIGN_MARK = re.compile(r'mod|ultra|replay|fork', re.I)
 
@@ -253,7 +253,7 @@ class Store:
                     continue
             code, raw, point = row
             data = json.loads(raw)
-            body = '<!-- tube360-signature:' + signature + ' -->\n'
+            body = '<!-- lmiptv360-signature:' + signature + ' -->\n'
             body += f"Reports (30 days): {count}\nDistinct installations (30 days): {installations}\nLatest receipt: {code}\nPoint: {point}\n\n"
             # Campos e linhas são dados literais, inclusive quebras/Markdown enviados pelo cliente.
             metadata = '\n'.join(k + ': ' + data[k] for k in ('category', 'version', 'build', 'hardware', 'screen', 'error'))
@@ -265,7 +265,7 @@ class Store:
                 continue
             try:
                 version = re.sub(r'[^A-Za-z0-9_.+-]', '?', data['version'])
-                issue = self.github.upsert('tube360-signature:' + signature, (data['category'].title() + ' ' + version + ': ' + point)[:160], body)
+                issue = self.github.upsert('lmiptv360-signature:' + signature, (data['category'].title() + ' ' + version + ': ' + point)[:160], body)
             except (OSError, ValueError, urllib.error.URLError):
                 continue
             with self.lock:
@@ -282,7 +282,7 @@ class Store:
         if not rows:
             return
         through = time.strftime('%Y-%m-%d', time.gmtime(day * 86400))
-        body = '<!-- tube360-daily-summary -->\n<!-- tube360-summary-through:' + through + ' -->\n'
+        body = '<!-- lmiptv360-daily-summary -->\n<!-- lmiptv360-summary-through:' + through + ' -->\n'
         body += 'Completed UTC days through ' + through + '\n\nDate | Category | Version | Reports\n--- | --- | --- | ---\n'
         # Cada versão é texto, sem Markdown/menções vindas do cliente.
         for date, category, version, total in rows:
@@ -296,7 +296,7 @@ class Store:
                 break
             recent.append(line); used += len(line) + 1
         lines = header + list(reversed(recent))
-        issue = self.github.upsert('tube360-daily-summary', 'Tube360 daily error summary', '\n'.join(lines))
+        issue = self.github.upsert('lmiptv360-daily-summary', 'LMIPTV360 daily error summary', '\n'.join(lines))
         with self.lock:
             self.db.execute('INSERT INTO summary VALUES (?,?,?) ON CONFLICT(repo) DO UPDATE SET day=excluded.day,issue=excluded.issue', (self.github.repo, day, issue))
             self.db.commit()
@@ -319,7 +319,7 @@ class GitHub:
         raw = None if data is None else json.dumps(data).encode()
         req = urllib.request.Request(self.base + path, data=raw, method=method, headers={
             'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'Tube360-error-receiver',
+            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'LMIPTV360-error-receiver',
             'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=8) as response:
             return json.load(response)

@@ -20,7 +20,7 @@ import offscreen
 
 PNG = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else ROOT.parent / 'rodada-042/prints-i'
 WANTED = set(sys.argv[3:])
-WORK = Path(os.environ.get('TUBE360_TEST_WORK') or tempfile.mkdtemp(prefix='tube360-keyboard-arabic-'))
+WORK = Path(os.environ.get('LMIPTV360_TEST_WORK') or tempfile.mkdtemp(prefix='lmiptv360-keyboard-arabic-'))
 PNG.mkdir(parents=True, exist_ok=True)
 B = offscreen.prepare(ROOT, WORK)
 
@@ -173,5 +173,5 @@ if __name__ == '__main__':
         done('troca-idioma')
 
     print('PASS keyboard-arabic', len(results), 'casos ->', PNG)
-    if not os.environ.get('TUBE360_TEST_WORK'):
+    if not os.environ.get('LMIPTV360_TEST_WORK'):
         shutil.rmtree(WORK, ignore_errors=True)

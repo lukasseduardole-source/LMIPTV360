@@ -44,7 +44,7 @@ for threads in (4, 5, 6):
     for nonref in (0, 1):
         write(f"configs/mask7-{threads}-{'nonref' if nonref else 'full'}.txt", f"7 {threads} {nonref}\n")
 if not args.cpu_only:
-    copy(root / "client/build-x360/tube360.xex", "app/tube360.xex")
+    copy(root / "client/build-x360/lmiptv360.xex", "app/lmiptv360.xex")
     for source in sorted((root / "client/assets").glob("inter-*.ttf")):
         copy(source, "app/" + source.name)
     write("app/settings.txt", "lang=pt\nquality=720\nvideo_mode=1080p30\noutput_height=1080\nsound=tv\n")
@@ -52,7 +52,7 @@ if not args.cpu_only:
     write("app/autoplay.txt", "4p_9OPKgcDE 31\n")
     write("app/f33-playback.txt", "120 10\n")
 result = dict(stage=str(stage), files=files, executed_on_console=False,
-              recipe_id=(root / "bench/cpu-floor/.work/app-build/.work/ffmpeg-xbox/.tube360-source-id").read_text().strip())
+              recipe_id=(root / "bench/cpu-floor/.work/app-build/.work/ffmpeg-xbox/.lmiptv360-source-id").read_text().strip())
 (bench / "results/artifacts.json").write_text(json.dumps(result, indent=2) + "\n")
 print(stage)
 print("Prepared", len(files), "files; no console access")

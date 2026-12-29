@@ -14,7 +14,7 @@ const settle = p => p.waitForFunction(() => !window.gsap?.isTweening('.hero-intr
    const errors = []; page.on('pageerror', error => errors.push(error.message));
    await page.route('https://api.github.com/**', r => r.fulfill({ status: 403, json: {} }));
    await page.goto(root + (lang === 'en' ? '/' : '/pt-br/'));
-   await page.waitForFunction(() => document.documentElement.dataset.tube360Ready === 'true');
+   await page.waitForFunction(() => document.documentElement.dataset.lmiptv360Ready === 'true');
    await page.evaluate(() => document.fonts.ready); await settle(page);
    const metrics = await page.evaluate(() => ({
     width: document.documentElement.scrollWidth,
@@ -114,7 +114,7 @@ const settle = p => p.waitForFunction(() => !window.gsap?.isTweening('.hero-intr
   }
   // Refresh after an expired session; release date follows the newest stable release.
   const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'en' }); const page = await context.newPage(); let calls = 0;
-  await page.addInitScript(() => sessionStorage.setItem('tube360.github.v2', JSON.stringify({ attempted: true, fetchedAt: Date.now() - 301000, downloads: 3, repo: { stargazers_count: 2 } })));
+  await page.addInitScript(() => sessionStorage.setItem('lmiptv360.github.v2', JSON.stringify({ attempted: true, fetchedAt: Date.now() - 301000, downloads: 3, repo: { stargazers_count: 2 } })));
   await page.route('https://api.github.com/**', route => {
    calls++;
    return route.fulfill({ json: route.request().url().includes('/releases?') ? [
@@ -134,7 +134,7 @@ const settle = p => p.waitForFunction(() => !window.gsap?.isTweening('.hero-intr
    Object.defineProperty(navigator, 'getGamepads', { value: () => [window.pad] });
   });
   await gp.route('https://api.github.com/**', route => route.fulfill({ status: 403, json: {} }));
-  await gp.goto(root); await gp.waitForFunction(() => document.documentElement.dataset.tube360Ready === 'true');
+  await gp.goto(root); await gp.waitForFunction(() => document.documentElement.dataset.lmiptv360Ready === 'true');
   async function press(index) { await gp.evaluate(i => { pad.buttons[i].pressed = true; }, index); await gp.waitForTimeout(60); await gp.evaluate(i => { pad.buttons[i].pressed = false; }, index); await gp.waitForTimeout(60); }
   await press(3); assert.equal(await gp.getAttribute('#tv', 'data-state'), 'search'); await press(4); assert.equal(await gp.getAttribute('#tv', 'data-state'), 'dialog');
   await press(1); await press(1); assert.equal(await gp.getAttribute('#tv', 'data-state'), 'home');

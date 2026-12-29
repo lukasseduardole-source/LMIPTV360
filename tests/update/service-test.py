@@ -28,10 +28,10 @@ def run(*args, **kwargs):
 
 
 def compile_probe(build, folder, header, name='service-probe', ui=True):
-    link = shlex.split((build / 'CMakeFiles/tube360.dir/link.txt').read_text())
+    link = shlex.split((build / 'CMakeFiles/lmiptv360.dir/link.txt').read_text())
     libs = [x if x.startswith(('/', '-')) else str(build / x)
             for x in link if x.endswith('.a') or '.so' in x or x.startswith('-l')]
-    flags = (build / 'CMakeFiles/tube360-update.dir/flags.make').read_text()
+    flags = (build / 'CMakeFiles/lmiptv360-update.dir/flags.make').read_text()
     definitions = shlex.split(flags.split('CXX_DEFINES = ', 1)[1].splitlines()[0])
     includes = shlex.split(flags.split('CXX_INCLUDES = ', 1)[1].splitlines()[0])
     includes += ['-I' + str(ROOT / 'client/third_party/monocypher'),
@@ -39,16 +39,16 @@ def compile_probe(build, folder, header, name='service-probe', ui=True):
     objects = []
     for name in ('common', 'app', 'service'):
         output = folder / (name + '.o')
-        run(link[0], '-std=c++20', '-O2', *definitions, '-DTUBE360_UPDATE_TEST_CONFIG="' + str(header) + '"',
+        run(link[0], '-std=c++20', '-O2', *definitions, '-DLMIPTV360_UPDATE_TEST_CONFIG="' + str(header) + '"',
             *includes, '-c', ROOT / f'client/src/update/{name}.cpp', '-o', output)
         objects.append(output)
     binary = folder / name
-    run(link[0], '-std=c++20', '-O2', *definitions, *includes, '-DTUBE360_UPDATE_TEST_CONFIG="' + str(header) + '"',
+    run(link[0], '-std=c++20', '-O2', *definitions, *includes, '-DLMIPTV360_UPDATE_TEST_CONFIG="' + str(header) + '"',
         ROOT / 'tests/update/service.cpp', *objects, *libs, '-o', binary)
     # O renderer e os objetos de produção permanecem intactos; só este binário usa a chave descartável.
     if ui:
-        run(link[0], build / 'CMakeFiles/tube360-main.dir/src/main.cpp.o', *objects, *libs,
-            '-o', folder / 'tube360-ui')
+        run(link[0], build / 'CMakeFiles/lmiptv360-main.dir/src/main.cpp.o', *objects, *libs,
+            '-o', folder / 'lmiptv360-ui')
     return binary
 
 
@@ -69,7 +69,7 @@ def main():
     server.daemon_threads = True
     base = f'http://127.0.0.1:{server.server_port}/'
     header = folder / 'test-config.hpp'
-    header.write_text('#define TUBE360_UPDATE_TEST_KEY "' + public + '"\n#define TUBE360_UPDATE_TEST_BASE "' + base + '"\n')
+    header.write_text('#define LMIPTV360_UPDATE_TEST_KEY "' + public + '"\n#define LMIPTV360_UPDATE_TEST_BASE "' + base + '"\n')
     binary = compile_probe(a.build.resolve(), folder, header)
     # Segunda sonda: build com a chave das regras v2 (descartável), para o pacote cifrado servido em /rules/v2/.
     rules_key = os.urandom(32).hex()
@@ -77,7 +77,7 @@ def main():
     keyed_folder = folder / 'keyed'
     keyed_folder.mkdir(exist_ok=True)
     keyed_header = keyed_folder / 'test-config.hpp'
-    keyed_header.write_text(header.read_text() + '#define TUBE360_UPDATE_TEST_RULES_KEY "' + rules_key + '"\n')
+    keyed_header.write_text(header.read_text() + '#define LMIPTV360_UPDATE_TEST_RULES_KEY "' + rules_key + '"\n')
     keyed_binary = compile_probe(a.build.resolve(), keyed_folder, keyed_header, ui=False)
     defaults = json.loads((ROOT / 'client/src/yt/rules-default.json').read_text())
     defaults['version'] = 5
@@ -99,7 +99,7 @@ def main():
                 target = Path(run_folder) / (scenario + '-' + mode)
                 target.mkdir()
                 if mode != 'legacy':
-                    (target / 'tube360.xex').write_bytes(b'XEX2original')
+                    (target / 'lmiptv360.xex').write_bytes(b'XEX2original')
                 if mode == 'auto':
                     (target / 'update-auto.txt').write_text('on\n')
                 if mode == 'corrupt':
@@ -112,21 +112,21 @@ def main():
             (folder / 'scenario.txt').write_text('bad-signature')
             target = Path(run_folder) / 'nokey'
             target.mkdir()
-            (target / 'tube360.xex').write_bytes(b'XEX2original')
+            (target / 'lmiptv360.xex').write_bytes(b'XEX2original')
             run(binary, target, 'nokey', timeout=20)
             assert '/rules/v2/' not in (folder / 'requests.log').read_text()
             print('PASS no key: remote rules disabled, v2 never requested', flush=True)
             (folder / 'scenario.txt').write_text('bad-signature')
             target = Path(run_folder) / 'keyed'
             target.mkdir()
-            (target / 'tube360.xex').write_bytes(b'XEX2original')
+            (target / 'lmiptv360.xex').write_bytes(b'XEX2original')
             run(keyed_binary, target, 'rules', timeout=20)
             assert '/rules/v2/rules.v2.bin' in (folder / 'requests.log').read_text()
             print('PASS keyed build: sealed rules fetched from /rules/v2/ and activated', flush=True)
         # A build pública continua sem a chave e sem a origem HTTP compiladas na bancada.
-        production = (a.build / 'tube360').read_bytes()
+        production = (a.build / 'lmiptv360').read_bytes()
         assert public.encode() not in production
-        assert b'TUBE360-DISPOSABLE-UPDATE-TEST' not in production
+        assert b'LMIPTV360-DISPOSABLE-UPDATE-TEST' not in production
         assert base.encode() not in production
         assert b'update-auto.txt' not in production and b'TEST auto-download requested' not in production
         print('PASS production trust and file-trigger isolation; 9 worker HTTP scenarios', flush=True)
@@ -137,7 +137,7 @@ def main():
     # Fixture visual assinada com a mesma chave descartável. HTTP será servido por um processo separado no QA.
     run(sys.executable, ROOT / 'tests/update/ui-fixture.py', folder / 'ui', '--key', key,
         '--build', 6000, '--version', '0.3.2-f26-candidate')
-    print('Visual binary:', folder / 'tube360-ui')
+    print('Visual binary:', folder / 'lmiptv360-ui')
     print('Visual origin:', base)
 
 

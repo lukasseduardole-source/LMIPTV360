@@ -1,4 +1,4 @@
-"""Exerce tube360_set_output real do V4X preparado com o parser real, sem GPU/MMIO."""
+"""Exerce lmiptv360_set_output real do V4X preparado com o parser real, sem GPU/MMIO."""
 from pathlib import Path
 import argparse
 import os
@@ -15,29 +15,29 @@ base = a.evidence.resolve()
 base.mkdir(parents=True, exist_ok=True)
 sdk = ROOT / '.work/native-display/xsdk'
 source = a.source.read_text()
-start = source.index('int tube360_set_output(int height)')
+start = source.index('int lmiptv360_set_output(int height)')
 brace = source.index('{', start)
 end, depth = brace + 1, 1
 while depth:
     depth += (source[end] == '{') - (source[end] == '}')
     end += 1
 function = source[start:end]
-helper_start = source.find('static float tube360_raster_aspect')
+helper_start = source.find('static float lmiptv360_raster_aspect')
 if helper_start >= 0:
-    function = source[helper_start:source.index('int tube360_set_output', helper_start)] + function
+    function = source[helper_start:source.index('int lmiptv360_set_output', helper_start)] + function
 prefix = '''#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdarg.h>
 #include "xsdk/kernel.h"
-#include "xsdk/tube360_video.h"
+#include "xsdk/lmiptv360_video.h"
 #include "board_sim.h"
-uint32_t tube360_display_width=1280,tube360_display_height=720;
-int tube360_display_kernel;static float tube360_display_aspect;
-XsdkDisplayMode tube360_display_mode(XsdkDisplayMode requested){return tube360_board_sim_sd()?XSDK_DISPLAY_KERNEL:requested;}
-bool tube360_display_kernel_extent(uint32_t* width,uint32_t* height){int w=0,h=0;tube360_board_sim_extent(1080,0,&w,&h);*width=w;*height=h;return w>0 && h>0;}
+uint32_t lmiptv360_display_width=1280,lmiptv360_display_height=720;
+int lmiptv360_display_kernel;static float lmiptv360_display_aspect;
+XsdkDisplayMode lmiptv360_display_mode(XsdkDisplayMode requested){return lmiptv360_board_sim_sd()?XSDK_DISPLAY_KERNEL:requested;}
+bool lmiptv360_display_kernel_extent(uint32_t* width,uint32_t* height){int w=0,h=0;lmiptv360_board_sim_extent(1080,0,&w,&h);*width=w;*height=h;return w>0 && h>0;}
 static int native;
-int tube360_native_video(void){return native;}
+int lmiptv360_native_video(void){return native;}
 const char* boot_log_path(void){return "boot-app.log";}
 void boot_event(const char* p,const char* s,const char* f,...){printf("%s %s ",p,s);va_list a;va_start(a,f);vprintf(f,a);va_end(a);puts("");}
 void xsdk_log_write(const char* f,...){(void)f;}
@@ -45,11 +45,11 @@ void VdQueryVideoMode(VIDEO_MODE* m){*m=(VIDEO_MODE){.display_width=1920,.displa
  if(getenv("FIXTURE_DASHBOARD_720")){m->display_width=1280;m->display_height=720;}}
 '''
 main = '''
-int main(int argc,char** argv){assert(argc==5);native=atoi(argv[1]);tube360_board_sim_init();
- int h=tube360_set_output(1080);assert(h==atoi(argv[3]));
- assert(tube360_display_width==(unsigned)atoi(argv[2]) && tube360_display_height==(unsigned)atoi(argv[3]));
- assert(tube360_board_sim_mapped(native)==atoi(argv[4]));
- printf("PASS real V4X output %ux%u mapped_allowed=%d\\n",tube360_display_width,tube360_display_height,tube360_board_sim_mapped(native));}
+int main(int argc,char** argv){assert(argc==5);native=atoi(argv[1]);lmiptv360_board_sim_init();
+ int h=lmiptv360_set_output(1080);assert(h==atoi(argv[3]));
+ assert(lmiptv360_display_width==(unsigned)atoi(argv[2]) && lmiptv360_display_height==(unsigned)atoi(argv[3]));
+ assert(lmiptv360_board_sim_mapped(native)==atoi(argv[4]));
+ printf("PASS real V4X output %ux%u mapped_allowed=%d\\n",lmiptv360_display_width,lmiptv360_display_height,lmiptv360_board_sim_mapped(native));}
 '''
 cases = [
     ('unchanged-native', None, 1, 1920, 1080, 1),
@@ -60,7 +60,7 @@ cases = [
     ('native-staging', 'board=corona-e\ndriver=native\nmapped=off\n', 1, 1920, 1080, 0),
     ('real-kernel-limit', 'board=corona-e\ndriver=native\nmode=1080p\n', 1, 1280, 720, 1),
 ]
-with tempfile.TemporaryDirectory(prefix='tube360-board-driver-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-board-driver-') as tmp:
     work = Path(tmp)
     (work / 'driver.c').write_text(prefix + function + main)
     exe = work / 'driver'

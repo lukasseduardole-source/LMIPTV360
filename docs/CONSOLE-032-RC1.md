@@ -6,14 +6,14 @@ A pasta local preparada fica em `.work/f41/console/`; o pacote completo em `.wor
 
 ## Preparação pelo XBDM
 
-Fechar normalmente o Tube360 antes de enviar. Usar uma pasta nova, preservando a instalação diária.
+Fechar normalmente o LMIPTV360 antes de enviar. Usar uma pasta nova, preservando a instalação diária.
 `HDD:` é o nome testado para escrita; `Hdd1:` pode listar mas negar gravação.
 
 ```bash
 cd <repo>
 F41_XBDM=<forcepush-360>/tools/xbdm.py
 F41_IP=192.168.1.50
-F41_REMOTE='HDD:\Games\Tube360-032-RC1'
+F41_REMOTE='HDD:\Games\LMIPTV360-032-RC1'
 mkdir -p .work/f41/console-logs
 python3 "$F41_XBDM" "$F41_IP" mkdir "$F41_REMOTE"
 for F41_FILE in .work/f41/console/*; do
@@ -24,13 +24,13 @@ python3 "$F41_XBDM" "$F41_IP" run "$F41_REMOTE\\default.xex"
 ```
 
 Baseline: `server=off`, som TV, Automático, SponsorBlock desligado; sem conta/Nest/board-sim.
-Oito fontes acompanham os dois XEX. O lançador é `default.xex`; o app é `tube360.xex`.
+Oito fontes acompanham os dois XEX. O lançador é `default.xex`; o app é `lmiptv360.xex`.
 No boot, exigir `model=Corona path=native` no console do dono (ou registrar o modelo efetivamente lido),
 `end app.first-frame`, `end frame.present`, fontes carregadas e ausência de falha/retorno ao Aurora.
 Arquivar os logs **antes de cada nova abertura**, pois há arquivos truncados no boot:
 
 ```bash
-for F41_LOG in tube360.log boot-app.log boot-launcher.log boot-early.log startup.log; do
+for F41_LOG in lmiptv360.log boot-app.log boot-launcher.log boot-early.log startup.log; do
   python3 "$F41_XBDM" "$F41_IP" get "$F41_REMOTE\\$F41_LOG" ".work/f41/console-logs/baseline-$F41_LOG"
 done
 ```

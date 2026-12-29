@@ -59,7 +59,7 @@ Fontes consultadas em 2026-11-24:
   [Bearer e request-time](https://github.com/sigma67/ytmusicapi/blob/7122aed7ed6331b5597d1b8d337d90a311dceec1/ytmusicapi/ytmusic.py).
   O fluxo pede `https://www.googleapis.com/auth/youtube`, usa o grant legado de
   dispositivo em `oauth2.googleapis.com`, conserva o cliente no refresh e usa
-  `WEB_REMIX`, visitante do Music e Origin do Music. O Tube360 já tem um grant
+  `WEB_REMIX`, visitante do Music e Origin do Music. O LMIPTV360 já tem um grant
   diferente, do aplicativo de TV, com escopos `http://gdata.youtube.com` e
   `youtube-paid-content`. Acrescentar escopo ao corpo do browse não altera esse
   grant. O cabeçalho `content-encoding: gzip` do helper Python não é reproduzido:
@@ -122,11 +122,11 @@ Não copiar a sessão do console para o notebook. Não testar na pasta principal
 Fechar o app antes de manipular os arquivos. Usar o gerenciador de arquivos do
 Aurora/XeXMenu para as cópias **dentro do próprio console**.
 
-1. Criar `Hdd1:\Games\Tube360-F35-test\`. Enviar para ela os binários novos
-   `client/build-x360/tube360.xex` e `client/build-x360/tube360-launcher.xex`
+1. Criar `Hdd1:\Games\LMIPTV360-F35-test\`. Enviar para ela os binários novos
+   `client/build-x360/lmiptv360.xex` e `client/build-x360/lmiptv360-launcher.xex`
    (este último com nome `default.xex`), e as quatro fontes `client/assets/inter-*.ttf`.
 2. Copiar exatamente **`Hdd1:\Games\YouTube 360\yt-console-account.json` →
-   `Hdd1:\Games\Tube360-F35-test\yt-console-account.json`**, usando o gerenciador
+   `Hdd1:\Games\LMIPTV360-F35-test\yt-console-account.json`**, usando o gerenciador
    do console. Se a instalação principal tiver outro nome, ajustar somente esse
    prefixo. Não abrir, fotografar ou exportar o conteúdo. Não copiar `nest.txt`, logs, cookies, chaves de atualização ou identidades de Cast.
 3. Criar `settings.txt` na pasta temporária com:
@@ -139,7 +139,7 @@ Aurora/XeXMenu para as cópias **dentro do próprio console**.
    audio_preference=original
    ```
 
-4. Abrir `Tube360-F35-test\default.xex`. A conta deve estar conectada sem novo
+4. Abrir `LMIPTV360-F35-test\default.xex`. A conta deve estar conectada sem novo
    código. Abrir Música. Procurar “Música da sua conta”; no log local, procurar
    `catalogo console: /api/nav, ... music=tv` (ou `music=web` se aceito). Se aparecer
    `music=public`, anotar somente a classe/status de `conta recusada`, sem token.
@@ -157,7 +157,7 @@ Aurora/XeXMenu para as cópias **dentro do próprio console**.
    grant compartilhado com a instalação principal. Se o app renovou a sessão,
    conservar a versão atualizada por cópia de volta ao arquivo principal, também
    dentro do console e com ambos os apps fechados. Apagar **toda** a pasta
-   `Tube360-F35-test`, inclusive `yt-console-account.json` e eventual `.tmp`.
+   `LMIPTV360-F35-test`, inclusive `yt-console-account.json` e eventual `.tmp`.
    Reabrir a instalação principal e confirmar que continua conectada.
 
 Se recentes/playlists/curtidas retornarem `account_music_unavailable`, não tratar

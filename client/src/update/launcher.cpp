@@ -43,7 +43,7 @@ void LauncherLog::line(const string& message) {
 }
 int launchApp(const string& directory,const string& key,LauncherHost& host) {
     host.log("inicio build="+std::to_string(buildId)+" version="+appVersion);
-    host.log("tela inicio: Tube360 – abrindo…");
+    host.log("tela inicio: LMIPTV360 – abrindo…");
     if(!host.screen()){host.log("tela erro");host.closeScreen();if(read(directory+"session.txt").rfind("open\n",0)!=0)boot_session_begin(directory.c_str(),"launcher display failed");host.fail(i18n::Key::StartupVideo,"launcher display",i18n::Key::StartupRetry);return 1;}
     host.log("tela pronta");
     auto reportStarted=millis();
@@ -63,7 +63,7 @@ int launchApp(const string& directory,const string& key,LauncherHost& host) {
         }
         if(!pending.empty()) {
             // 1,5 s de rede + 4 s de código; coleta local limitada e sem tentativas nesta partida.
-            yt::Request request;request.url=reports::endpoint;request.agent="Tube360/1.0";
+            yt::Request request;request.url=reports::endpoint;request.agent="LMIPTV360/1.0";
             request.body=pending;request.timeoutMs=1500;request.connectTimeoutMs=1000;request.maxBytes=1024;
             auto code=reports::code(host.postReport(request));
             if(!code.empty()) {
@@ -100,7 +100,7 @@ int launchApp(const string& directory,const string& key,LauncherHost& host) {
     host.log("launch falhou; verificando rollback");
     if(app.failed(error))attempt(app.executable());
     host.log("fim erro="+(error.empty()?string("launch"):error)+"; saindo para Aurora/dashboard");
-    host.fail(i18n::Key::StartupLaunch,error.empty()?"tube360.xex (launch failed)":error,i18n::Key::StartupCopy);
+    host.fail(i18n::Key::StartupLaunch,error.empty()?"lmiptv360.xex (launch failed)":error,i18n::Key::StartupCopy);
     return 1;
 }
 }

@@ -37,11 +37,11 @@ cases = [
     ('overflow', '50000000', 0, None, b'board=jasper\ndelay_ms=999999999999999999999999\n', 0),
     ('unknown-key', '50000000', 0, None, b'board=jasper\nmagic=1\n', 0),
 ]
-with tempfile.TemporaryDirectory(prefix='tube360-board-policy-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-board-policy-') as tmp:
     exe = Path(tmp) / 'test'
     for family in (5, 6, -1):
         subprocess.run(['cc', '-std=c11', '-D_POSIX_C_SOURCE=200809L', '-D__XSDK__',
-                        f'-DTUBE360_NATIVE_BOARD_ID={family}', '-I' + str(ROOT / 'client/src'),
+                        f'-DLMIPTV360_NATIVE_BOARD_ID={family}', '-I' + str(ROOT / 'client/src'),
                         '-idirafter', str(ROOT / '.work/native-display/xsdk/include'),
                         str(ROOT / 'tests/hardware/policy.c'), str(a.policy_source.resolve()),
                         str(ROOT / 'client/src/board_sim.c'), '-o', str(exe)], check=True)

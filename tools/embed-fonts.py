@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera um .c com as fontes (byte a byte, sem alterar) e tube360_embedded_font(nome): a reserva usada quando o TTF não está ao lado do xex.
+"""Gera um .c com as fontes (byte a byte, sem alterar) e lmiptv360_embedded_font(nome): a reserva usada quando o TTF não está ao lado do xex.
 
 Uso: embed-fonts.py saida.c fonte.ttf [fonte.ttf ...]"""
 from pathlib import Path
@@ -23,7 +23,7 @@ for index, path in enumerate(sorted(fonts, key=lambda p: p.name)):
 lines += ['', 'typedef struct { const char* name; const unsigned char* data; size_t size; } EmbeddedFont;', 'static const EmbeddedFont fonts[] = {']
 lines += [f'    {{"{name}", font_{index}, sizeof font_{index}}},' for name, index in table]
 lines += ['};', '',
-          'const unsigned char* tube360_embedded_font(const char* name, size_t* size) {',
+          'const unsigned char* lmiptv360_embedded_font(const char* name, size_t* size) {',
           '    for (size_t i = 0; i < sizeof fonts / sizeof fonts[0]; ++i)',
           '        if (!strcmp(fonts[i].name, name)) { *size = fonts[i].size; return fonts[i].data; }',
           '    return NULL;', '}', '']

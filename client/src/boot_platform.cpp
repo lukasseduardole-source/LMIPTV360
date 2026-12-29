@@ -31,9 +31,9 @@ const char* drive(const char* image) {
 }
 }
 static void environment(bool queryVolume) {
-    tube360_video_policy_init();
-    tube360_video_policy_log();
-    tube360_video_policy_normal_log();
+    lmiptv360_video_policy_init();
+    lmiptv360_video_policy_log();
+    lmiptv360_video_policy_normal_log();
     char cwd[1024]{};const char* current=getcwd(cwd,sizeof(cwd))?cwd:"unavailable";
 #ifdef __XSDK__
     const char* image=ExLoadedImageName?ExLoadedImageName:"unknown";

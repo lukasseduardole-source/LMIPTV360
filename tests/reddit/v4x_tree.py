@@ -56,7 +56,7 @@ def build(work, source_sdk, source_v4x, tools, mutant=None, swapchain_extra=()):
     structs = present[present.index('typedef struct {'):present.index('static Present present;') + len('static Present present;')]
     barrier = '__asm__ volatile("sync" ::: "memory");'
     prefix = ('#include <assert.h>\n#include "gpu_private.h"\n#include "xsdk/display.h"\n#include "xsdk/splash.h"\n#include "xsdk/present.h"\n'
-              '#include "xsdk/gpu.h"\n#include "xsdk/kernel.h"\n#include "xsdk/thread.h"\n#include "xsdk/tube360_video.h"\n'
+              '#include "xsdk/gpu.h"\n#include "xsdk/kernel.h"\n#include "xsdk/thread.h"\n#include "xsdk/lmiptv360_video.h"\n'
               'void fixture_barrier(void);\nstatic void on_interrupt(uint32_t s,void* p){(void)s;(void)p;}\n'
               'static void describe_display(uint32_t w,uint32_t h){(void)w;(void)h;}\n')
     opened, closed = extract(present, 'NTSTATUS xsdk_present_open('), extract(present, 'void xsdk_present_close(')

@@ -12,6 +12,6 @@ bool openRules(const string& blob, const unsigned char key[32], string& bytes, s
 // Envelope genérico (cache de regras e regras embutidas). O nonce é derivado do texto claro e da chave (SHA-256), sem gerador aleatório.
 string sealBytes(const string& plain, const unsigned char key[32]);
 bool openBytes(const string& blob, const unsigned char key[32], string& plain, size_t maxBlob);
-// Chave do build oficial (false sem TUBE360_RULES_KEY_HEX); definida pela biblioteca tube360-rules-key, que a guarda embaralhada.
+// Chave do build oficial (false sem LMIPTV360_RULES_KEY_HEX); definida pela biblioteca lmiptv360-rules-key, que a guarda embaralhada.
 bool buildRulesKey(unsigned char key[32]);
 }

@@ -26,7 +26,7 @@ p.add_argument('--expect-fail', action='store_true', help='sai com 0 só se algu
 a = p.parse_args()
 
 
-with tempfile.TemporaryDirectory(prefix='tube360-output-switch-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-output-switch-') as tmp:
     work = Path(tmp)
     tree = v4x_tree.build(work, a.source_sdk, a.source_v4x, a.tools, a.mutant)
     v4x_tree.run([*tree.common, ROOT / 'tests/reddit/output_switch.c', tree.display_v4x, tree.swapchain_c, tree.present_c, tree.display_obj,

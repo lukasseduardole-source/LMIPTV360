@@ -165,7 +165,7 @@ def receiver(folder, host, name='Sala', uid='11111111-1111-1111-1111-11111111111
 class DiscoveryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(prefix='tube360-nest-')
+        cls.temp = tempfile.TemporaryDirectory(prefix='lmiptv360-nest-')
         cls.folder = Path(cls.temp.name)
         subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=Cast fixture', '-keyout', str(cls.folder / 'key.pem'), '-out', str(cls.folder / 'cert.pem')], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

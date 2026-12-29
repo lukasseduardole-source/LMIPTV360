@@ -246,5 +246,5 @@ alinhar TV. Os limiares são metas de projeto, não resultados desta bancada.
   local fixada em 7.1.5, com o SHA do script do app; os offsets do relatório se referem à fonte local.
 - [vulkan4xenon SUPPORT.md, revisão usada pela F28](https://github.com/xenosworks/vulkan4xenon/blob/df25dc50e6296d89822626b433f4080db05bccc8/docs/SUPPORT.md):
   formatos, compute ausente, render areas, cópias/blits e resolves; conferido também na cópia local.
-- Código local do Tube360: `client/src/player.hpp`, `player_h264.hpp`, `h264.hpp`,
+- Código local do LMIPTV360: `client/src/player.hpp`, `player_h264.hpp`, `h264.hpp`,
   `gfx_video_memory.hpp` e `client/x360/ffmpeg-libc.c`.

@@ -25,7 +25,7 @@ Não é necessário subir outros processos nem usar o controle. O runner:
 
 1. Confere pacote, candidatos, capability `auto_file_trigger` e Aurora no USB.
 2. Sobe seu servidor TCP 8266 e receptor UDP 7466, guardando seus PIDs.
-3. Usa exclusivamente `Games\Tube360 Teste`. Se a pasta já existir, arquiva seus
+3. Usa exclusivamente `Games\LMIPTV360 Teste`. Se a pasta já existir, arquiva seus
    logs antes de substituí-la. Tenta `Hdd1:`; somente erro 414 habilita `HDD:`.
 4. Instala N, fontes/licenças, `settings.txt` (`sound=tv`), `net_log.txt`
    e `update-auto.txt`. Relê os dois XEX por XBDM e confere SHA-256.
@@ -91,12 +91,12 @@ cache e recompile; nunca copie um XEX do kit para uma release.
 
 ```bash
 cmake -S client/x360 -B client/build-x360 '-DCMAKE_CXX_FLAGS=-mcpu=cell -fno-pic' \
-  -DTUBE360_BUILD_ID=3 -DTUBE360_VERSION=0.3.2
+  -DLMIPTV360_BUILD_ID=3 -DLMIPTV360_VERSION=0.3.2
 # depois rode o build Xbox público com seu ID/versão finais e APP_NAME correto
 ```
 
-Extraia `install/tube360-v0.3.2-f26-n-xbox360.zip`. Copie a pasta **Tube360 Teste**
-para `Hdd1:\Games\Tube360 Teste\`, mantendo `default.xex`, `tube360.xex` e fontes.
+Extraia `install/lmiptv360-v0.3.2-f26-n-xbox360.zip`. Copie a pasta **LMIPTV360 Teste**
+para `Hdd1:\Games\LMIPTV360 Teste\`, mantendo `default.xex`, `lmiptv360.xex` e fontes.
 Use uma pasta de teste limpa; não reutilize journals de uma prova anterior e não
 sobreponha o app normal. Abra o `default.xex` dessa pasta pelo gerenciador do Aurora:
 o title ID é igual ao normal, então não dependa de qual atalho o scan escolheu.
@@ -123,8 +123,8 @@ Para cancelar downloads mais demorados, aumente `--chunk-delay 0.1` no servidor.
 
 ## 0–2 min: entrada e cancelamento
 
-1. Abra `Tube360 Teste/default.xex`. `launcher.log`: `journal ausente`,
-   `tela gpu fechada status=0`, `caminho resolvido=game:\tube360.xex`,
+1. Abra `LMIPTV360 Teste/default.xex`. `launcher.log`: `journal ausente`,
+   `tela gpu fechada status=0`, `caminho resolvido=game:\lmiptv360.xex`,
    `launch chamada`. É esperado não haver `launch retorno` quando o handoff funciona.
 2. Espere quatro segundos, entre em **Configurações → Atualizações do app → A**.
    Veja instalada `0.3.2-f26-n · #2601`, candidata `0.3.2-f26-good`, tamanho e **A Atualizar**.
@@ -136,7 +136,7 @@ Para cancelar downloads mais demorados, aumente `--chunk-delay 0.1` no servidor.
 
 1. Volte à tela e aperte A. Aguarde **Atualização pronta**. UDP/`update.log`:
    `staged build=2602 sha256=...`. `update-app-state.json`: `phase=staged`, `highest=2602`.
-   O `tube360.xex` em execução ainda é N; o candidato está em `tube360.next.xex`.
+   O `lmiptv360.xex` em execução ainda é N; o candidato está em `lmiptv360.next.xex`.
 2. Saia normalmente para o Aurora e abra o mesmo `default.xex`.
    `launcher.log`: assinatura/journal válidos, progresso `hash bytes=...`,
    `prepare rename app -> previous`, `prepare rename next -> app`,
@@ -160,7 +160,7 @@ python3 tests/update/console-kit.py select --scenario fail
    O journal deve continuar `phase=trial`.
 3. Saia normalmente e reabra. `launcher.log`: `journal valido fase=trial`,
    `rollback inicio`, `journal gravacao fase=rollback ok`, `rollback fim`, launch.
-   Volta a `0.3.2-f26-good · #2602`; `tube360.failed.xex` preserva o rejeitado.
+   Volta a `0.3.2-f26-good · #2602`; `lmiptv360.failed.xex` preserva o rejeitado.
    `highest=2603` permanece, portanto #2603 não reaparece como atualização.
 
 ## 8–10 min: integridade e encerrar
@@ -172,7 +172,7 @@ cópia limpa de N em outra pasta), selecione um cenário e aperte X na tela:
 python3 tests/update/console-kit.py select --scenario bad-signature
 # Nenhuma oferta nova é aceita. Uma oferta já validada permanece até reiniciar.
 python3 tests/update/console-kit.py select --scenario bad-hash
-# Oferece manifesto válido, mas A termina em erro; tube360.xex continua N.
+# Oferece manifesto válido, mas A termina em erro; lmiptv360.xex continua N.
 python3 tests/update/console-kit.py select --scenario good
 ```
 

@@ -45,7 +45,7 @@ def run(name,*,lang='pt',sd=False,mode='auto',selected=None,keys='',ms=4000,scre
     if screen:env['XT_SCREEN']=screen
     else:env['XT_PLAY']='4p_9OPKgcDE'
     env.update(extra or {})
-    with (work/'player.log').open('w') as out:done=subprocess.run([str(ROOT/'client/build/tube360-quality-fixture')],cwd=work,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=ms/1000+30)
+    with (work/'player.log').open('w') as out:done=subprocess.run([str(ROOT/'client/build/lmiptv360-quality-fixture')],cwd=work,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=ms/1000+30)
     log=(work/'player.log').read_text(errors='replace')
     assert done.returncode==0 and shot.exists(),(name,done.returncode,log[-3500:])
     with Image.open(shot) as image:

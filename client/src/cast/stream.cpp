@@ -39,7 +39,7 @@ long channel(const string& url, const std::atomic_bool& cancel, const std::funct
     auto set = [&](auto option, auto value) { if (setup == CURLE_OK) setup = curl_easy_setopt(easy,option,value); };
     set(CURLOPT_URL,url.c_str()); set(CURLOPT_PROTOCOLS_STR,"https");
     set(CURLOPT_CAINFO_BLOB,&ca); set(CURLOPT_SSL_VERIFYHOST,2L); set(CURLOPT_SSL_VERIFYPEER,1L);
-    set(CURLOPT_USERAGENT,"Tube360/1.0"); set(CURLOPT_HTTP_VERSION,long(CURL_HTTP_VERSION_1_1));
+    set(CURLOPT_USERAGENT,"LMIPTV360/1.0"); set(CURLOPT_HTTP_VERSION,long(CURL_HTTP_VERSION_1_1));
     set(CURLOPT_CONNECTTIMEOUT_MS,8000L); set(CURLOPT_LOW_SPEED_LIMIT,1L); set(CURLOPT_LOW_SPEED_TIME,60L);
     set(CURLOPT_NOSIGNAL,1L); set(CURLOPT_NOPROGRESS,0L);
     set(CURLOPT_XFERINFOFUNCTION,progress); set(CURLOPT_XFERINFODATA,&cancel);

@@ -5,7 +5,7 @@ import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
-work = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(tempfile.mkdtemp(prefix='tube360-aspect-mutants-'))
+work = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(tempfile.mkdtemp(prefix='lmiptv360-aspect-mutants-'))
 work.mkdir(parents=True, exist_ok=True)
 src = root / 'client/src'
 test = root / 'tests/aspect/aspect_test.cpp'

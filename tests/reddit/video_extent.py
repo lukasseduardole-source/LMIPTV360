@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2]
 base=Path(sys.argv[1]).resolve();source=Path(sys.argv[2]).resolve()
-app=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else ROOT/'client/build/tube360-quality-fixture'
+app=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else ROOT/'client/build/lmiptv360-quality-fixture'
 base.mkdir(parents=True,exist_ok=True);results=[]
 for height,width in ((480,640),(720,1280),(1080,1920)):
     folder=base/str(height);assets=folder/'assets';assets.mkdir(parents=True,exist_ok=True)

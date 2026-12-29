@@ -106,7 +106,7 @@ int main(int argc, char** argv) {
   }
   // 7. A chave de configuração: grava, relê e cai em Auto quando ausente ou inválida.
   {
-    std::string dir = (std::filesystem::temp_directory_path() / "tube360-aspect-XXXXXX").string();
+    std::string dir = (std::filesystem::temp_directory_path() / "lmiptv360-aspect-XXXXXX").string();
     std::vector<char> path(dir.begin(), dir.end()); path.push_back(0);
     check(mkdtemp(path.data()), "isolated settings directory"); dir = std::string(path.data()) + "/";
     Settings s; check(s.displayAspect == AspectMode::Auto, "default is Auto");

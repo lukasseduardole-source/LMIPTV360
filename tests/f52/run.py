@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parents[2]
 build = ROOT / 'client/build'
 work = ROOT / 'tests/f52/results/contracts'
 work.mkdir(parents=True, exist_ok=True)
-flags = (build / 'CMakeFiles/tube360-main.dir/flags.make').read_text()
+flags = (build / 'CMakeFiles/lmiptv360-main.dir/flags.make').read_text()
 defs = shlex.split(flags.split('CXX_DEFINES = ', 1)[1].splitlines()[0])
 includes = shlex.split(flags.split('CXX_INCLUDES = ', 1)[1].splitlines()[0])
-link = shlex.split((build / 'CMakeFiles/tube360.dir/link.txt').read_text())
-source_object = 'CMakeFiles/tube360-main.dir/src/main.cpp.o'
+link = shlex.split((build / 'CMakeFiles/lmiptv360.dir/link.txt').read_text())
+source_object = 'CMakeFiles/lmiptv360-main.dir/src/main.cpp.o'
 
 
 def run(name, source, *args):

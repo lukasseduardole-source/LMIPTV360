@@ -58,12 +58,12 @@ def run(label, binary):
     return log, [o[0] for o in opens]
 
 
-nlog, nopen = run('preload-novo', NEW / 'tube360-replay')
+nlog, nopen = run('preload-novo', NEW / 'lmiptv360-replay')
 assert 'preload: video000002 pronto' in nlog, 'a pré-carga não ficou pronta nos últimos 30 s'
 assert 'preload: video000002 adotado' in nlog, 'o 2º vídeo não adotou o que estava pronto'
 assert len(nopen) >= 2, 'o 2º vídeo não abriu'
 if BASE:
-    blog, bopen = run('preload-base', BASE / 'tube360-replay')
+    blog, bopen = run('preload-base', BASE / 'lmiptv360-replay')
     assert len(bopen) >= 2, 'o 2º vídeo não abriu no executável de antes'
     print(f'abertura do 2º vídeo: antes {bopen[1]} ms, depois {nopen[1]} ms (pedido do player atrasado {SLOW_MS} ms)')
     assert bopen[1] - nopen[1] >= SLOW_MS * 0.6, 'a pré-carga não tirou o pedido do player do caminho da troca'
@@ -92,13 +92,13 @@ def run_sd(label, binary, **extra):
 
 
 want = min((rep / '480.mp4').stat().st_size, 512 * 1024) + 128 * 1024
-log = run_sd('preload-sd', NEW / 'tube360-replay')
+log = run_sd('preload-sd', NEW / 'lmiptv360-replay')
 m = re.search(r'^preload: video000002 pronto, .*?(\d+) bytes do comeco', log, re.M)
 print('SD: bytes pré-carregados', m and m[1], ' esperado (faixa 480p + áudio):', want)
 assert m and int(m[1]) == want, f'a pré-carga abriu a faixa errada na saída SD: {m and m[1]} bytes, esperava {want} (a faixa 480p)'
 assert 'preload: video000002 adotado' in log
 for sleep_path in ('/api/sleep/set?what=xbox&end=1', '/api/sleep/set?what=xbox&min=0.5'):
-    slog = run_sd('preload-sleep', NEW / 'tube360-replay', XT_SLEEP_PATH=sleep_path)
+    slog = run_sd('preload-sleep', NEW / 'lmiptv360-replay', XT_SLEEP_PATH=sleep_path)
     got = re.findall(r'^preload: .*$', slog, re.M)
     print('timer', sleep_path, '-> preload:', got)
     assert not got, f'pré-carga rodou com o timer {sleep_path}: {got}'
@@ -107,7 +107,7 @@ print('preload SD e timer: ok')
 # --- integração com a L (miniplayer e estatísticas)
 # Miniplayer aberto (L3 = tecla 'm'): a tela de baixo é a Início, mas o vídeo segue tocando, então a pré-carga dos últimos 30 s tem de acontecer
 # e não pode ser cancelada por `screen != PLAYER`.
-mlog = offscreen.shoot(ROOT, b, work, 'preload-mini', binary=NEW / 'tube360-replay', signed=False, keys='....m', ms=66000, XT_PLAY='R6MlUcmOul8',
+mlog = offscreen.shoot(ROOT, b, work, 'preload-mini', binary=NEW / 'lmiptv360-replay', signed=False, keys='....m', ms=66000, XT_PLAY='R6MlUcmOul8',
                        LD_PRELOAD=str(slow), SLOW_FILE='second-player.json', SLOW_MS=str(SLOW_MS))['log']
 print('mini: ', re.findall(r'^(?:miniplayer|preload): .*$', mlog, re.M)[:6])
 assert 'miniplayer: quadro aberto' in mlog, 'o miniplayer não abriu no teste'
@@ -118,7 +118,7 @@ print('preload com miniplayer: ok')
 # O vídeo adotado da pré-carga tem de publicar o cliente e os itags para as estatísticas (painel do miniplayer/Qualidade, tecla Y): com o 2º vídeo tocando
 # (depois dos ~50 s do 1º) abre o painel e as linhas "stats:" não podem estar vazias.
 os.environ['OFFSCREEN_TIMEOUT'] = '150'  # o 1º vídeo (50 s) mais a abertura lenta do ambiente cheio: o 2º só toca depois de ~60 s
-slog = offscreen.shoot(ROOT, b, work, 'preload-stats', binary=NEW / 'tube360-replay', signed=False, keys='.' * 230 + 'VRRAY', ms=78000, XT_PLAY='R6MlUcmOul8',
+slog = offscreen.shoot(ROOT, b, work, 'preload-stats', binary=NEW / 'lmiptv360-replay', signed=False, keys='.' * 230 + 'VRRAY', ms=78000, XT_PLAY='R6MlUcmOul8',
                        LD_PRELOAD=str(slow), SLOW_FILE='second-player.json', SLOW_MS=str(SLOW_MS))['log']
 st = re.findall(r'^stats: .*$', slog, re.M)
 print('stats:', st)

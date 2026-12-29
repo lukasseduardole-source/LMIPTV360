@@ -1,4 +1,4 @@
-Tube360 iniciando
+LMIPTV360 iniciando
 servidor 0.0.0.0:8091 (desligado: só console)
 tela 1920x1080
 layout: 1280x720, wide, texto normal, margem 0x0
@@ -132,4 +132,4 @@ player: encerrando 4p_9OPKgcDE
 player: fim 4p_9OPKgcDE, buffers 6144 KiB liberados, 9 ms
 Nest: console saindo conectado=0 abriu=0 sessao=
 miniaturas: 0 bytes GPU, pico de RGBA aguardando upload 0 bytes
-Tube360 saindo
+LMIPTV360 saindo

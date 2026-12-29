@@ -6,7 +6,7 @@ produção; somente as syscalls indicadas recebem injeções no link, em Linux.
 
 ```bash
 cmake -S client -B client/build -DCMAKE_BUILD_TYPE=Release
-cmake --build client/build -j3 --target tube360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
+cmake --build client/build -j3 --target lmiptv360 nest-test nest-discovery-test cast-test-app cast-protocol-test cast-lan-test nest-scan-fault-test nest-live-clock-test
 python3 bench/standalone/cast_test.py client/build/nest-test
 python3 tests/nest/discovery_test.py
 python3 tests/nest/review_probes.py

@@ -6,9 +6,9 @@ SRC=Path(__file__).resolve().parents[2]
 work=Path(sys.argv[1]).resolve();work.mkdir(parents=True,exist_ok=True)
 B=(Path(sys.argv[2]).resolve() if len(sys.argv)>2 else SRC)/'client/build'
 exe=work/'account_classify'
-libs=[str(B/'yt/libtube360-yt.a'),str(B/'yt/libtube360-update-core.a'),str(B/'yt/libtube360-rules-key.a'),str(B/'yt/libtube360-boot.a')]
+libs=[str(B/'yt/liblmiptv360-yt.a'),str(B/'yt/liblmiptv360-update-core.a'),str(B/'yt/liblmiptv360-rules-key.a'),str(B/'yt/liblmiptv360-boot.a')]
 tls=sorted(str(p) for p in (B/'yt/tls/library').glob('*.a'))+sorted(str(p) for p in (B/'yt/curl/lib').glob('*.a'))
-ff=Path.home()/'Documentos/VS/tube360/.work/ffmpeg-pc'
+ff=Path.home()/'Documentos/VS/lmiptv360/.work/ffmpeg-pc'
 cmd=['c++','-std=c++20','-I'+str(SRC/'client/src'),'-I'+str(SRC/'client/third_party'),str(SRC/'tests/startup/account_classify.cpp'),'-Wl,--start-group',*libs,*tls,'-Wl,--end-group','-pthread','-lz','-o',str(exe)]
 subprocess.run(cmd,check=True)
 run=work/'run';subprocess.run(['rm','-rf',str(run)],check=True);run.mkdir()

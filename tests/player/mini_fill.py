@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Custo de GPU do quadro do miniplayer: `fill:` (pixels escritos por quadro) da Home com o quadro aberto e com ele fechado (R3), no mesmo instante.
-uso: mini_fill.py <raiz> <pasta B> <saida> [--binary <tube360-replay>] [--max <px>]. Imprime os dois valores e o delta; com --max, sai com 1 se o delta passa do teto."""
+uso: mini_fill.py <raiz> <pasta B> <saida> [--binary <lmiptv360-replay>] [--max <px>]. Imprime os dois valores e o delta; com --max, sai com 1 se o delta passa do teto."""
 import re, sys
 from pathlib import Path
 ROOT, B, OUT = (Path(a).resolve() for a in sys.argv[1:4])

@@ -1,5 +1,5 @@
 log: game:\f33-cpu.log
-log: named after \Device\Harddisk0\Partition1\Apps\Tube360-F33-CPU\f33-cpu.xex
+log: named after \Device\Harddisk0\Partition1\Apps\LMIPTV360-F33-CPU\f33-cpu.xex
 log: no net_log.txt beside the .xex, so not over the network
 F33 START schema=1 platform=xbox mask=7 threads=5 filter=nonref cpu_flags=1 ffmpeg=7.1.5 repeats=3
 F33 MEDIA youtube137=1

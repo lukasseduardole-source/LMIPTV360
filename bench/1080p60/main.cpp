@@ -18,13 +18,13 @@ extern "C" {
 #include <libavutil/avutil.h>
 #include <libavutil/cpu.h>
 }
-extern "C" void ff_tube360_set_fast_nonref(int on);
+extern "C" void ff_lmiptv360_set_fast_nonref(int on);
 #ifdef __XSDK__
 #include <xsdk/log.h>
 #include <xsdk/thread.h>
 extern "C" void ffmpeg_workers(int active);
 extern "C" void p60_affinity(unsigned policy);
-extern "C" void ff_tube360_set_vmx(unsigned mask);
+extern "C" void ff_lmiptv360_set_vmx(unsigned mask);
 #define LOG(...) xsdk_log_write(__VA_ARGS__)
 static constexpr const char* PLATFORM = "xbox";
 #else
@@ -36,8 +36,8 @@ static double nowMs() { timespec t{}; clock_gettime(CLOCK_MONOTONIC, &t); return
 static void fail(const char* what, int e = 0) { LOG("P60 FAIL %s error=%d", what, e); std::exit(1); }
 static double pct(std::vector<double> v, double p) { if (v.empty()) return 0; std::sort(v.begin(), v.end()); return v[std::min(v.size() - 1, size_t(v.size() * p))]; }
 
-extern "C" void (*ff_tube360_fast_put[4][16])(uint8_t*, const uint8_t*, ptrdiff_t);
-extern "C" void (*ff_tube360_fast_avg[4][16])(uint8_t*, const uint8_t*, ptrdiff_t);
+extern "C" void (*ff_lmiptv360_fast_put[4][16])(uint8_t*, const uint8_t*, ptrdiff_t);
+extern "C" void (*ff_lmiptv360_fast_avg[4][16])(uint8_t*, const uint8_t*, ptrdiff_t);
 // Os kernels de MC rápido (VMX no Xbox, C no PC) contra a fórmula bilinear escrita aqui, bit a bit: 2 operações x 4 tamanhos x 9 posições.
 static bool selfTest() {
     static const int sizes[4] = {16, 8, 4, 2};
@@ -52,7 +52,7 @@ static bool selfTest() {
             const int x = 2 * (p & 3), y = 2 * (p >> 2), n = sizes[s], stride = 64;
             const uint8_t* origin = src + stride + 4;
             for (int op = 0; op < 2; ++op) {
-                auto fn = op ? ff_tube360_fast_avg[s][p] : ff_tube360_fast_put[s][p];
+                auto fn = op ? ff_lmiptv360_fast_avg[s][p] : ff_lmiptv360_fast_put[s][p];
                 if (!fn) { LOG("P60 SELFTEST fastmc FAIL funcao ausente s=%d p=%d op=%d", s, p, op); return false; }
                 memcpy(got, base, sizeof got); memcpy(want, base, sizeof want);
                 fn(got, origin, stride);
@@ -92,7 +92,7 @@ int main(int argc, char** argv) {
         fastnr < 0 || fastnr > 1 || passes < 1 || passes > 5 || cap < 6 || cap > 40 || startup < 2 || startup > cap) fail("config fora de faixa");
 #ifdef __XSDK__
     p60_affinity(unsigned(affinity));
-    ff_tube360_set_vmx(unsigned(vmx));
+    ff_lmiptv360_set_vmx(unsigned(vmx));
 #endif
     av_log_set_level(AV_LOG_ERROR);
     std::string path = dir + (dir.back() == '\\' || dir.back() == '/' ? "" : "/") + "youtube299.mp4";
@@ -115,7 +115,7 @@ int main(int argc, char** argv) {
         PLATFORM, par->width, par->height, fps, packets.size(), blob.size(), par->profile, par->level, workers, affinity, skip, copy, vmx, passes, cap, startup, fastnr, av_version_info(), av_get_cpu_flags());
     if (par->width != 1920 || par->height != 1080 || fps < 50) fail("o clipe precisa ser 1080p com mais de 50 fps");
 
-    ff_tube360_set_fast_nonref(fastnr);
+    ff_lmiptv360_set_fast_nonref(fastnr);
     const double period = 1000.0 / 59.94;
     std::vector<uint8_t> staging(size_t(1920) * 1088 * 3 / 2);
     struct Stats { std::vector<double> gap, copyMs; unsigned long delivered = 0, underruns = 0, late = 0; double total = 0; };

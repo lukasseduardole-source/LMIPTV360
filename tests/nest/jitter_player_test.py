@@ -116,7 +116,7 @@ def run(name, binary, jitter, seconds):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--binary', type=Path, default=ROOT/'client/build/tube360')
+    parser.add_argument('--binary', type=Path, default=ROOT/'client/build/lmiptv360')
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--seconds', type=int, default=26)
     args = parser.parse_args()

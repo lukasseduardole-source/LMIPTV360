@@ -16,11 +16,11 @@ para `v0.3.1`, e `544c274` (base rc4 da F48). Também foram examinados
 `client/src/yt/https.cpp`, headers e `tools/package-xbox.py` de cada tag.
 
 Todos já consultam `rules.json`/`.sig` **e** `app.json`/`.sig` na base fixa
-`https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/`.
+`https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/`.
 O código de candidatos, portanto, antecede a 0.3.2. Porém os pacotes públicos
 0.3.0/0.3.1 colocam o app direto em `default.xex`, sem o layout necessário ao
 lançador: a instalação de app novo exige uma última cópia manual completa.
-A rc4 já usa `default.xex` lançador + `tube360.xex` app.
+A rc4 já usa `default.xex` lançador + `lmiptv360.xex` app.
 
 O libcurl é reinicializado em cada pedido e não habilita `CURLOPT_FOLLOWLOCATION`.
 O worker segue explicitamente 301/302/**303**/307/308, com até cinco pedidos no
@@ -53,7 +53,7 @@ fork no endereço antigo apaga permanentemente os redirects.** Não fazer isso c
 verificar a possibilidade de retorno antes de confirmar a operação.
 
 - Web, `/releases` e `/releases/tag/...`: navegadores/curl com `-L` seguem a mudança.
-- API `/repos/PedroHenrique0713/tube360/releases/...`: consumidores precisam seguir
+- API `/repos/PedroHenrique0713/lmiptv360/releases/...`: consumidores precisam seguir
   Location, que pode usar uma URL por ID. O build do site usa urllib e o runtime usa
   fetch; ambos seguem redirects. O site final passa a consultar a org diretamente.
 - `/releases/download/...`: pode haver um salto adicional ao dono novo antes do
@@ -81,14 +81,14 @@ python3 tests/update/migration-test.py --output .work/f50/migration
 1. Integrar esta branch e manter as tags v0.3.0/v0.3.1 intactas. Guardar commit,
    hashes dos pacotes/arquivos do ramo `rules`, visibilidade, permissões e releases.
    Confirmar admin no repo e permissão para criar repo em `revive360`; o destino
-   `revive360/tube360` deve estar livre. Não criar um repo vazio nesse destino.
+   `revive360/lmiptv360` deve estar livre. Não criar um repo vazio nesse destino.
 2. Informar aos usuários que v0.3.0/v0.3.1 precisam copiar o pacote completo uma vez.
    Para garantir continuidade independentemente do raw, adiar a transferência até
    essa migração; manter as regras antigas publicadas e assinadas durante a transição.
    Se a transferência vier primeiro, aceitar apenas o resultado raw 200 dos probes
    abaixo; caso contrário, voltar imediatamente ao dono antigo e adiar.
 3. No GitHub pessoal: repo → **Settings → General → Danger Zone → Transfer**;
-   selecionar **revive360**, preservar o nome **tube360**, revisar os avisos,
+   selecionar **revive360**, preservar o nome **lmiptv360**, revisar os avisos,
    digitar o nome solicitado e confirmar. Não executar esta etapa por automação
    de preparação. Não apagar/renomear o repo como substituto da transferência.
 4. Executar todos os probes abaixo, guardar headers/corpos e verificar identidade,
@@ -96,24 +96,24 @@ python3 tests/update/migration-test.py --output .work/f50/migration
    verificar as assinaturas com a chave pública embutida. Se o raw antigo não
    responder 200 direto, seguir a reversão antes de anunciar/publicar.
 5. Atualizar os remotes dos clones de trabalho: `git remote set-url origin
-   https://github.com/revive360/tube360.git`. Revisar permissões da org, Actions,
+   https://github.com/revive360/lmiptv360.git`. Revisar permissões da org, Actions,
    proteções e integrações. O site é hospedado separadamente; não há deploy automático
    executado nesta entrega. Créditos e licença de Pedro Henrique Quadro permanecem.
-6. Gerar a distribuição final de commit limpo: `TUBE360_VERSION=0.3.2`,
-   `TUBE360_BUILD_ID=7`, ambiente público e bancadas OFF, lock do Xbox, `-j2`.
+6. Gerar a distribuição final de commit limpo: `LMIPTV360_VERSION=0.3.2`,
+   `LMIPTV360_BUILD_ID=7`, ambiente público e bancadas OFF, lock do Xbox, `-j2`.
    **Se qualquer ID ≥7 já tiver sido oferecido, usar novo ID maior e recompilar.**
    Executar `python3 tools/package-xbox.py --version 0.3.2` e
-   `python3 tests/update/package-test.py .work/releases/tube360-v0.3.2-xbox360.zip`.
+   `python3 tests/update/package-test.py .work/releases/lmiptv360-v0.3.2-xbox360.zip`.
    Instalar numa pasta temporária e conferir versão/build, Home, fontes, controle e
    vídeo; preservar a pasta anterior. Não usar manifesto de produção no smoke test.
 7. Preparar release draft `v0.3.2` no commit integrado. Anexar ZIP, 7z, checksums e
-   **o `tube360.xex` gerado pelo empacotador**, além das fontes/relink materiais
+   **o `lmiptv360.xex` gerado pelo empacotador**, além das fontes/relink materiais
    correspondentes exigidos em [RELEASE.md](RELEASE.md). Rodar a análise pública
    do executável e preencher o link e hash verificáveis, sem inventar aprovação.
 8. O dono assina o manifesto de produção com sua chave privada, fora do repo:
    `tools/sign-updates.py --key /caminho/privado/... manifest
-   .work/releases/tube360.xex --build 7 --version 0.3.2
-   --url https://github.com/revive360/tube360/releases/download/v0.3.2/tube360.xex
+   .work/releases/lmiptv360.xex --build 7 --version 0.3.2
+   --url https://github.com/revive360/lmiptv360/releases/download/v0.3.2/lmiptv360.xex
    --notes-en '...' --notes-pt '...' --output app.json`.
    Não assinar o XEX bruto do build. Publicar primeiro a release/asset e conferir o
    download e hash; só então publicar `app.json` e `.sig` juntos num único commit
@@ -142,15 +142,15 @@ probe() {
     -o ".work/transfer-probe/$label.final.body" \
     -w "$label status=%{http_code} final=%{url_effective}\n" "$address"
 }
-probe web https://github.com/PedroHenrique0713/tube360
-probe releases-web https://github.com/PedroHenrique0713/tube360/releases
-probe release-tag https://github.com/PedroHenrique0713/tube360/releases/tag/v0.3.1
-probe api-repo https://api.github.com/repos/PedroHenrique0713/tube360
-probe api-latest https://api.github.com/repos/PedroHenrique0713/tube360/releases/latest
-probe api-v031 https://api.github.com/repos/PedroHenrique0713/tube360/releases/tags/v0.3.1
-probe download-v031 https://github.com/PedroHenrique0713/tube360/releases/download/v0.3.1/tube360-v0.3.1-xbox360.zip
+probe web https://github.com/PedroHenrique0713/lmiptv360
+probe releases-web https://github.com/PedroHenrique0713/lmiptv360/releases
+probe release-tag https://github.com/PedroHenrique0713/lmiptv360/releases/tag/v0.3.1
+probe api-repo https://api.github.com/repos/PedroHenrique0713/lmiptv360
+probe api-latest https://api.github.com/repos/PedroHenrique0713/lmiptv360/releases/latest
+probe api-v031 https://api.github.com/repos/PedroHenrique0713/lmiptv360/releases/tags/v0.3.1
+probe download-v031 https://github.com/PedroHenrique0713/lmiptv360/releases/download/v0.3.1/lmiptv360-v0.3.1-xbox360.zip
 for name in rules.json rules.json.sig app.json app.json.sig; do
-  probe "raw-$name" "https://raw.githubusercontent.com/PedroHenrique0713/tube360/rules/$name"
+  probe "raw-$name" "https://raw.githubusercontent.com/PedroHenrique0713/lmiptv360/rules/$name"
 done
 ```
 
@@ -183,7 +183,7 @@ for name in ('rules.json',):  # Acrescentar app.json somente se já publicado.
 O snapshot anterior precisa dizer quais arquivos existem: `app.json` ainda ausente
 pode continuar 404; não confundir ausência já existente com regressão. Para regras
 ativas, exigir **200 no primeiro pedido** e assinatura válida. No API JSON confirmar
-`full_name=revive360/tube360`, tag/ID/assets preservados; no ZIP comparar SHA-256 com
+`full_name=revive360/lmiptv360`, tag/ID/assets preservados; no ZIP comparar SHA-256 com
 o anterior. Guardar Locations da cadeia dos assets: um cliente antigo não pode
 atravessar `github.com/revive360/...`. Repetir para `/raw/...` ou cada base explícita
 que tenha sido divulgada aos usuários, caso exista.
@@ -191,18 +191,18 @@ que tenha sido divulgada aos usuários, caso exista.
 Depois de publicar a 0.3.2, executar também:
 
 ```bash
-probe download-final https://github.com/PedroHenrique0713/tube360/releases/download/v0.3.2/tube360.xex
-probe org-rules https://raw.githubusercontent.com/revive360/tube360/rules/rules.json
-probe org-rules-sig https://raw.githubusercontent.com/revive360/tube360/rules/rules.json.sig
-probe org-app https://raw.githubusercontent.com/revive360/tube360/rules/app.json
-probe org-app-sig https://raw.githubusercontent.com/revive360/tube360/rules/app.json.sig
-sha256sum .work/transfer-probe/download-final.final.body .work/releases/tube360.xex
+probe download-final https://github.com/PedroHenrique0713/lmiptv360/releases/download/v0.3.2/lmiptv360.xex
+probe org-rules https://raw.githubusercontent.com/revive360/lmiptv360/rules/rules.json
+probe org-rules-sig https://raw.githubusercontent.com/revive360/lmiptv360/rules/rules.json.sig
+probe org-app https://raw.githubusercontent.com/revive360/lmiptv360/rules/app.json
+probe org-app-sig https://raw.githubusercontent.com/revive360/lmiptv360/rules/app.json.sig
+sha256sum .work/transfer-probe/download-final.final.body .work/releases/lmiptv360.xex
 ```
 
 ## Reversão
 
 Se o raw antigo redirecionar ou falhar, não publicar o manifesto/release/site.
-Em `revive360/tube360` → Settings → Danger Zone → Transfer, transferir o mesmo repo
+Em `revive360/lmiptv360` → Settings → Danger Zone → Transfer, transferir o mesmo repo
 para **PedroHenrique0713**, preservando nome, branches, tags e releases. Confirmar
 que a conta pessoal pode receber o repo e que o GitHub não aposentou/bloqueou o par;
 se impedir, solicitar recuperação ao suporte, sem criar um repo substituto.

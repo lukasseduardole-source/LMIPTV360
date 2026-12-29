@@ -10,7 +10,7 @@
 #include <set>
 
 namespace updates::reports {
-inline constexpr const char* endpoint="https://tube360.hypermind.space/api/report";
+inline constexpr const char* endpoint="https://lmiptv360.hypermind.space/api/report";
 inline string lower(string s) {for(char& c:s)c=char(std::tolower(static_cast<unsigned char>(c)));return s;}
 inline bool fenceInfo(const string& line) {
     return (line.find("frame.fence")!=string::npos &&
@@ -186,7 +186,7 @@ inline string make(const string& dir,const string& id={}) {
     string lastCheckpoint,tlsError;
     std::set<string> openAfterTls;
     bool handoff=marker.find("launcher=1\n")!=string::npos,appStarted=marker.find("app_started=1\n")!=string::npos;
-    string logs,hardware="exploit=unknown\n",runtime=tail(dir+"tube360.log",48*1024,300,handoff?0:offset("tube360.log"));
+    string logs,hardware="exploit=unknown\n",runtime=tail(dir+"lmiptv360.log",48*1024,300,handoff?0:offset("lmiptv360.log"));
     if(runtime.empty())runtime=tail(dir+"default.log",48*1024,300,offset("default.log"));
     if(handoff && !appStarted)runtime.clear();
     // Linhas do guide_watch (XN_SYS_UI): "aberto" por último = a sessão terminou com o Guide na tela (Xbox Home, desligar pelo Guide). A falta de

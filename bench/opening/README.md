@@ -79,7 +79,7 @@ mídia capturada. Ela não substitui a reprodução pelo app de PC.
 
 ## Roteiro do coordenador no console (não executado pela F46)
 
-1. Fechar o app e instalar o `client/build-x360/tube360.xex` desta branch com o procedimento normal do
+1. Fechar o app e instalar o `client/build-x360/lmiptv360.xex` desta branch com o procedimento normal do
    coordenador. Guardar o log e confirmar o hash do executável. Não alterar o launcher/fontes por este teste.
 2. Usar `sound=tv`, `video_mode=1080p30`, sem conta, e `autoplay.txt` com
    `5PQYM_KSXag 120`. Reabrir pelo launcher. Recolher o log por até 30 s.

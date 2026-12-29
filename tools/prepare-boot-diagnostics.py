@@ -6,7 +6,7 @@ import sys
 
 def prepare(sdk):
     sdk = Path(sdk)
-    stamp = sdk / 'tube360-boot-v1'
+    stamp = sdk / 'lmiptv360-boot-v1'
     if stamp.exists():
         prepare_raw(sdk)
         prepare_dbgprint(sdk)
@@ -18,23 +18,23 @@ def prepare(sdk):
         if text.count(before) != 1:
             raise RuntimeError(f'Incompatible SDK hook: {name}: {before[:70]!r}')
         path.write_text(text.replace(before, after))
-    replace('log.c', 'NTSTATUS xsdk_log_open(void)\n{\n\tRtlInitializeCriticalSection(&log_lock);', '''void tube360_log_prepare(void)
+    replace('log.c', 'NTSTATUS xsdk_log_open(void)\n{\n\tRtlInitializeCriticalSection(&log_lock);', '''void lmiptv360_log_prepare(void)
 {
     RtlInitializeCriticalSection(&log_lock);
 }
 NTSTATUS xsdk_log_open(void)
 {
-    tube360_log_prepare();''')
+    lmiptv360_log_prepare();''')
     declarations = '''
-extern void tube360_log_prepare(void);
-extern void tube360_boot_early(void) __attribute__((weak));
+extern void lmiptv360_log_prepare(void);
+extern void lmiptv360_boot_early(void) __attribute__((weak));
 extern void boot_event(const char*,const char*,const char*,...) __attribute__((weak));
 #define TUBE_BOOT(phase,step,text) do { if(boot_event)boot_event(phase,step,"%s",text); } while(0)
 '''
     replace('start.c', 'int main(int argc, char **argv);', declarations + '\nint main(int argc, char **argv);')
     replace('start.c', '\txsdk_reent_init();\n\t(void)xsdk_log_open();\n\txsdk_system_set_time_zone();\n\t__register_frame_info(__eh_frame_start, eh_frame_object);', '''\txsdk_reent_init();
-    tube360_log_prepare();
-    if(tube360_boot_early)tube360_boot_early();
+    lmiptv360_log_prepare();
+    if(lmiptv360_boot_early)lmiptv360_boot_early();
     TUBE_BOOT("begin","crt.sdk-log","default SDK log, optional dbgprint/net_log markers");
     (void)xsdk_log_open();
     TUBE_BOOT("end","crt.sdk-log","opened or optional fallback; boot log independent");
@@ -88,20 +88,20 @@ extern void boot_event(const char*,const char*,const char*,...) __attribute__((w
 
 
 def prepare_policy_report(sdk):
-    stamp=sdk/'tube360-boot-v4'
+    stamp=sdk/'lmiptv360-boot-v4'
     if stamp.exists():return
     path=sdk/'src/start.c';text=path.read_text()
-    needle='extern void tube360_boot_early(void) __attribute__((weak));'
+    needle='extern void lmiptv360_boot_early(void) __attribute__((weak));'
     assert text.count(needle)==1
-    text=text.replace(needle,needle+'\nextern void tube360_video_policy_normal_log(void) __attribute__((weak));')
+    text=text.replace(needle,needle+'\nextern void lmiptv360_video_policy_normal_log(void) __attribute__((weak));')
     needle='    TUBE_BOOT("end","crt.sdk-log","opened or optional fallback; boot log independent");'
     assert text.count(needle)==1
-    text=text.replace(needle,needle+'\n    if(tube360_video_policy_normal_log)tube360_video_policy_normal_log();')
+    text=text.replace(needle,needle+'\n    if(lmiptv360_video_policy_normal_log)lmiptv360_video_policy_normal_log();')
     path.write_text(text);stamp.write_text('board/path summary after SDK file/UDP log setup, before constructors\n')
 
 
 def prepare_dbgprint(sdk):
-    stamp=sdk/'tube360-boot-v3'
+    stamp=sdk/'lmiptv360-boot-v3'
     if stamp.exists():return
     path=sdk/'src/log.c';text=path.read_text()
     needle='static bool log_dbgprint;'
@@ -131,23 +131,23 @@ static void tube_find_dbgprint(void) {
 
 
 def prepare_raw(sdk):
-    stamp=sdk/'tube360-boot-v2'
+    stamp=sdk/'lmiptv360-boot-v2'
     if stamp.exists():return
     path=sdk/'src/start.c';text=path.read_text()
-    needle='extern void tube360_boot_early(void) __attribute__((weak));'
+    needle='extern void lmiptv360_boot_early(void) __attribute__((weak));'
     assert text.count(needle)==1
-    text=text.replace(needle,needle+"\nextern void tube360_boot_raw(const char*,const char*) __attribute__((weak));\nextern void tube360_boot_raw_close(void) __attribute__((weak));\n#define RAW_BOOT(phase,step) do { if(tube360_boot_raw)tube360_boot_raw(phase,step); } while(0)")
+    text=text.replace(needle,needle+"\nextern void lmiptv360_boot_raw(const char*,const char*) __attribute__((weak));\nextern void lmiptv360_boot_raw_close(void) __attribute__((weak));\n#define RAW_BOOT(phase,step) do { if(lmiptv360_boot_raw)lmiptv360_boot_raw(phase,step); } while(0)")
     for call,step in [('xsdk_lock_init();','crt.locks'),('xsdk_microcode_init();','crt.microcode'),('xsdk_pthread_init();','crt.pthread'),('xsdk_reent_init();','crt.newlib')]:
         assert text.count(call)==1
         text=text.replace(call,'RAW_BOOT("begin","'+step+'");\n    '+call+'\n    RAW_BOOT("end","'+step+'");')
     text=text.replace('\txsdk_lock_init();','\txsdk_lock_init();')
     text=text.replace('void xsdk_start(void)\n{','void xsdk_start(void)\n{\n    RAW_BOOT("begin","crt.entry");')
-    text=text.replace('    tube360_log_prepare();','    RAW_BOOT("end","crt.runtime-ready");\n    if(tube360_boot_raw_close)tube360_boot_raw_close();\n    tube360_log_prepare();')
+    text=text.replace('    lmiptv360_log_prepare();','    RAW_BOOT("end","crt.runtime-ready");\n    if(lmiptv360_boot_raw_close)lmiptv360_boot_raw_close();\n    lmiptv360_log_prepare();')
     path.write_text(text);stamp.write_text('raw kernel writes + NtFlushBuffersFile before SDK locks/newlib\n')
 
 
 def prepare_v4x(root):
-    root=Path(root);stamp=root/'tube360-boot-v1'
+    root=Path(root);stamp=root/'lmiptv360-boot-v1'
     if stamp.exists():
         prepare_timeout(root)
         return
@@ -175,7 +175,7 @@ def prepare_v4x(root):
 
 
 def prepare_timeout(root):
-    stamp=root/'tube360-boot-v2'
+    stamp=root/'lmiptv360-boot-v2'
     if stamp.exists():return
     path=root/'src/swapchain.c';text=path.read_text()
     needle='if (timeout_ns == UINT64_MAX) return LONGEST_WAIT_MS;'

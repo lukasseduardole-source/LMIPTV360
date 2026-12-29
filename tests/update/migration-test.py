@@ -53,12 +53,12 @@ def compile_probe(build,folder,ref,key):
     rules_dir='yt' if (source/'client/src/yt/rules.cpp').exists() else 'update'
     default=(source/'client/src'/rules_dir/'rules-default.json').read_text()
     (generated/'rules-default.hpp').write_text('namespace updates { inline constexpr const char* defaultRules=R"RULES('+default+')RULES"; }\n')
-    link=shlex.split((build/'CMakeFiles/tube360.dir/link.txt').read_text())
+    link=shlex.split((build/'CMakeFiles/lmiptv360.dir/link.txt').read_text())
     # Só dependências: os cinco fontes abaixo são da versão auditada, sem objetos de outra versão.
     libs=[str(build/x) if not x.startswith(('/','-')) else x for x in link
           if (x.endswith('.a') or '.so' in x or x.startswith('-l'))
-          and 'libtube360-yt.a' not in x and 'libtube360-update.a' not in x]
-    flags=(build/'CMakeFiles/tube360-update.dir/flags.make').read_text()
+          and 'liblmiptv360-yt.a' not in x and 'liblmiptv360-update.a' not in x]
+    flags=(build/'CMakeFiles/lmiptv360-update.dir/flags.make').read_text()
     includes=shlex.split(flags.split('CXX_INCLUDES = ',1)[1].splitlines()[0])
     includes=['-I'+str(source/'client/src'),'-I'+str(generated),*includes,
               '-I'+str(ROOT/'client/third_party/monocypher'),
@@ -84,8 +84,8 @@ class Handler(BaseHTTPRequestHandler):
         server=self.server
         url='https://'+self.headers['Host']+self.path
         server.seen.append(url)
-        old='/'+OLD+'/tube360/'
-        org='/'+ORG+'/tube360/'
+        old='/'+OLD+'/lmiptv360/'
+        org='/'+ORG+'/lmiptv360/'
         is_org=org in self.path
         host=self.headers['Host']
         scenario=server.scenario
@@ -104,8 +104,8 @@ class Handler(BaseHTTPRequestHandler):
             if scenario in ('same-owner','transport') and self.path.endswith('/rules/rules.json'):
                 return reply(server.code,location=url.replace('/rules/rules.json','/mirror/rules.json'))
             if scenario in ('foreign','downgrade','userinfo','encoded') and self.path.endswith('rules.json'):
-                target={'foreign':'https://evil.example/x','downgrade':'http://raw.githubusercontent.com/revive360/tube360/rules/rules.json',
-                        'userinfo':'https://raw.githubusercontent.com@evil.example/x','encoded':RAW+ORG+'/tube360/%2e%2e/x'}[scenario]
+                target={'foreign':'https://evil.example/x','downgrade':'http://raw.githubusercontent.com/revive360/lmiptv360/rules/rules.json',
+                        'userinfo':'https://raw.githubusercontent.com@evil.example/x','encoded':RAW+ORG+'/lmiptv360/%2e%2e/x'}[scenario]
                 return reply(server.code,location=target)
             if is_org and scenario in ('fallback-404','fallback-bad-signature','fallback-bad-schema','split-pair','mixed'):
                 if scenario=='fallback-404' or (scenario=='split-pair' and self.path.endswith('.sig')):
@@ -149,7 +149,7 @@ def main():
     if not key.exists():run(sys.executable,ROOT/'tools/sign-updates.py','--key',key,'keygen')
     public=run('openssl','pkey','-in',key,'-pubout','-outform','DER')[-32:].hex()
     cert=out/'tls.pem';tls_key=out/'tls-key.pem'
-    run('openssl','req','-x509','-newkey','rsa:2048','-nodes','-subj','/CN=Tube360 migration local test',
+    run('openssl','req','-x509','-newkey','rsa:2048','-nodes','-subj','/CN=LMIPTV360 migration local test',
         '-addext','subjectAltName=DNS:raw.githubusercontent.com,DNS:github.com,DNS:release-assets.githubusercontent.com,DNS:objects.githubusercontent.com,DNS:evil.example',
         '-days','2','-keyout',tls_key,'-out',cert)
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.daemon_threads=True
@@ -169,12 +169,12 @@ def main():
         raw,sig=signed(name,json.dumps(data).encode())
         server.documents[name]=raw;server.documents[name+'.sig']=sig
     for owner in (OLD,ORG):
-        manifest=dict(schema=1,kind='tube360-app',build=6000,version='0.3.2-fixture',
-            url=WEB+owner+'/tube360/releases/download/v0.3.2/tube360.xex',size=len(server.payload),
+        manifest=dict(schema=1,kind='lmiptv360-app',build=6000,version='0.3.2-fixture',
+            url=WEB+owner+'/lmiptv360/releases/download/v0.3.2/lmiptv360.xex',size=len(server.payload),
             sha256=hashlib.sha256(server.payload).hexdigest(),notes=dict(en='Local transfer fixture.',pt='Teste local de transferência.'))
         raw,sig=signed('app-'+owner,json.dumps(manifest).encode())
         server.documents['app-'+owner]=raw;server.documents['app-'+owner+'.sig']=sig
-    env={**os.environ,'TUBE360_MIGRATION_CA':str(cert),'TUBE360_MIGRATION_PORT':str(server.server_port)}
+    env={**os.environ,'LMIPTV360_MIGRATION_CA':str(cert),'LMIPTV360_MIGRATION_PORT':str(server.server_port)}
     for name in ('XT_YT_REPLAY','XT_HTTP_DEBUG'):env.pop(name,None)
     # O curl do console compila sem suporte a proxy; limpar também no processo de prova.
     env={key:value for key,value in env.items() if not key.lower().endswith('_proxy')}
@@ -195,10 +195,10 @@ def main():
                     target=folder/f'{scenario}-{code}';target.mkdir(exist_ok=True)
                     # Repete sem usar cache de uma execução anterior.
                     for file in target.iterdir():file.unlink()
-                    (target/'tube360.xex').write_bytes(b'XEX2original')
-                    if scenario=='download-legacy-layout':(target/'tube360.xex').unlink()
+                    (target/'lmiptv360.xex').write_bytes(b'XEX2original')
+                    if scenario=='download-legacy-layout':(target/'lmiptv360.xex').unlink()
                     if scenario=='configured-transfer':
-                        (target/'updates-url.txt').write_text(RAW+OLD+'/tube360/rules/\n')
+                        (target/'updates-url.txt').write_text(RAW+OLD+'/lmiptv360/rules/\n')
                     server.scenario=scenario;server.code=code;server.seen=[]
                     mode='transport' if scenario=='transport' else ('download' if scenario.startswith('download') else 'check')
                     if mode=='check' and (scenario in ('loop','split-pair','all-bad-signature') or

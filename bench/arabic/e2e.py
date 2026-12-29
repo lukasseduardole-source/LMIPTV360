@@ -12,7 +12,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[2]
 work=Path(sys.argv[1]).resolve()
-binary=work/'tube360-replay'
+binary=work/'lmiptv360-replay'
 wanted=set(sys.argv[2:])
 results=[]
 

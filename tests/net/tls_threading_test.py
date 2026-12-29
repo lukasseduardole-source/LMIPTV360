@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-binary = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'client/build/tube360'
+binary = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'client/build/lmiptv360'
 symbols = subprocess.run(['nm', str(binary)], check=True, capture_output=True, text=True).stdout
 assert 'mbedtls_threading_' in symbols, 'mbedTLS built without MBEDTLS_THREADING_C: ' + str(binary)
 cache = (binary.parent / 'CMakeCache.txt').read_text()

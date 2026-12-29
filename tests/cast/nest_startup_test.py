@@ -113,7 +113,7 @@ class Player:
 class StartupTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(prefix='tube360-f53-startup-')
+        cls.temp = tempfile.TemporaryDirectory(prefix='lmiptv360-f53-startup-')
         cls.folder = Path(cls.temp.name)
         subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
                         '-subj', '/CN=cast-fixture', '-keyout', str(cls.folder/'key.pem'),
@@ -148,12 +148,12 @@ class StartupTests(unittest.TestCase):
         self.receiver.mode = mode
         (self.assets/'nest.txt').write_text(f'127.0.0.1 {self.receiver.port}\nFake Nest\n')
         if owner:
-            record = {'token': 'previous-tube360', 'url': 'https://fixture.googlevideo.com/old',
+            record = {'token': 'previous-lmiptv360', 'url': 'https://fixture.googlevideo.com/old',
                       'key': 'previous-video', 'host': '127.0.0.1', 'port': self.receiver.port}
             (self.assets/'nest-owner.json').write_text(json.dumps(record))
             if mode == 'normal':
                 self.receiver.launched = True
-                self.receiver.resource = {'contentId': record['url'], 'customData': {'tube360': record['token']}}
+                self.receiver.resource = {'contentId': record['url'], 'customData': {'lmiptv360': record['token']}}
                 self.receiver.state = 'PLAYING'
                 self.receiver.position = 15
                 self.receiver.stamp = time.monotonic()
@@ -199,7 +199,7 @@ class StartupTests(unittest.TestCase):
         self.receiver.mode = 'silent'
         (self.assets/'nest.txt').write_text(f'127.0.0.1 {self.receiver.port}\nFake Nest\n')
         (self.assets/'nest-owner.json').write_text(json.dumps({
-            'token': 'previous-tube360', 'url': 'https://fixture.googlevideo.com/old',
+            'token': 'previous-lmiptv360', 'url': 'https://fixture.googlevideo.com/old',
             'key': 'previous-video', 'host': '127.0.0.1', 'port': self.receiver.port,
         }))
         # O binário do sender é o mesmo usado pela suíte Cast existente, sem o prazo do Player.

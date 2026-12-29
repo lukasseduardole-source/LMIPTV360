@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(tube360_tls C)
+project(lmiptv360_tls C)
 set(ENABLE_TESTING OFF CACHE BOOL "")
 set(ENABLE_PROGRAMS OFF CACHE BOOL "")
 set(MBEDTLS_FATAL_WARNINGS OFF CACHE BOOL "")

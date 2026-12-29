@@ -32,7 +32,7 @@ def app(name, on, keys, shot_ms, extra=None):
                XT_REMOTE_CODE=CODE, XT_KEYS=keys, XT_KEYS_MS='180', XT_SHOT=str(assets / 'screen.ppm'), XT_SHOT_MS=str(shot_ms))
     env.update(extra or {})
     log = (assets / 'app.log').open('w')
-    return subprocess.Popen([str(ROOT / 'client/build/tube360')], env=env, stdout=log, stderr=subprocess.STDOUT), assets
+    return subprocess.Popen([str(ROOT / 'client/build/lmiptv360')], env=env, stdout=log, stderr=subprocess.STDOUT), assets
 
 
 def call(method, path, body=None, token='pair', port=8135, host=None):
@@ -91,7 +91,7 @@ proc, assets = app('pair', True, '', 9000, {'XT_REMOTE_PANEL': '1'})  # bancada:
 try:
     check(wait_port(proc), 'servidor responde a página na porta 8135 com a opção ligada')
     page = call('GET', '/', token=None)[1]
-    check('Tube360' in page and 'https://' not in page, 'página sem recurso externo')
+    check('LMIPTV360' in page and 'https://' not in page, 'página sem recurso externo')
     check(call('POST', '/cmd', 'a=down', token='pair')[0] == 401, 'comando sem pareamento recusado (401)')
     check(call('POST', '/cmd', 'a=down', token=None)[0] == 400, 'POST sem cabeçalho próprio recusado (400)')
     check(call('GET', '/', token=None, host='evil.example:8135')[0] == 400, 'Host de outro nome recusado (400, rebinding)')

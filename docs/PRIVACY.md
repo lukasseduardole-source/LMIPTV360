@@ -6,7 +6,7 @@ Starting in 0.3.3, automatic error reports are **on by default**. A persistent
 session marker is written before the launcher hands off to the app and when the
 app starts directly. A normal app exit marks it clean. A crash, hang, startup
 failure or interrupted power can leave it open. On the next launch, `default.xex`
-collects diagnostics before opening `tube360.xex`. This also reaches failures
+collects diagnostics before opening `lmiptv360.xex`. This also reaches failures
 before the app can draw a screen, where an in-app report button cannot help.
 A sudden power loss can look like a crash; a marker cannot distinguish them.
 
@@ -23,8 +23,8 @@ are dropped conservatively. The launcher reads diagnostic logs and the reporting
 preference; it never reads account, history, library or Cast identity files.
 Do not attach raw local logs to a public issue without checking them yourself.
 
-The destination is **https://tube360.hypermind.space/api/report**, operated for
-Tube360 by the project owner. HTTPS verifies certificates; uploads have a 64 KiB
+The destination is **https://lmiptv360.hypermind.space/api/report**, operated for
+LMIPTV360 by the project owner. HTTPS verifies certificates; uploads have a 64 KiB
 ceiling and a short network deadline. An offline report stays sanitized in
 `error-report.json` beside the app and retries on the next enabled launcher start.
 Only one pending report is retained locally. A short `T360-...` receipt code is
@@ -42,7 +42,7 @@ satisfy that threshold. Network errors (DNS/TLS/timeout/offline), YouTube refusa
 and other diagnostics only increment counters; their log bodies are discarded.
 
 Triage items go only to the explicitly configured **private** GitHub repository
-(`REPORT_TRIAGE_REPO`, intended destination `revive360/tube360-reports`). Without
+(`REPORT_TRIAGE_REPO`, intended destination `revive360/lmiptv360-reports`). Without
 that variable and a token, nothing is posted. The receiver checks that the
 repository is private. One item per signature is updated with the retained report
 count, distinct installation count and latest sanitized log; older logs are
@@ -50,7 +50,7 @@ replaced rather than added as comments. A separate single summary issue is
 updated once per UTC day with category/version counters for completed UTC days.
 It contains counters, never logs or installation IDs. Private GitHub items can
 remain beyond 30 days; receiver expiry does not delete GitHub content. Contact
-the project owner through [the repository](https://github.com/revive360/tube360)
+the project owner through [the repository](https://github.com/revive360/lmiptv360)
 to request removal of an accidentally disclosed detail, quoting the receipt code.
 
 ### Anonymous installation identifier
@@ -105,7 +105,7 @@ Cast. A limpeza remove esses dados antes do envio e descarta linhas de conta,
 login, busca e Cast/Nest por precaução. Não são lidos arquivos de conta, histórico,
 biblioteca ou identidade Cast. Nunca publique logs brutos sem revisá-los.
 
-O destino é **https://tube360.hypermind.space/api/report**, mantido para o Tube360
+O destino é **https://lmiptv360.hypermind.space/api/report**, mantido para o LMIPTV360
 pelo dono do projeto. Há HTTPS validado, teto de 64 KiB e prazo curto. Sem rede,
 um relatório já limpo fica em `error-report.json` e tenta de novo na próxima
 abertura com o recurso ligado. Só uma cópia pendente é mantida. O código de
@@ -125,7 +125,7 @@ O launcher manda a dica `crash`, `startup`, `network`, `youtube` ou `other`, e o
 receptor confirma pelo conteúdo.
 
 A triagem vai somente ao repositório **privado** configurado em
-`REPORT_TRIAGE_REPO` (destino previsto: `revive360/tube360-reports`). Sem essa
+`REPORT_TRIAGE_REPO` (destino previsto: `revive360/lmiptv360-reports`). Sem essa
 variável e token, nada é postado. O receptor também verifica se o repositório é
 privado. Há um item por assinatura, atualizado com contagem, número de instalações
 e log limpo mais recente; o log antigo é substituído, sem comentário por envio.

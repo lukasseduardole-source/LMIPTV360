@@ -12,13 +12,13 @@ def extract(source,signature):
     start=source.index(signature);brace=source.index('{',start);depth=1;end=brace+1
     while depth:depth+=(source[end]=='{')-(source[end]=='}');end+=1
     return source[start:end]
-with tempfile.TemporaryDirectory(prefix='tube360-video-driver-') as tmp:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-video-driver-') as tmp:
     work=Path(tmp);(work/'tools').mkdir()
     for name in ('prepare-native-display.py','prepare-video-memory.py','prepare-boot-diagnostics.py','prepare-video-policy.py'):shutil.copy(ROOT/'tools'/name,work/'tools'/name)
     sdk=work/'.work/native-display/xsdk';v4x=work/'.work/native-display/vulkan4xenon'
     run(['python3',work/'tools/prepare-native-display.py',a.source_sdk.resolve(),a.source_v4x.resolve()],stdout=subprocess.DEVNULL)
     run(['python3',work/'tools/prepare-video-memory.py',v4x]);run(['python3',work/'tools/prepare-boot-diagnostics.py',sdk,v4x]);run(['python3',work/'tools/prepare-video-policy.py',sdk,v4x])
-    files=[*sdk.glob('src/*.c'),*v4x.glob('src/*'),sdk/'include/xsdk/tube360_video.h']
+    files=[*sdk.glob('src/*.c'),*v4x.glob('src/*'),sdk/'include/xsdk/lmiptv360_video.h']
     first={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.is_file()}
     run(['python3',work/'tools/prepare-video-policy.py',sdk,v4x])
     assert first=={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.is_file()}
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-video-driver-') as tmp:
         assert functions.count(needle)==1
         functions=functions.replace(needle,'fixture_cache(p);')
     functions=functions.replace('__asm__ volatile("sync" ::: "memory");','fixture_sync();')
-    (work/'allocate.c').write_text('#include <malloc.h>\n#include <vulkan/vulkan.h>\n#include "host.h"\n#include "objects.h"\n#include "xsdk/gpu.h"\n#include "xsdk/kernel.h"\n#include "xsdk/log.h"\n#include "xsdk/tube360_video.h"\nvoid fixture_cache(uintptr_t);void fixture_sync(void);\n'+enum+'\n'+functions)
+    (work/'allocate.c').write_text('#include <malloc.h>\n#include <vulkan/vulkan.h>\n#include "host.h"\n#include "objects.h"\n#include "xsdk/gpu.h"\n#include "xsdk/kernel.h"\n#include "xsdk/log.h"\n#include "xsdk/lmiptv360_video.h"\nvoid fixture_cache(uintptr_t);void fixture_sync(void);\n'+enum+'\n'+functions)
     objects=[]
     for source in (v4x/'src/physical_device.c',v4x/'src/format.c',v4x/'src/image.c',work/'allocate.c'):
         obj=work/(source.stem+'.o');run([*common,'-c',source,'-o',obj]);objects.append(obj)
@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-video-driver-') as tmp:
     function=extract(source,'NTSTATUS xsdk_present_open(')
     assert function.count('__asm__ volatile("sync" ::: "memory");')==1
     function=function.replace('__asm__ volatile("sync" ::: "memory");','fixture_barrier();')
-    prefix='#include <assert.h>\n#include "gpu_private.h"\n#include "xsdk/display.h"\n#include "xsdk/splash.h"\n#include "xsdk/present.h"\n#include "xsdk/tube360_video.h"\nvoid fixture_barrier(void);\nstatic void on_interrupt(uint32_t s,void* p){(void)s;(void)p;}\nstatic void describe_display(uint32_t w,uint32_t h){(void)w;(void)h;}\n'
+    prefix='#include <assert.h>\n#include "gpu_private.h"\n#include "xsdk/display.h"\n#include "xsdk/splash.h"\n#include "xsdk/present.h"\n#include "xsdk/lmiptv360_video.h"\nvoid fixture_barrier(void);\nstatic void on_interrupt(uint32_t s,void* p){(void)s;(void)p;}\nstatic void describe_display(uint32_t w,uint32_t h){(void)w;(void)h;}\n'
     (work/'present.c').write_text(prefix+enum+'\n'+structs+'\n'+function)
     run([*common,ROOT/'tests/reddit/present_open.c',work/'present.c','-Wl,--gc-sections','-o',work/'present'])
     for case in ('success','fail','letterbox-fail','sim-fail','sim-interlaced'):
@@ -94,7 +94,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-video-driver-') as tmp:
             assert ('dashboard=1920x1080 interlaced=0' if signal=='real-hd' else 'dashboard=640x480 interlaced=1') in result.stdout
             print('PASS Corona board-sim mode=480i cable=component driver='+driver+' query='+signal+' surface=swapchain=present=640x480 buffers=2 IRQ=1',flush=True)
     # Sem o hook sintético, o caso com query HD precisa falhar na seleção da saída.
-    text=(sdk/'src/display.c').read_text();needle=' || (tube360_board_sim_sd && tube360_board_sim_sd())'
+    text=(sdk/'src/display.c').read_text();needle=' || (lmiptv360_board_sim_sd && lmiptv360_board_sim_sd())'
     assert text.count(needle)==1
     (work/'mutant.c').write_text(text.replace(needle,''))
     run([*common,'-Dclock_gettime=fixture_clock_gettime','-c',work/'mutant.c','-o',work/'mutant.o'])
@@ -103,5 +103,5 @@ with tempfile.TemporaryDirectory(prefix='tube360-video-driver-') as tmp:
         folder=a.evidence/('corona-480i-component-'+driver)
         bad=subprocess.run([str(work/'mutant'),driver+'-480i'],cwd=folder,capture_output=True,text=True,timeout=10)
         (folder/'mutant.log').write_text(bad.stdout+bad.stderr)
-        assert bad.returncode!=0 and 'tube360_set_output(1080)' in bad.stderr,bad.stderr
+        assert bad.returncode!=0 and 'lmiptv360_set_output(1080)' in bad.stderr,bad.stderr
         print('PASS calibration: removing board-sim SD hook is detected in '+driver,flush=True)

@@ -46,10 +46,10 @@ assert beat and 'GuideWatch guideWatch;' in source[:loop.start()], 'FAIL main: t
 assert 'guideWatch.exitReady(shutdownGate, true, now, guideHoldsExit, guideGaveUp)' in source, 'FAIL main: the shutdown timer must go through the capped Guide gate'
 print('PASS main samples the Guide (XN_SYS_UI) after the heartbeat, inside __XSDK__', flush=True)
 # No display do kernel o sinal não foi verificado: o app diz que o XN_SYS_UI ainda não foi confirmado uma vez, antes do laço, em vez de calar.
-unknown = re.search(r'if \(tube360_display_kernel\) LOG\("guide: display do kernel', source[:loop.start()])
+unknown = re.search(r'if \(lmiptv360_display_kernel\) LOG\("guide: display do kernel', source[:loop.start()])
 assert unknown, 'FAIL main: the kernel display mode must log guide: display do kernel before the render loop'
 print('PASS main logs guide: display do kernel before the loop when the display is the kernel one', flush=True)
-with tempfile.TemporaryDirectory(prefix='tube360-guide-watch-') as temporary:
+with tempfile.TemporaryDirectory(prefix='lmiptv360-guide-watch-') as temporary:
     base = Path(temporary)
     (base / 'probe.cpp').write_text(probe)
     subprocess.run(['c++', '-std=c++17', '-Wall', '-Werror', '-I' + str(ROOT / 'client/src'), str(base / 'probe.cpp'), '-o', str(base / 'probe')], check=True)

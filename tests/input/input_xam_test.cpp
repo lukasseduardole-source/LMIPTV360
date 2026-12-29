@@ -194,7 +194,7 @@ int main() {
     CHECK(befores == 6 && afters == 6);                                            // E0 E1 E2 E3 D C: uma vez cada (a A saiu do vetor no clear), nunca por quadro
   }
   {  // marcador de verdade no HD: a variante trava (a chamada não volta), o marcador fica; a abertura seguinte pula a variante e o log diz
-    char tmpl[] = "/tmp/tube360-input-XXXXXX"; std::string dir = mkdtemp(tmpl); dir += "/";
+    char tmpl[] = "/tmp/lmiptv360-input-XXXXXX"; std::string dir = mkdtemp(tmpl); dir += "/";
     {
       Fake f; f.sees = "|C|"; f.hang = "|D|"; f.q = {key(0x41, 'z')};
       Selector s; std::vector<Event> ev;
@@ -252,7 +252,7 @@ int main() {
     f.q = {key(0x5813, 0, 0x0081)}; z.pump(f, ez, true);
     CHECK(ez.size() == 1 && ez[0].cls == Class::Pad && !ez[0].remoteAct);
   }
-  {  // Media Remote (#13): o tube360.log do arek0041-debug reproduzido na fila (variante A, usuário 0xFF, flags 0x8000 + KEYDOWN 1 / REPEAT 5 / KEYUP 2)
+  {  // Media Remote (#13): o lmiptv360.log do arek0041-debug reproduzido na fila (variante A, usuário 0xFF, flags 0x8000 + KEYDOWN 1 / REPEAT 5 / KEYUP 2)
     auto press = [](Fake& f, uint16_t vk, uint8_t hid, bool repeat) {
       f.q.push_back(key(vk, 0, 0x8001, 0xFF, hid)); if (repeat) f.q.push_back(key(vk, 0, 0x8005, 0xFF, hid)); f.q.push_back(key(vk, 0, 0x8002, 0xFF, hid));
     };

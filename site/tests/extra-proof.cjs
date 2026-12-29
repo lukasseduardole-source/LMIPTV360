@@ -6,7 +6,7 @@ const settle=page=>page.waitForFunction(()=>!window.gsap?.isTweening('.hero-intr
 try {
  for(const [lang,width,height] of [['en',1920,1080],['pt-BR',1366,650],['pt-BR',390,844]]) {
   const page=await b.newPage({viewport:{width,height},locale:lang});page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('https://api.github.com/**',r=>r.abort());await page.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+(lang==='en'?'/':'/pt-br/'));await page.waitForFunction(()=>document.documentElement.dataset.tube360Ready==='true');await page.evaluate(()=>document.fonts.ready);assert.equal(await page.evaluate(()=>window.gsap?.version),'3.15.0');await settle(page);
+  await page.route('https://api.github.com/**',r=>r.abort());await page.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+(lang==='en'?'/':'/pt-br/'));await page.waitForFunction(()=>document.documentElement.dataset.lmiptv360Ready==='true');await page.evaluate(()=>document.fonts.ready);assert.equal(await page.evaluate(()=>window.gsap?.version),'3.15.0');await settle(page);
   const resources=await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin)).map(r=>({file:new URL(r.name).pathname,bytes:r.encodedBodySize})));
   measurements.push({lang,width,height,resources,totalResourceBytes:resources.reduce((sum,r)=>sum+r.bytes,0),errors});
   if(width===1920) await page.screenshot({path:'site/.work/en-wide-home.png'});
@@ -72,7 +72,7 @@ try {
  // Core loaded, ScrollTrigger unavailable: the page and demo still work.
  const partial=await b.newPage({viewport:{width:1366,height:650},locale:'en'});partial.setDefaultTimeout(10000);
  await partial.route('https://cdn.jsdelivr.net/**/ScrollTrigger.min.js',r=>r.abort());await partial.route('https://api.github.com/**',r=>r.abort());
- await partial.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+'/');await partial.waitForFunction(()=>document.documentElement.dataset.tube360Ready==='true');
+ await partial.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+'/');await partial.waitForFunction(()=>document.documentElement.dataset.lmiptv360Ready==='true');
  assert.equal(await partial.evaluate(()=>window.gsap?.version),'3.15.0');assert.equal(await partial.evaluate(()=>typeof window.ScrollTrigger),'undefined');
  assert.equal(await partial.locator('[data-reveal], .hero-intro, .tv-frame, .playground-caption').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).visibility==='visible'&&getComputedStyle(el).opacity==='1')),true);
  await partial.locator('#tv').focus();await partial.keyboard.press('Enter');await settle(partial);assert.equal(await partial.getAttribute('#tv','data-state'),'player');await partial.close();
@@ -81,6 +81,6 @@ try {
  // Blocked storage must not prevent a usable demo or the build fallback.
  const page=await b.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}});Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})});
- await page.route('https://api.github.com/**',r=>r.abort());await page.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+'/');await page.waitForFunction(()=>document.documentElement.dataset.tube360Ready==='true');await settle(page);await page.locator('#tv').focus();await page.keyboard.press('Enter');await settle(page);assert.equal(await page.getAttribute('#tv','data-state'),'player');assert.deepEqual(errors,[]);await page.close();
+ await page.route('https://api.github.com/**',r=>r.abort());await page.goto((process.env.SITE_URL || 'http://127.0.0.1:8279')+'/');await page.waitForFunction(()=>document.documentElement.dataset.lmiptv360Ready==='true');await settle(page);await page.locator('#tv').focus();await page.keyboard.press('Enter');await settle(page);assert.equal(await page.getAttribute('#tv','data-state'),'player');assert.deepEqual(errors,[]);await page.close();
  fs.writeFileSync('site/.work/performance.json',JSON.stringify(measurements,null,2));console.log('PASS: 1920×1080, scroll reveals, full-page galleries/installation/footer without horizontal overflow, direct Like/comments, real motion frames, print, reduced-motion switch, partial CDN and blocked storage fallback.');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

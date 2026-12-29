@@ -17,9 +17,9 @@ void boot_event(const char* phase,const char* step,const char* fmt,...){
 void xsdk_log_write(const char* fmt,...){(void)fmt;}
 int main(int argc,char** argv){
     assert(argc==4);flags=(uint32_t)strtoul(argv[1],NULL,16);absent=atoi(argv[2]);
-    tube360_video_policy_init();assert(tube360_native_video()==atoi(argv[3]));
-    int selected=tube360_native_video();
+    lmiptv360_video_policy_init();assert(lmiptv360_native_video()==atoi(argv[3]));
+    int selected=lmiptv360_native_video();
     FILE* f=fopen("board-sim.txt","w");assert(f);fputs("board=xenon\ndriver=native\n",f);fclose(f);
-    tube360_video_policy_init();assert(tube360_native_video()==selected);
+    lmiptv360_video_policy_init();assert(lmiptv360_native_video()==selected);
     puts("PASS native kernel-data policy and immutable simulation");
 }

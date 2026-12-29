@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
-env_file=${TUBE360_BUILD_ENV:-$HOME/.config/tube360/build.env}
+env_file=${LMIPTV360_BUILD_ENV:-$HOME/.config/lmiptv360/build.env}
 [[ ! -f "$env_file" ]] || . "$env_file"
 version=3.6.8
 name=mbedtls-$version
