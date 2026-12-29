@@ -21,6 +21,8 @@
 #define STBI_ONLY_PNG
 #include "stb_image.h"
 
+#include "iptv_library.hpp"
+#include "iptv_loader.hpp"
 #include "gfx.hpp"
 #include "thumb_scale.hpp"
 #include "startup.hpp"
@@ -807,6 +809,49 @@ int run(int argc, char** argv) {
   struct HomeReady { uint64_t startTicks = 0, fillUntil = 0; uint32_t feedAt = 0, thumbAt = 0; bool done = false, cache = false; } homeReady;
   std::vector<Shelf> cats;
   Shelf results; bool inResults = false; int cat = 0;
+  // IPTV: carrega a playlist do provedor (M3U direto ou Xtream Codes) no boot.
+  IPTVLibrary iptvLib;
+  [&]() {
+    // 1) Tenta arquivo local playlist.m3u na pasta do app (assets)
+    if (iptvLib.loadFromFile(assets + "playlist.m3u")) {
+      LOG("iptv: playlist local carregada (%zu itens)", iptvLib.getItems().size());
+      return;
+    }
+    // 2) Tenta arquivo de configuração iptv-account.json (M3U ou Xtream)
+    std::string raw;
+    if (diskcache::readFile(assets + "iptv-account.json", raw, 16 * 1024)) {
+      auto type = raw.find("\"xtream\"") != std::string::npos ? "xtream" : "m3u";
+      // extração simples dos campos do JSON
+      auto field = [&](const char* name) -> std::string {
+        std::string needle = std::string("\"") + name + "\"";
+        auto at = raw.find(needle); if (at == std::string::npos) return "";
+        auto colon = raw.find(':', at); if (colon == std::string::npos) return "";
+        auto open = raw.find('"', colon); if (open == std::string::npos) return "";
+        auto close = raw.find('"', open + 1); if (close == std::string::npos) return "";
+        return raw.substr(open + 1, close - open - 1);
+      };
+      std::string url = field("url"), user = field("user"), pass = field("pass");
+      if (std::string(type) == "xtream" && !url.empty() && !user.empty() && !pass.empty()) {
+        auto playlistUrl = IPTVLoader::getXtreamPlaylistUrl(url, user, pass);
+        LOG("iptv: baixando playlist Xtream de %s", url.c_str());
+        auto content = IPTVLoader::downloadUrl(playlistUrl);
+        if (!content.empty() && iptvLib.loadFromString(content)) {
+          LOG("iptv: playlist Xtream carregada (%zu itens)", iptvLib.getItems().size());
+          return;
+        }
+        LOG("iptv: falha ao baixar playlist Xtream");
+      } else if (!url.empty()) {
+        LOG("iptv: baixando playlist M3U de %s", url.c_str());
+        auto content = IPTVLoader::downloadUrl(url);
+        if (!content.empty() && iptvLib.loadFromString(content)) {
+          LOG("iptv: playlist M3U carregada (%zu itens)", iptvLib.getItems().size());
+          return;
+        }
+        LOG("iptv: falha ao baixar playlist M3U");
+      }
+    }
+    LOG("iptv: nenhuma playlist carregada (sem playlist.m3u nem iptv-account.json)");
+  }();
   Shelf instant;  // busca instantânea: a lista do pedido que corre enquanto se digita (descartada ao sair da busca)
   Account account; bool accountBusy = false, accountKnown = false, accountFailed = false;
   uint64_t accountAt = 0, stamp = 0, accountBackend = consoleAccount->revision();
@@ -906,7 +951,6 @@ int run(int argc, char** argv) {
       }
     }
   };
-  IPTVLibrary iptvLib;
   auto rebuildCats = [&]() {
     SDL_LockMutex(worker.mu); worker.jobs.clear(); SDL_UnlockMutex(worker.mu);
     localUI.marks.clearAccount(); seenWant = seenMore = false; seenReady = 0; ++seenEpoch;
