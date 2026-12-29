@@ -1,0 +1,6 @@
+{
+  "type": "m3u",
+  "url": "http://SEU-SERVIDOR/get.php?username=USUARIO&password=SENHA&type=m3u_plus&output=mpegts",
+  "user": "",
+  "pass": ""
+}
