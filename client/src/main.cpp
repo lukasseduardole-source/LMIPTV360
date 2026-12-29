@@ -896,26 +896,23 @@ int run(int argc, char** argv) {
       }
     }
   };
+  IPTVLibrary iptvLib;
   auto rebuildCats = [&]() {
     SDL_LockMutex(worker.mu); worker.jobs.clear(); SDL_UnlockMutex(worker.mu);
-    // o mapa da conta anterior não vale para a seguinte; a leitura nova sai assim que a Home voltar, sem esperar os 2 min da anterior
     localUI.marks.clearAccount(); seenWant = seenMore = false; seenReady = 0; ++seenEpoch;
-    cats.clear(); cat = 0; homeReady.feedAt = 0;  // a Home trocou (conta): o carimbo espera o feed novo
-    cats.push_back({tr(account.signedIn() ? K::ForYou : K::All), "", {}, 0, "home"});
-    if (account.signedIn()) cats.push_back({tr(K::Subscriptions), "", {}, 0, "subs"});
-    cats.push_back({tr(K::ChannelLive), "", {}, 0, "live"});  // F71 (#4): lives das inscrições (yt::liveMark); sem conta a aba só explica como ter
+    cats.clear(); cat = 0; homeReady.feedAt = 0;
+    
+    // IPTV Main Categories
+    cats.push_back({"TV AO VIVO", "iptv_live", {}, 0, "iptv_live"});
+    cats.push_back({"FILMES", "iptv_movies", {}, 0, "iptv_movies"});
+    cats.push_back({"SÉRIES", "iptv_series", {}, 0, "iptv_series"});
+    
     if (account.signedIn()) {
-      cats.push_back({tr(K::ContinueWatching), "", {}, 0, "history"});
       cats.push_back({tr(K::WatchLater), "", {}, 0, "later"});
     }
-    if (localListShown("local_history")) cats.push_back({tr(account.signedIn()?K::LocalHistory:K::ContinueWatching), "", {}, 0, "local_history"});
-    if (localListShown("local_later")) cats.push_back({tr(account.signedIn()?K::LocalLater:K::WatchLater), "", {}, 0, "local_later"});
-    LOG("inicio: abas %zu (listas locais: %s)", cats.size() + 5, localListShown("local_history") && localListShown("local_later") ? "historico+depois" :
-        localListShown("local_history") ? "historico" : localListShown("local_later") ? "depois" : "nenhuma");
+    
+    LOG("inicio: abas IPTV configuradas");
     nav.signedIn=account.signedIn();nav.localRevision=0;
-    const K titles[] = {K::Music, K::Football, K::Games, K::Podcasts, K::News};
-    const K queries[] = {K::MusicQuery, K::FootballQuery, K::GamesQuery, K::PodcastsQuery, K::NewsQuery};
-    for (int i = 0; i < 5; i++) cats.push_back({tr(titles[i]), tr(queries[i]), {}});
     requestFeed(cats[0], 0);
     if (inResults) requestFeed(results, 1, false, 0, true);
   };
